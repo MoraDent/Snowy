@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/common_widgets.dart';
 import '../../core/theme.dart';
+import '../../core/widgets/snowy_button.dart';
 import '../../data/demo_data.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -127,10 +128,11 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: 18),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
+                child: SnowyButton(
+                  variant: SnowyButtonVariant.secondary,
                   onPressed: onSeePatients,
                   icon: const Icon(Icons.arrow_back_rounded),
-                  label: const Text('عرض كل المرضى'),
+                  text: 'عرض كل المرضى',
                 ),
               ),
             ],

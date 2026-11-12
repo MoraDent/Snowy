@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/common_widgets.dart';
 import '../../core/theme.dart';
+import '../../core/widgets/snowy_button.dart';
+import '../../core/widgets/snowy_text_field.dart';
 import '../../data/demo_data.dart';
 
 String _patientCountLabel(int count) {
@@ -64,10 +66,10 @@ class _PatientsScreenState extends State<PatientsScreen> {
             const SizedBox(height: 18),
             const DemoBadge(compact: true),
             const SizedBox(height: 18),
-            TextField(
+            SnowyTextField(
               controller: _searchController,
               textInputAction: TextInputAction.search,
-              onSubmitted: (_) => FocusScope.of(context).unfocus(),
+              onFieldSubmitted: (_) => FocusScope.of(context).unfocus(),
               onChanged: (value) => setState(() => _query = value),
               decoration: InputDecoration(
                 labelText: 'بحث عن مريض',
@@ -178,10 +180,11 @@ class PatientProfileScreen extends StatelessWidget {
           children: [
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
+              child: SnowyButton(
+                variant: SnowyButtonVariant.secondary,
                 onPressed: onBack,
                 icon: const Icon(Icons.arrow_forward_rounded),
-                label: const Text('رجوع للمرضى'),
+                text: 'رجوع للمرضى',
               ),
             ),
             const SizedBox(height: 5),
