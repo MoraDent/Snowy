@@ -1,7 +1,458 @@
 import 'package:flutter/material.dart';
 
-import '../data/demo_data.dart';
+import '../features/patients/domain/entities/patient.dart';
+import '../features/patients/domain/patient_input.dart';
+import '../features/patients/presentation/patient_presentation.dart';
 import 'theme.dart';
+
+class SnowyDateField extends StatefulWidget {
+  const SnowyDateField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    required this.firstDate,
+    required this.lastDate,
+    this.enabled = true,
+    this.clearable = true,
+    this.validator,
+  });
+  final String label;
+  final DateTime? value;
+  final ValueChanged<DateTime?> onChanged;
+  final DateTime firstDate, lastDate;
+  final bool enabled, clearable;
+  final FormFieldValidator<DateTime>? validator;
+  @override
+  State<SnowyDateField> createState() => _SnowyDateFieldState();
+}
+
+class _SnowyDateFieldState extends State<SnowyDateField> {
+  bool _picking = false;
+  DateTime _day(DateTime value) => DateTime(value.year, value.month, value.day);
+
+  Future<void> _pick() async {
+    if (!widget.enabled || _picking) return;
+    _picking = true;
+    try {
+      final first = _day(widget.firstDate), last = _day(widget.lastDate);
+      var initial = _day(widget.value ?? DateTime.now());
+      if (initial.isBefore(first)) initial = first;
+      if (initial.isAfter(last)) initial = last;
+      final result = await showDatePicker(
+        context: context,
+        initialDate: initial,
+        firstDate: first,
+        lastDate: last,
+        initialEntryMode: DatePickerEntryMode.calendarOnly,
+        locale: const Locale('ar'),
+        textDirection: TextDirection.rtl,
+        confirmText: 'تأكيد',
+        cancelText: 'إلغاء',
+      );
+      if (mounted && widget.enabled && result != null)
+        widget.onChanged(_day(result));
+    } finally {
+      _picking = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final date = widget.value;
+    final text = date == null
+        ? ''
+        : MaterialLocalizations.of(context).formatMediumDate(_day(date));
+    return SnowyTextField(
+      key: ValueKey(text),
+      initialValue: text,
+      label: widget.label,
+      readOnly: true,
+      enabled: widget.enabled,
+      onTap: _pick,
+      prefixIcon: const Icon(Icons.calendar_month_outlined),
+      suffixIcon: widget.clearable && date != null
+          ? const Icon(Icons.clear)
+          : null,
+      suffixTooltip: 'مسح التاريخ',
+      onSuffixPressed: () {
+        if (widget.enabled) widget.onChanged(null);
+      },
+      validator: (_) {
+        if (date != null &&
+            (_day(date).isBefore(_day(widget.firstDate)) ||
+                _day(date).isAfter(_day(widget.lastDate))))
+          return 'التاريخ خارج النطاق المسموح';
+        return widget.validator?.call(date);
+      },
+    );
+  }
+}
+
+/// Shared field rendering/validation only; persistence is supplied by the caller.
+class PatientForm extends StatefulWidget {
+  const PatientForm({
+    super.key,
+    this.initial,
+    required this.saving,
+    this.blocked = false,
+    this.newRegistration = false,
+    this.error,
+    required this.onSubmit,
+    required this.onCancel,
+    required this.onDirtyChanged,
+  });
+  final Patient? initial;
+  final bool saving;
+  final bool blocked;
+  final bool newRegistration;
+  final String? error;
+  final ValueChanged<PatientInput> onSubmit;
+  final VoidCallback onCancel;
+  final ValueChanged<bool> onDirtyChanged;
+  @override
+  State<PatientForm> createState() => _PatientFormState();
+}
+
+class _PatientFormState extends State<PatientForm> {
+  bool get _locked => widget.saving || widget.blocked;
+  final _key = GlobalKey<FormState>();
+  late final TextEditingController _name, _phone, _birth, _address;
+  PatientGender? _gender;
+  late bool _archived;
+  late String _original;
+  String get _snapshot => [
+    _name.text,
+    _phone.text,
+    _birth.text,
+    _address.text,
+    _gender,
+    _archived,
+  ].join('|');
+  @override
+  void initState() {
+    super.initState();
+    final p = widget.initial;
+    _name = TextEditingController(text: p?.fullName ?? '');
+    _phone = TextEditingController(text: p?.phone ?? '');
+    _birth = TextEditingController(
+      text: p?.dateOfBirth?.toIso8601String().substring(0, 10) ?? '',
+    );
+    _address = TextEditingController(text: p?.address ?? '');
+    _gender = p?.gender;
+    _archived = p?.isArchived ?? false;
+    _original = _snapshot;
+    for (final c in [_name, _phone, _birth, _address]) {
+      c.addListener(_changed);
+    }
+  }
+
+  void _changed() => widget.onDirtyChanged(_snapshot != _original);
+  @override
+  void dispose() {
+    for (final c in [_name, _phone, _birth, _address]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Form(
+    key: _key,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          widget.initial == null || widget.newRegistration
+              ? 'إضافة مريض'
+              : 'تعديل بيانات المريض',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'رقم الملف: ${widget.newRegistration ? 'بيتحدد تلقائيًا عند الحفظ' : widget.initial?.fileNumber ?? 'بيتحدد تلقائيًا عند الحفظ'}',
+        ),
+        const SizedBox(height: 12),
+        SnowyTextField(
+          controller: _name,
+          label: 'اسم المريض *',
+          validator: PatientInput.validateName,
+          enabled: !_locked,
+        ),
+        const SizedBox(height: 12),
+        SnowyTextField(
+          controller: _phone,
+          label: 'رقم التواصل (اختياري)',
+          validator: PatientInput.validatePhone,
+          keyboardType: TextInputType.phone,
+          enabled: !_locked,
+        ),
+        const SizedBox(height: 12),
+        SnowyDateField(
+          value: DateTime.tryParse(_birth.text),
+          onChanged: (date) => setState(() {
+            _birth.text = date?.toIso8601String().substring(0, 10) ?? '';
+          }),
+          firstDate: DateTime(1900),
+          lastDate: DateTime.now(),
+          label: 'تاريخ الميلاد (اختياري)',
+          enabled: !_locked,
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<PatientGender>(
+          initialValue: _gender,
+          decoration: const InputDecoration(labelText: 'النوع (اختياري)'),
+          items: const [
+            DropdownMenuItem(value: null, child: Text('غير محدد')),
+            DropdownMenuItem(value: PatientGender.male, child: Text('ذكر')),
+            DropdownMenuItem(value: PatientGender.female, child: Text('أنثى')),
+          ],
+          onChanged: _locked
+              ? null
+              : (value) {
+                  setState(() => _gender = value);
+                  _changed();
+                },
+        ),
+        const SizedBox(height: 12),
+        SnowyTextField(
+          controller: _address,
+          label: 'العنوان (اختياري)',
+          maxLines: 2,
+          enabled: !_locked,
+          validator: (value) =>
+              (value?.length ?? 0) > 500 ? 'الحد الأقصى ٥٠٠ حرف' : null,
+        ),
+        if (widget.initial != null && !widget.newRegistration)
+          SwitchListTile(
+            title: const Text('ملف مؤرشف'),
+            value: _archived,
+            onChanged: _locked
+                ? null
+                : (value) {
+                    setState(() => _archived = value);
+                    _changed();
+                  },
+          ),
+        if (widget.error != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              widget.error!,
+              style: const TextStyle(color: Colors.red),
+              semanticsLabel: widget.error,
+            ),
+          ),
+        const SizedBox(height: 16),
+        SnowyButton(
+          text: widget.error == null ? 'حفظ' : 'إعادة محاولة الحفظ',
+          isLoading: widget.saving,
+          enabled: !_locked,
+          onPressed: () {
+            if (_key.currentState!.validate())
+              widget.onSubmit(
+                PatientInput(
+                  fullName: _name.text,
+                  phone: _phone.text,
+                  address: _address.text,
+                  dateOfBirth: _birth.text.trim().isEmpty
+                      ? null
+                      : DateTime.parse(_birth.text.trim()),
+                  gender: _gender,
+                  isArchived: _archived,
+                ),
+              );
+          },
+        ),
+        SnowyButton(
+          text: 'إلغاء',
+          enabled: !_locked,
+          variant: SnowyButtonVariant.secondary,
+          onPressed: widget.onCancel,
+        ),
+      ],
+    ),
+  );
+}
+
+class DataStateView extends StatelessWidget {
+  const DataStateView({
+    super.key,
+    required this.message,
+    this.onRetry,
+    this.loading = false,
+  });
+  final String message;
+  final VoidCallback? onRetry;
+  final bool loading;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(24),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (loading) const CircularProgressIndicator(),
+        Text(message, textAlign: TextAlign.center),
+        if (onRetry != null)
+          SnowyButton(text: 'إعادة المحاولة', onPressed: onRetry),
+      ],
+    ),
+  );
+}
+
+enum SnowyButtonVariant { primary, secondary, outlined }
+
+class SnowyButton extends StatelessWidget {
+  const SnowyButton({
+    required this.text,
+    required this.onPressed,
+    this.variant = SnowyButtonVariant.primary,
+    this.width,
+    this.height,
+    this.borderRadius,
+    this.icon,
+    this.isLoading = false,
+    this.enabled = true,
+    super.key,
+  });
+
+  final String text;
+  final VoidCallback? onPressed;
+  final SnowyButtonVariant variant;
+  final double? width;
+  final double? height;
+  final double? borderRadius;
+  final Widget? icon;
+  final bool isLoading;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final callback = enabled && !isLoading ? onPressed : null;
+    final style = borderRadius == null
+        ? null
+        : ButtonStyle(
+            shape: WidgetStatePropertyAll(
+              RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(borderRadius!),
+              ),
+            ),
+          );
+    final leading = isLoading
+        ? const SizedBox.square(
+            dimension: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : icon;
+    final label = Text(text);
+    final Widget button;
+    switch (variant) {
+      case SnowyButtonVariant.primary:
+        button = leading == null
+            ? FilledButton(onPressed: callback, style: style, child: label)
+            : FilledButton.icon(
+                onPressed: callback,
+                style: style,
+                icon: leading,
+                label: label,
+              );
+      case SnowyButtonVariant.secondary:
+        button = leading == null
+            ? TextButton(onPressed: callback, style: style, child: label)
+            : TextButton.icon(
+                onPressed: callback,
+                style: style,
+                icon: leading,
+                label: label,
+              );
+      case SnowyButtonVariant.outlined:
+        button = leading == null
+            ? OutlinedButton(onPressed: callback, style: style, child: label)
+            : OutlinedButton.icon(
+                onPressed: callback,
+                style: style,
+                icon: leading,
+                label: label,
+              );
+    }
+    return SizedBox(width: width, height: height, child: button);
+  }
+}
+
+class SnowyTextField extends StatelessWidget {
+  const SnowyTextField({
+    this.controller,
+    this.initialValue,
+    this.validator,
+    this.label,
+    this.hint,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.onSuffixPressed,
+    this.suffixTooltip,
+    this.keyboardType,
+    this.obscureText = false,
+    this.readOnly = false,
+    this.onTap,
+    this.maxLines = 1,
+    this.enabled = true,
+    this.textInputAction,
+    this.onChanged,
+    this.onFieldSubmitted,
+    this.decoration = const InputDecoration(),
+    super.key,
+  }) : assert(!obscureText || maxLines == 1);
+
+  final TextEditingController? controller;
+  final String? initialValue;
+  final FormFieldValidator<String>? validator;
+  final String? label;
+  final String? hint;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final VoidCallback? onSuffixPressed;
+  final String? suffixTooltip;
+  final TextInputType? keyboardType;
+  final bool obscureText;
+  final bool readOnly;
+  final VoidCallback? onTap;
+  final int? maxLines;
+  final bool enabled;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onFieldSubmitted;
+  final InputDecoration decoration;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      initialValue: initialValue,
+      validator: validator,
+      keyboardType: keyboardType,
+      obscureText: obscureText,
+      readOnly: readOnly,
+      onTap: onTap,
+      maxLines: maxLines,
+      enabled: enabled,
+      textInputAction: textInputAction,
+      onChanged: onChanged,
+      onFieldSubmitted: onFieldSubmitted,
+      decoration: decoration.copyWith(
+        labelText: label ?? decoration.labelText,
+        hintText: hint ?? decoration.hintText,
+        prefixIcon: prefixIcon ?? decoration.prefixIcon,
+        suffixIcon: suffixIcon == null || onSuffixPressed == null
+            ? (suffixIcon ?? decoration.suffixIcon)
+            : IconButton(
+                onPressed: enabled ? onSuffixPressed : null,
+                tooltip: suffixTooltip,
+                icon: suffixIcon!,
+              ),
+      ),
+    );
+  }
+}
 
 class DemoBadge extends StatelessWidget {
   const DemoBadge({required this.compact});
@@ -165,7 +616,7 @@ class PatientRow extends StatelessWidget {
     this.outlined = false,
   });
 
-  final DemoPatient patient;
+  final Patient patient;
   final VoidCallback onTap;
   final bool outlined;
 
@@ -184,14 +635,14 @@ class PatientRow extends StatelessWidget {
         ),
       ),
       title: Text(
-        patient.name,
+        patient.fullName,
         style: const TextStyle(
           fontWeight: FontWeight.w700,
           color: SnowyColors.ink,
         ),
       ),
       subtitle: Text(
-        '${patient.fileNumber}  •  آخر زيارة ${patient.lastVisit}',
+        '${patient.fileNumber}  •  ${patient.phone ?? "بدون رقم تواصل"}',
         style: const TextStyle(fontSize: 12, color: Color(0xFF788784)),
       ),
       trailing: const Icon(

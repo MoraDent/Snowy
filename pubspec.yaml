@@ -8,6 +8,8 @@ environment:
   flutter: ">=3.35.0"
 
 dependencies:
+  flutter_localizations:
+    sdk: flutter
   equatable: ^3.0.0
   flutter:
     sdk: flutter
@@ -18,6 +20,10 @@ dependencies:
   sqflite: ^2.4.6
   sqflite_common_ffi: ^2.4.7
   uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
 
 flutter:
   uses-material-design: true

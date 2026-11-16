@@ -1,23 +1,101 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/common_widgets.dart';
 import 'core/theme.dart';
-import 'data/demo_data.dart';
+import 'data/local_database.dart';
+import 'features/training/data/sqlite_training_repository.dart';
+import 'features/training/domain/training_repository.dart';
+import 'features/training/training_workspace.dart';
+import 'features/registration/registration_screen.dart';
+import 'features/patients/data/sqlite_patient_repository.dart';
+import 'features/patients/domain/entities/patient.dart';
+import 'features/patients/domain/patient_repository.dart';
+import 'features/patients/cubit/patients_cubit.dart';
+import 'features/dashboard/cubit/dashboard_cubit.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/patients/patients_screen.dart';
 
 class SnowyApp extends StatelessWidget {
-  const SnowyApp({super.key});
+  const SnowyApp({
+    super.key,
+    this.repository,
+    this.trainingRepository,
+    this.allowLegacyHarness = false,
+  });
+  final PatientRepository? repository;
+  final TrainingRepository? trainingRepository;
+  final bool allowLegacyHarness;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Snowy',
-      debugShowCheckedModeBanner: false,
-      theme: buildSnowyTheme(),
-      home: const Directionality(
-        textDirection: TextDirection.rtl,
-        child: SnowyShell(),
+    return RepositoryProvider<PatientRepository>(
+      create: (_) =>
+          repository ??
+          SqlitePatientRepository(
+            LocalDatabase(
+              fileName: 'snowy-training-m12.sqlite',
+              syntheticTraining: true,
+            ),
+            allowLegacyAccess: false,
+          ),
+      dispose: (value) {
+        if (repository == null && value is SqlitePatientRepository) {
+          unawaited(value.store.close());
+        }
+      },
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) =>
+                PatientsCubit(context.read<PatientRepository>())..load(),
+          ),
+          BlocProvider(
+            create: (context) =>
+                DashboardCubit(context.read<PatientRepository>())..load(),
+          ),
+        ],
+        child: MaterialApp(
+          title: 'Snowy TRAINING ONLY M1.4',
+          debugShowCheckedModeBanner: false,
+          theme: buildSnowyTheme(),
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) =>
+              Directionality(textDirection: TextDirection.rtl, child: child!),
+          home: Builder(
+            builder: (context) {
+              final patients = context.read<PatientRepository>();
+              if (repository == null &&
+                  trainingRepository == null &&
+                  patients is SqlitePatientRepository)
+                return RegistrationHost(store: patients.store);
+              final training =
+                  trainingRepository ??
+                  (patients is SqlitePatientRepository
+                      ? SqliteTrainingRepository(patients.store)
+                      : null);
+              // Non-SQLite repository injection keeps the existing isolated UI
+              // harness compatible. Production composition always enters training.
+              return training == null
+                  ? (allowLegacyHarness
+                        ? const SnowyShell()
+                        : const Scaffold(
+                            body: Center(
+                              child: Text('الوصول الكامل غير متاح لهذه الجلسة'),
+                            ),
+                          ))
+                  : TrainingWorkspace(
+                      repository: training,
+                      allowLegacyAccess: allowLegacyHarness,
+                      legacyWorkspace: const SnowyShell(),
+                    );
+            },
+          ),
+        ),
       ),
     );
   }
@@ -32,9 +110,9 @@ class SnowyShell extends StatefulWidget {
 
 class _SnowyShellState extends State<SnowyShell> {
   int _tab = 0;
-  DemoPatient? _selectedPatient;
+  Patient? _selectedPatient;
 
-  void _openPatient(DemoPatient patient) {
+  void _openPatient(Patient patient) {
     setState(() => _selectedPatient = patient);
   }
 
@@ -59,7 +137,9 @@ class _SnowyShellState extends State<SnowyShell> {
           final wide = constraints.maxWidth >= 850;
           final page = _selectedPatient != null
               ? PatientProfileScreen(
-                  patient: _selectedPatient!,
+                  key: ValueKey(_selectedPatient!.id),
+                  patientId: _selectedPatient!.id,
+                  backLabel: _tab == 0 ? 'رجوع للرئيسية' : 'رجوع للمرضى',
                   onBack: () => setState(() => _selectedPatient = null),
                 )
               : _tab == 0

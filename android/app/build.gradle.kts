@@ -16,7 +16,12 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.snowy_clinic"
+        applicationId = "com.example.snowy_clinic.training"
+        // Match the verified --target-platform android-arm training engine.
+        ndk {
+            abiFilters.clear()
+            abiFilters.add("armeabi-v7a")
+        }
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -26,7 +31,7 @@ android {
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
         versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionName = "${flutter.versionName}-training-m1.4"
     }
 
     buildTypes {

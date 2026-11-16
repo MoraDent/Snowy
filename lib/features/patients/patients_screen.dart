@@ -1,38 +1,33 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import '../../core/common_widgets.dart';
 import '../../core/theme.dart';
-import '../../core/widgets/snowy_button.dart';
-import '../../core/widgets/snowy_text_field.dart';
-import '../../data/demo_data.dart';
-
-String _patientCountLabel(int count) {
-  const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
-  final countText = count
-      .toString()
-      .split('')
-      .map((digit) => arabicDigits[int.parse(digit)])
-      .join();
-  final label = switch (count) {
-    1 => 'ملف تجريبي',
-    2 => 'ملفان تجريبيان',
-    _ => 'ملفات تجريبية',
-  };
-  return '$countText $label';
-}
+import 'domain/entities/patient.dart';
+import 'domain/patient_repository.dart';
+import 'presentation/patient_presentation.dart';
+import 'cubit/patients_cubit.dart';
+import 'cubit/patients_state.dart';
+import 'cubit/patient_profile_cubit.dart';
+import 'cubit/patient_profile_state.dart';
+import 'patient_editor_screen.dart';
 
 class PatientsScreen extends StatefulWidget {
   const PatientsScreen({required this.onPatientTap, super.key});
-
-  final ValueChanged<DemoPatient> onPatientTap;
-
+  final ValueChanged<Patient> onPatientTap;
   @override
   State<PatientsScreen> createState() => _PatientsScreenState();
 }
 
 class _PatientsScreenState extends State<PatientsScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  String _query = '';
+  late final TextEditingController _searchController;
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController(
+      text: context.read<PatientsCubit>().state.query,
+    );
+  }
 
   @override
   void dispose() {
@@ -40,139 +35,129 @@ class _PatientsScreenState extends State<PatientsScreen> {
     super.dispose();
   }
 
-  void _clearSearch() {
-    _searchController.clear();
-    setState(() => _query = '');
+  Future<void> _add() async {
+    final patient = await showPatientEditor(context);
+    if (mounted && patient != null)
+      context.read<PatientsCubit>().saved(patient);
   }
 
   @override
-  Widget build(BuildContext context) {
-    final results = demoPatients.where((patient) {
-      final query = _query.trim().toLowerCase();
-      return patient.name.toLowerCase().contains(query) ||
-          patient.fileNumber.toLowerCase().contains(query);
-    }).toList();
-
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1040),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 22, 24, 28),
-          children: [
-            const PageHeader(
-              title: 'المرضى',
-              subtitle: 'كل الملفات التجريبية في مكان واحد.',
-            ),
-            const SizedBox(height: 18),
-            const DemoBadge(compact: true),
-            const SizedBox(height: 18),
-            SnowyTextField(
-              controller: _searchController,
-              textInputAction: TextInputAction.search,
-              onFieldSubmitted: (_) => FocusScope.of(context).unfocus(),
-              onChanged: (value) => setState(() => _query = value),
-              decoration: InputDecoration(
-                labelText: 'بحث عن مريض',
-                hintText: 'اكتب الاسم أو رقم الملف',
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: _query.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'مسح البحث',
-                        onPressed: _clearSearch,
-                        icon: const Icon(Icons.close_rounded),
-                      ),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
-                  borderSide: const BorderSide(color: Color(0xFFE7EEEC)),
+  Widget build(BuildContext context) =>
+      BlocBuilder<PatientsCubit, PatientsState>(
+        builder: (context, state) => Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1040),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(24, 22, 24, 28),
+              children: [
+                const PageHeader(
+                  title: 'المرضى',
+                  subtitle: 'ملفات محفوظة على الجهاز الحالي.',
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
-                  borderSide: const BorderSide(color: Color(0xFFE7EEEC)),
+                const SizedBox(height: 18),
+                const DemoBadge(compact: true),
+                const SizedBox(height: 18),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SnowyButton(
+                    text: 'إضافة مريض',
+                    icon: const Icon(Icons.person_add_alt_1),
+                    onPressed:
+                        state.status == LoadStatus.loading ||
+                            state.status == LoadStatus.error
+                        ? null
+                        : _add,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 14),
+                SnowyTextField(
+                  controller: _searchController,
+                  label: 'بحث عن مريض',
+                  hint: 'اكتب الاسم أو رقم الملف أو التليفون',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  textInputAction: TextInputAction.search,
+                  onChanged: context.read<PatientsCubit>().search,
+                  suffixIcon: state.query.isEmpty
+                      ? null
+                      : const Icon(Icons.close_rounded),
+                  suffixTooltip: 'مسح البحث',
+                  onSuffixPressed: () {
+                    _searchController.clear();
+                    context.read<PatientsCubit>().search('');
+                  },
+                ),
+                const SizedBox(height: 14),
+                if (state.status == LoadStatus.loading)
+                  const DataStateView(
+                    message: 'جاري تحميل المرضى',
+                    loading: true,
+                  )
+                else if (state.status == LoadStatus.error)
+                  DataStateView(
+                    message: state.error!,
+                    onRetry: context.read<PatientsCubit>().load,
+                  )
+                else ...[
+                  Text(
+                    '${state.results.length} ملف من ${state.patients.length}',
+                    style: const TextStyle(color: Color(0xFF71817F)),
+                  ),
+                  const SizedBox(height: 8),
+                  ...state.results.map(
+                    (p) => PatientRow(
+                      patient: p,
+                      onTap: () => widget.onPatientTap(p),
+                      outlined: true,
+                    ),
+                  ),
+                  if (state.results.isEmpty)
+                    DataStateView(
+                      message: state.patients.isEmpty
+                          ? 'مفيش ملفات لسه. أضف أول مريض.'
+                          : 'ملقيناش نتائج. جرّب اسم أو رقم ملف تاني.',
+                    ),
+                ],
+              ],
             ),
-            const SizedBox(height: 14),
-            Text(
-              _patientCountLabel(results.length),
-              style: const TextStyle(color: Color(0xFF71817F)),
-            ),
-            const SizedBox(height: 8),
-            ...results.map(
-              (patient) => PatientRow(
-                patient: patient,
-                onTap: () => widget.onPatientTap(patient),
-                outlined: true,
-              ),
-            ),
-            if (results.isEmpty) const _EmptySearchState(),
-          ],
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class _EmptySearchState extends StatelessWidget {
-  const _EmptySearchState();
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-        child: Column(
-          children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: const BoxDecoration(
-                color: Color(0xFFE7F5F2),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.person_search_outlined,
-                color: SnowyColors.teal,
-                size: 25,
-              ),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'ملقيناش نتائج',
-              style: TextStyle(
-                color: SnowyColors.ink,
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 5),
-            const Text(
-              'جرّب اسم تاني أو رقم ملف مختلف.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFF71817F)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+      );
 }
 
 class PatientProfileScreen extends StatelessWidget {
   const PatientProfileScreen({
-    required this.patient,
+    required this.patientId,
     required this.onBack,
+    required this.backLabel,
     super.key,
   });
-
-  final DemoPatient patient;
+  final String patientId, backLabel;
   final VoidCallback onBack;
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) =>
+        PatientProfileCubit(context.read<PatientRepository>(), patientId)
+          ..load(),
+    child: _ProfileContent(onBack: onBack, backLabel: backLabel),
+  );
+}
+
+class _ProfileContent extends StatelessWidget {
+  const _ProfileContent({required this.onBack, required this.backLabel});
+  final VoidCallback onBack;
+  final String backLabel;
+  Future<void> _edit(BuildContext context, Patient patient) async {
+    final updated = await showPatientEditor(context, patient: patient);
+    if (!context.mounted || updated == null) return;
+    context.read<PatientsCubit>().saved(updated);
+    await context.read<PatientProfileCubit>().load();
+  }
 
   @override
-  Widget build(BuildContext context) {
-    return Center(
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<PatientProfileCubit, PatientProfileState>(
+    builder: (context, state) => Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1120),
         child: ListView(
@@ -181,278 +166,168 @@ class PatientProfileScreen extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: SnowyButton(
-                variant: SnowyButtonVariant.secondary,
+                text: backLabel,
                 onPressed: onBack,
+                variant: SnowyButtonVariant.secondary,
                 icon: const Icon(Icons.arrow_forward_rounded),
-                text: 'رجوع للمرضى',
               ),
             ),
-            const SizedBox(height: 5),
             const DemoBadge(compact: true),
             const SizedBox(height: 16),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 29,
-                      backgroundColor: patient.color,
-                      child: Text(
-                        patient.initials,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          color: SnowyColors.ink,
-                          fontWeight: FontWeight.w800,
+            if (state.status == LoadStatus.loading)
+              const DataStateView(message: 'جاري تحميل الملف', loading: true)
+            else if (state.status == LoadStatus.error)
+              DataStateView(
+                message: 'تعذّر تحميل الملف',
+                onRetry: context.read<PatientProfileCubit>().load,
+              )
+            else if (state.patient == null)
+              const DataStateView(message: 'ملف المريض غير موجود')
+            else ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 29,
+                        backgroundColor: state.patient!.color,
+                        child: Text(state.patient!.initials),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              state.patient!.fullName,
+                              style: const TextStyle(
+                                fontSize: 21,
+                                fontWeight: FontWeight.w800,
+                                color: SnowyColors.ink,
+                              ),
+                            ),
+                            Text('رقم الملف ${state.patient!.fileNumber}'),
+                          ],
                         ),
                       ),
+                    ],
+                  ),
+                ),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SnowyButton(
+                  text: 'تعديل بيانات المريض',
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () => _edit(context, state.patient!),
+                ),
+              ),
+              const SizedBox(height: 14),
+              LayoutBuilder(
+                builder: (context, box) {
+                  final contact = ContentPanel(
+                    title: 'بيانات الملف',
+                    child: Column(
+                      children: [
+                        _InfoLine(
+                          label: 'رقم التواصل',
+                          value: state.patient!.phone ?? 'غير مسجل',
+                        ),
+                        _InfoLine(
+                          label: 'تاريخ الميلاد',
+                          value: state.patient!.dateOfBirth == null
+                              ? 'غير مسجل'
+                              : DateFormat(
+                                  'yyyy-MM-dd',
+                                ).format(state.patient!.dateOfBirth!),
+                        ),
+                        _InfoLine(
+                          label: 'النوع',
+                          value: switch (state.patient!.gender) {
+                            PatientGender.male => 'ذكر',
+                            PatientGender.female => 'أنثى',
+                            null => 'غير محدد',
+                          },
+                        ),
+                        _InfoLine(
+                          label: 'العنوان',
+                          value: state.patient!.address ?? 'غير مسجل',
+                        ),
+                        _InfoLine(
+                          label: 'حالة الملف',
+                          value: state.patient!.isArchived ? 'مؤرشف' : 'نشط',
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            patient.name,
-                            style: const TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.w800,
-                              color: SnowyColors.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            'رقم الملف ${patient.fileNumber}',
-                            style: const TextStyle(color: Color(0xFF748380)),
-                          ),
-                        ],
+                  );
+                  const treatment = ContentPanel(
+                    title: 'خطة العلاج',
+                    child: Text(
+                      'لا توجد خطة علاج محفوظة. إدارة العلاج خارج نطاق النسخة الحالية.',
+                    ),
+                  );
+                  return box.maxWidth < 670
+                      ? Column(
+                          children: [
+                            contact,
+                            const SizedBox(height: 14),
+                            treatment,
+                          ],
+                        )
+                      : Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: contact),
+                            const SizedBox(width: 14),
+                            const Expanded(child: treatment),
+                          ],
+                        );
+                },
+              ),
+              const SizedBox(height: 14),
+              ContentPanel(
+                title: 'الزيارات المحفوظة',
+                child: Column(
+                  children: [
+                    if (state.visits.isEmpty)
+                      const Text('لا توجد زيارات محفوظة لهذا المريض.'),
+                    ...state.visits.map(
+                      (v) => ListTile(
+                        title: Text(v.title),
+                        subtitle: Text(DateFormat('yyyy-MM-dd').format(v.date)),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 14),
-            LayoutBuilder(
-              builder: (context, box) {
-                final narrow = box.maxWidth < 670;
-                final contact = _ProfileInfoCard(patient: patient);
-                final treatment = const _TreatmentCard();
-                return narrow
-                    ? Column(
-                        children: [
-                          contact,
-                          const SizedBox(height: 14),
-                          treatment,
-                        ],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: contact),
-                          const SizedBox(width: 14),
-                          Expanded(child: treatment),
-                        ],
-                      );
-              },
-            ),
-            const SizedBox(height: 14),
-            const _VisitsCard(),
+            ],
           ],
         ),
       ),
-    );
-  }
-}
-
-class _ProfileInfoCard extends StatelessWidget {
-  const _ProfileInfoCard({required this.patient});
-
-  final DemoPatient patient;
-
-  @override
-  Widget build(BuildContext context) {
-    return ContentPanel(
-      title: 'بيانات الملف',
-      child: Column(
-        children: [
-          _InfoLine(
-            icon: Icons.phone_outlined,
-            label: 'رقم تواصل تدريبي',
-            value: patient.phone,
-          ),
-          const Divider(height: 1),
-          const _InfoLine(
-            icon: Icons.location_on_outlined,
-            label: 'الفرع',
-            value: 'فرع تجريبي',
-          ),
-          const Divider(height: 1),
-          _InfoLine(
-            icon: Icons.event_outlined,
-            label: 'آخر زيارة',
-            value: patient.lastVisit,
-          ),
-        ],
-      ),
-    );
-  }
+    ),
+  );
 }
 
 class _InfoLine extends StatelessWidget {
-  const _InfoLine({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
+  const _InfoLine({required this.label, required this.value});
+  final String label, value;
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13),
-      child: Row(
-        children: [
-          Icon(icon, size: 19, color: SnowyColors.teal),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              label,
-              style: const TextStyle(color: Color(0xFF71817F)),
-            ),
-          ),
-          Text(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Text(label, style: const TextStyle(color: Color(0xFF71817F))),
+        ),
+        Expanded(
+          child: Text(
             value,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              color: SnowyColors.ink,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TreatmentCard extends StatelessWidget {
-  const _TreatmentCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return const ContentPanel(
-      title: 'خطة العلاج',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'متابعة دورية',
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              color: SnowyColors.ink,
-            ),
-          ),
-          const SizedBox(height: 6),
-          const Text(
-            'ملخص تدريبي — لا يمثل خطة طبية حقيقية.',
-            style: TextStyle(color: Color(0xFF788784), fontSize: 12),
-          ),
-          const SizedBox(height: 14),
-          ClipRRect(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
-            child: const LinearProgressIndicator(
-              value: .6,
-              minHeight: 8,
-              backgroundColor: Color(0xFFE8EFED),
-              color: SnowyColors.teal,
-            ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            '٣ من ٥ زيارات تجريبية',
-            style: TextStyle(fontSize: 12, color: Color(0xFF71817F)),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _VisitsCard extends StatelessWidget {
-  const _VisitsCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return const ContentPanel(
-      title: 'تاريخ الزيارات التجريبي',
-      child: Column(
-        children: [
-          _VisitRow(
-            date: '٨ نوفمبر ٢٠٢٦',
-            title: 'متابعة دورية',
-            branch: 'فرع تجريبي',
-          ),
-          Divider(height: 1),
-          _VisitRow(
-            date: '٢١ أكتوبر ٢٠٢٦',
-            title: 'فحص أولي',
-            branch: 'فرع تجريبي',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _VisitRow extends StatelessWidget {
-  const _VisitRow({
-    required this.date,
-    required this.title,
-    required this.branch,
-  });
-
-  final String date;
-  final String title;
-  final String branch;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13),
-      child: Row(
-        children: [
-          const Icon(Icons.history_rounded, color: SnowyColors.teal),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: SnowyColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  branch,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF788784),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Text(
-            date,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF71817F)),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
