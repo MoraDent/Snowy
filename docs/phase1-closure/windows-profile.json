@@ -1,0 +1,1062 @@
+{
+  "conditions": {
+    "mode": "Flutter Profile (untraced comparative runs)",
+    "display_w": 1280,
+    "display_h": 1024,
+    "display_hz": 60,
+    "dpr": 1,
+    "cpu": "Intel Core i3-10100",
+    "gpu": "Intel UHD Graphics 630",
+    "gpu_driver": "31.0.101.1999",
+    "ram_bytes": 8410030080,
+    "power": "Balanced",
+    "sequence": [
+      [
+        1024,
+        768
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "interval_ms": 240
+  },
+  "comparison": {
+    "blank": {
+      "resize_to_ui_end_ms": {
+        "n": 64,
+        "median": 26.098,
+        "p95": 44.134,
+        "max": 63.919,
+        "p99": 63.919
+      },
+      "first_raster_completion_ms": {
+        "n": 64,
+        "median": 36.25,
+        "p95": 38.585,
+        "max": 42.53,
+        "p99": 42.53
+      },
+      "frame_build_ms": {
+        "n": 128,
+        "median": 0.115,
+        "p95": 0.299,
+        "max": 0.364,
+        "p99": 0.321
+      },
+      "frame_raster_ms": {
+        "n": 128,
+        "median": 17.153,
+        "p95": 28.538,
+        "max": 29.546,
+        "p99": 29.381
+      },
+      "frame_total_span_ms": {
+        "n": 128,
+        "median": 22.849,
+        "p95": 29.952,
+        "max": 30.265,
+        "p99": 30.224
+      },
+      "first_raster_frame_ms": {
+        "n": 64,
+        "median": 27.846,
+        "p95": 28.952,
+        "max": 29.546,
+        "p99": 29.546
+      },
+      "first_raster_frame_ms_by_target_width": {
+        "1024": {
+          "n": 16,
+          "median": 27.716,
+          "p95": 29.546,
+          "max": 29.546
+        },
+        "1366": {
+          "n": 32,
+          "median": 27.784,
+          "p95": 28.952,
+          "max": 29.381
+        },
+        "1920": {
+          "n": 16,
+          "median": 28.008,
+          "p95": 28.848,
+          "max": 28.848
+        }
+      },
+      "all_raster_frames_over_16_7_ms": 64,
+      "rss_after_mib": [
+        436.4,
+        438.6
+      ],
+      "process_cpu_percent_one_core_equivalent": [
+        2.0,
+        2.0
+      ],
+      "individual_runs": [
+        {
+          "run": "1",
+          "resize_median_ms": 25.953,
+          "raster_median_ms": 17.21
+        },
+        {
+          "run": "2",
+          "resize_median_ms": 26.25,
+          "raster_median_ms": 16.852
+        }
+      ],
+      "coarse_windows_gpu_activity": {
+        "sample_count": 25,
+        "3D_median_percent": 1.32,
+        "3D_max_percent": 26.32,
+        "copy_max_percent": 0.0
+      }
+    },
+    "frozen": {
+      "resize_to_ui_end_ms": {
+        "n": 64,
+        "median": 41.12,
+        "p95": 59.726,
+        "max": 207.996,
+        "p99": 207.996
+      },
+      "first_raster_completion_ms": {
+        "n": 64,
+        "median": 36.606,
+        "p95": 53.362,
+        "max": 54.499,
+        "p99": 54.499
+      },
+      "frame_build_ms": {
+        "n": 128,
+        "median": 0.117,
+        "p95": 0.346,
+        "max": 0.392,
+        "p99": 0.373
+      },
+      "frame_raster_ms": {
+        "n": 128,
+        "median": 19.457,
+        "p95": 28.893,
+        "max": 45.127,
+        "p99": 44.876
+      },
+      "frame_total_span_ms": {
+        "n": 128,
+        "median": 21.697,
+        "p95": 30.042,
+        "max": 46.16,
+        "p99": 46.141
+      },
+      "first_raster_frame_ms": {
+        "n": 64,
+        "median": 27.944,
+        "p95": 44.415,
+        "max": 45.127,
+        "p99": 45.127
+      },
+      "first_raster_frame_ms_by_target_width": {
+        "1024": {
+          "n": 16,
+          "median": 27.244,
+          "p95": 28.893,
+          "max": 28.893
+        },
+        "1366": {
+          "n": 32,
+          "median": 27.898,
+          "p95": 28.562,
+          "max": 28.632
+        },
+        "1920": {
+          "n": 16,
+          "median": 28.367,
+          "p95": 45.127,
+          "max": 45.127
+        }
+      },
+      "all_raster_frames_over_16_7_ms": 64,
+      "rss_after_mib": [
+        498.5,
+        553.2
+      ],
+      "process_cpu_percent_one_core_equivalent": [
+        2.4,
+        1.0
+      ],
+      "individual_runs": [
+        {
+          "run": "1",
+          "resize_median_ms": 40.688,
+          "raster_median_ms": 18.174
+        },
+        {
+          "run": "2",
+          "resize_median_ms": 41.408,
+          "raster_median_ms": 19.587
+        }
+      ],
+      "coarse_windows_gpu_activity": {
+        "sample_count": 24,
+        "3D_median_percent": 1.97,
+        "3D_max_percent": 31.48,
+        "copy_max_percent": 0.0
+      }
+    },
+    "empty": {
+      "resize_to_ui_end_ms": {
+        "n": 64,
+        "median": 58.52,
+        "p95": 92.019,
+        "max": 109.057,
+        "p99": 109.057
+      },
+      "first_raster_completion_ms": {
+        "n": 64,
+        "median": 55.114,
+        "p95": 87.2,
+        "max": 87.429,
+        "p99": 87.429
+      },
+      "frame_build_ms": {
+        "n": 128,
+        "median": 1.796,
+        "p95": 14.03,
+        "max": 14.574,
+        "p99": 14.435
+      },
+      "frame_raster_ms": {
+        "n": 128,
+        "median": 35.644,
+        "p95": 70.123,
+        "max": 75.171,
+        "p99": 74.686
+      },
+      "frame_total_span_ms": {
+        "n": 128,
+        "median": 45.242,
+        "p95": 78.933,
+        "max": 79.198,
+        "p99": 79.184
+      },
+      "first_raster_frame_ms": {
+        "n": 64,
+        "median": 41.892,
+        "p95": 72.098,
+        "max": 75.171,
+        "p99": 75.171
+      },
+      "first_raster_frame_ms_by_target_width": {
+        "1024": {
+          "n": 16,
+          "median": 41.383,
+          "p95": 62.668,
+          "max": 62.668
+        },
+        "1366": {
+          "n": 32,
+          "median": 39.171,
+          "p95": 48.604,
+          "max": 49.029
+        },
+        "1920": {
+          "n": 16,
+          "median": 64.355,
+          "p95": 75.171,
+          "max": 75.171
+        }
+      },
+      "all_raster_frames_over_16_7_ms": 85,
+      "rss_after_mib": [
+        936.9,
+        911.9
+      ],
+      "process_cpu_percent_one_core_equivalent": [
+        13.3,
+        13.5
+      ],
+      "individual_runs": [
+        {
+          "run": "1",
+          "resize_median_ms": 58.605,
+          "raster_median_ms": 36.42
+        },
+        {
+          "run": "2",
+          "resize_median_ms": 58.417,
+          "raster_median_ms": 33.304
+        }
+      ],
+      "coarse_windows_gpu_activity": {
+        "sample_count": 25,
+        "3D_median_percent": 10.44,
+        "3D_max_percent": 23.64,
+        "copy_max_percent": 0.0
+      }
+    },
+    "busy": {
+      "resize_to_ui_end_ms": {
+        "n": 64,
+        "median": 74.964,
+        "p95": 142.012,
+        "max": 225.885,
+        "p99": 225.885
+      },
+      "first_raster_completion_ms": {
+        "n": 64,
+        "median": 70.456,
+        "p95": 136.19,
+        "max": 203.064,
+        "p99": 203.064
+      },
+      "frame_build_ms": {
+        "n": 128,
+        "median": 2.483,
+        "p95": 18.568,
+        "max": 21.583,
+        "p99": 19.633
+      },
+      "frame_raster_ms": {
+        "n": 128,
+        "median": 39.578,
+        "p95": 92.751,
+        "max": 189.532,
+        "p99": 126.915
+      },
+      "frame_total_span_ms": {
+        "n": 128,
+        "median": 45.722,
+        "p95": 112.238,
+        "max": 195.165,
+        "p99": 145.784
+      },
+      "first_raster_frame_ms": {
+        "n": 64,
+        "median": 53.41,
+        "p95": 118.138,
+        "max": 189.532,
+        "p99": 189.532
+      },
+      "first_raster_frame_ms_by_target_width": {
+        "1024": {
+          "n": 16,
+          "median": 59.989,
+          "p95": 110.772,
+          "max": 110.772
+        },
+        "1366": {
+          "n": 32,
+          "median": 45.821,
+          "p95": 60.611,
+          "max": 60.652
+        },
+        "1920": {
+          "n": 16,
+          "median": 90.607,
+          "p95": 189.532,
+          "max": 189.532
+        }
+      },
+      "all_raster_frames_over_16_7_ms": 122,
+      "rss_after_mib": [
+        889.5,
+        950.3
+      ],
+      "process_cpu_percent_one_core_equivalent": [
+        19.0,
+        19.0
+      ],
+      "individual_runs": [
+        {
+          "run": "1",
+          "resize_median_ms": 74.892,
+          "raster_median_ms": 39.08
+        },
+        {
+          "run": "2",
+          "resize_median_ms": 75.308,
+          "raster_median_ms": 39.77
+        }
+      ],
+      "coarse_windows_gpu_activity": {
+        "sample_count": 24,
+        "3D_median_percent": 11.75,
+        "3D_max_percent": 29.95,
+        "copy_max_percent": 0.0
+      }
+    }
+  },
+  "trace": {
+    "event_count": 32574,
+    "top_events": [
+      {
+        "name": "RenderSemanticsAnnotations",
+        "sum_ms": 324.1,
+        "duration_ms": {
+          "n": 1140,
+          "median": 0.046,
+          "p95": 0.195,
+          "max": 9.163,
+          "p99": 8.944
+        }
+      },
+      {
+        "name": "GPURasterizer::Draw",
+        "sum_ms": 265.24,
+        "duration_ms": {
+          "n": 7,
+          "median": 29.961,
+          "p95": 65.999,
+          "max": 65.999
+        }
+      },
+      {
+        "name": "Rasterizer::DoDraw",
+        "sum_ms": 265.21,
+        "duration_ms": {
+          "n": 7,
+          "median": 29.956,
+          "p95": 65.994,
+          "max": 65.994
+        }
+      },
+      {
+        "name": "Rasterizer::DrawToSurfaces",
+        "sum_ms": 265.13,
+        "duration_ms": {
+          "n": 7,
+          "median": 29.951,
+          "p95": 65.98,
+          "max": 65.98
+        }
+      },
+      {
+        "name": "DartIsolate::HandleMessage",
+        "sum_ms": 219.69,
+        "duration_ms": {
+          "n": 3,
+          "median": 72.475,
+          "p95": 74.856,
+          "max": 74.856
+        }
+      },
+      {
+        "name": "Dart_HandleMessage",
+        "sum_ms": 219.66,
+        "duration_ms": {
+          "n": 3,
+          "median": 72.463,
+          "p95": 74.843,
+          "max": 74.843
+        }
+      },
+      {
+        "name": "ReactorGLES::React",
+        "sum_ms": 196.47,
+        "duration_ms": {
+          "n": 8,
+          "median": 23.163,
+          "p95": 41.977,
+          "max": 41.977
+        }
+      },
+      {
+        "name": "impeller::ReactorGLES::ReactOnce",
+        "sum_ms": 196.46,
+        "duration_ms": {
+          "n": 8,
+          "median": 23.161,
+          "p95": 41.977,
+          "max": 41.977
+        }
+      },
+      {
+        "name": "impeller::ReactorGLES::FlushOps",
+        "sum_ms": 194.92,
+        "duration_ms": {
+          "n": 8,
+          "median": 22.77,
+          "p95": 41.975,
+          "max": 41.975
+        }
+      },
+      {
+        "name": "ReactorGLES::Operation",
+        "sum_ms": 193.97,
+        "duration_ms": {
+          "n": 632,
+          "median": 0.106,
+          "p95": 0.627,
+          "max": 8.583,
+          "p99": 6.536
+        }
+      },
+      {
+        "name": "RenderPassGLES::EncodeCommandsInReactor",
+        "sum_ms": 193.08,
+        "duration_ms": {
+          "n": 632,
+          "median": 0.105,
+          "p95": 0.626,
+          "max": 8.58,
+          "p99": 6.534
+        }
+      },
+      {
+        "name": "RenderRepaintBoundary",
+        "sum_ms": 167.76,
+        "duration_ms": {
+          "n": 80,
+          "median": 0.105,
+          "p95": 8.866,
+          "max": 9.17,
+          "p99": 9.17
+        }
+      },
+      {
+        "name": "RenderPointerListener",
+        "sum_ms": 147.61,
+        "duration_ms": {
+          "n": 448,
+          "median": 0.037,
+          "p95": 0.209,
+          "max": 9.137,
+          "p99": 8.509
+        }
+      },
+      {
+        "name": "RenderFlex",
+        "sum_ms": 124.44,
+        "duration_ms": {
+          "n": 496,
+          "median": 0.018,
+          "p95": 1.462,
+          "max": 8.707,
+          "p99": 7.387
+        }
+      },
+      {
+        "name": "FlutterCompositorPresentLayers",
+        "sum_ms": 115.07,
+        "duration_ms": {
+          "n": 8,
+          "median": 10.954,
+          "p95": 34.02,
+          "max": 34.02
+        }
+      },
+      {
+        "name": "_RenderSnapshotWidget",
+        "sum_ms": 105.35,
+        "duration_ms": {
+          "n": 32,
+          "median": 1.971,
+          "p95": 9.037,
+          "max": 9.039
+        }
+      },
+      {
+        "name": "Listener",
+        "sum_ms": 82.15,
+        "duration_ms": {
+          "n": 235,
+          "median": 0.056,
+          "p95": 1.849,
+          "max": 7.33,
+          "p99": 7.267
+        }
+      },
+      {
+        "name": "Semantics",
+        "sum_ms": 78.4,
+        "duration_ms": {
+          "n": 584,
+          "median": 0.071,
+          "p95": 0.375,
+          "max": 7.233,
+          "p99": 0.702
+        }
+      },
+      {
+        "name": "Dart_InvokeClosure",
+        "sum_ms": 67.99,
+        "duration_ms": {
+          "n": 41,
+          "median": 0.022,
+          "p95": 11.762,
+          "max": 29.861
+        }
+      },
+      {
+        "name": "VsyncProcessCallback",
+        "sum_ms": 67.54,
+        "duration_ms": {
+          "n": 7,
+          "median": 0.127,
+          "p95": 29.947,
+          "max": 29.947
+        }
+      },
+      {
+        "name": "Animator::BeginFrame",
+        "sum_ms": 67.5,
+        "duration_ms": {
+          "n": 7,
+          "median": 0.122,
+          "p95": 29.934,
+          "max": 29.934
+        }
+      },
+      {
+        "name": "_RenderLayoutBuilder",
+        "sum_ms": 65.35,
+        "duration_ms": {
+          "n": 120,
+          "median": 0.048,
+          "p95": 3.613,
+          "max": 8.121,
+          "p99": 8.082
+        }
+      },
+      {
+        "name": "Row",
+        "sum_ms": 60.59,
+        "duration_ms": {
+          "n": 156,
+          "median": 0.037,
+          "p95": 1.982,
+          "max": 9.164,
+          "p99": 7.47
+        }
+      },
+      {
+        "name": "DecoratedBox",
+        "sum_ms": 59.95,
+        "duration_ms": {
+          "n": 151,
+          "median": 0.075,
+          "p95": 1.928,
+          "max": 7.481,
+          "p99": 5.018
+        }
+      },
+      {
+        "name": "RenderDecoratedBox",
+        "sum_ms": 59.15,
+        "duration_ms": {
+          "n": 304,
+          "median": 0.026,
+          "p95": 0.344,
+          "max": 8.557,
+          "p99": 3.801
+        }
+      },
+      {
+        "name": "IconTheme",
+        "sum_ms": 58.78,
+        "duration_ms": {
+          "n": 80,
+          "median": 0.145,
+          "p95": 3.364,
+          "max": 12.259,
+          "p99": 12.259
+        }
+      },
+      {
+        "name": "NotificationListener<ScrollMetricsNotification>",
+        "sum_ms": 57.35,
+        "duration_ms": {
+          "n": 21,
+          "median": 1.3,
+          "p95": 8.255,
+          "max": 11.81
+        }
+      },
+      {
+        "name": "Material",
+        "sum_ms": 54.8,
+        "duration_ms": {
+          "n": 144,
+          "median": 0.131,
+          "p95": 1.098,
+          "max": 11.771,
+          "p99": 8.237
+        }
+      },
+      {
+        "name": "RenderIgnorePointer",
+        "sum_ms": 52.57,
+        "duration_ms": {
+          "n": 44,
+          "median": 0.029,
+          "p95": 8.497,
+          "max": 9.028
+        }
+      },
+      {
+        "name": "NotificationListener<LayoutChangedNotification>",
+        "sum_ms": 51.43,
+        "duration_ms": {
+          "n": 144,
+          "median": 0.105,
+          "p95": 1.075,
+          "max": 11.73,
+          "p99": 8.205
+        }
+      },
+      {
+        "name": "_InkFeatures",
+        "sum_ms": 50.99,
+        "duration_ms": {
+          "n": 144,
+          "median": 0.102,
+          "p95": 1.072,
+          "max": 11.724,
+          "p99": 8.2
+        }
+      },
+      {
+        "name": "AnimatedDefaultTextStyle",
+        "sum_ms": 50.79,
+        "duration_ms": {
+          "n": 156,
+          "median": 0.096,
+          "p95": 1.069,
+          "max": 11.718,
+          "p99": 8.194
+        }
+      },
+      {
+        "name": "BUILD",
+        "sum_ms": 50.73,
+        "duration_ms": {
+          "n": 69,
+          "median": 0.04,
+          "p95": 4.632,
+          "max": 16.493,
+          "p99": 16.493
+        }
+      },
+      {
+        "name": "RenderSemanticsGestureHandler",
+        "sum_ms": 50.62,
+        "duration_ms": {
+          "n": 32,
+          "median": 0.011,
+          "p95": 8.506,
+          "max": 8.542
+        }
+      },
+      {
+        "name": "DefaultTextStyle",
+        "sum_ms": 50.17,
+        "duration_ms": {
+          "n": 159,
+          "median": 0.091,
+          "p95": 1.063,
+          "max": 11.707,
+          "p99": 8.185
+        }
+      },
+      {
+        "name": "RenderConstrainedBox",
+        "sum_ms": 49.98,
+        "duration_ms": {
+          "n": 754,
+          "median": 0.005,
+          "p95": 0.272,
+          "max": 2.335,
+          "p99": 1.816
+        }
+      },
+      {
+        "name": "RepaintBoundary",
+        "sum_ms": 49.61,
+        "duration_ms": {
+          "n": 30,
+          "median": 0.682,
+          "p95": 7.293,
+          "max": 7.335
+        }
+      },
+      {
+        "name": "MediaQuery",
+        "sum_ms": 46.48,
+        "duration_ms": {
+          "n": 67,
+          "median": 0.026,
+          "p95": 6.328,
+          "max": 9.447,
+          "p99": 9.447
+        }
+      },
+      {
+        "name": "RenderMouseRegion",
+        "sum_ms": 45.29,
+        "duration_ms": {
+          "n": 400,
+          "median": 0.039,
+          "p95": 0.137,
+          "max": 8.536,
+          "p99": 0.325
+        }
+      },
+      {
+        "name": "RenderPadding",
+        "sum_ms": 42.14,
+        "duration_ms": {
+          "n": 444,
+          "median": 0.018,
+          "p95": 0.164,
+          "max": 8.711,
+          "p99": 0.314
+        }
+      },
+      {
+        "name": "SizedBox",
+        "sum_ms": 41.97,
+        "duration_ms": {
+          "n": 197,
+          "median": 0.007,
+          "p95": 1.076,
+          "max": 4.878,
+          "p99": 4.585
+        }
+      },
+      {
+        "name": "Padding",
+        "sum_ms": 41.72,
+        "duration_ms": {
+          "n": 273,
+          "median": 0.034,
+          "p95": 0.399,
+          "max": 9.413,
+          "p99": 2.443
+        }
+      },
+      {
+        "name": "NotificationListener<ScrollNotification>",
+        "sum_ms": 40.99,
+        "duration_ms": {
+          "n": 18,
+          "median": 0.269,
+          "p95": 11.8,
+          "max": 11.8
+        }
+      },
+      {
+        "name": "_RenderInkFeatures",
+        "sum_ms": 40.94,
+        "duration_ms": {
+          "n": 248,
+          "median": 0.04,
+          "p95": 0.199,
+          "max": 9.012,
+          "p99": 4.48
+        }
+      },
+      {
+        "name": "CustomPaint",
+        "sum_ms": 40.46,
+        "duration_ms": {
+          "n": 170,
+          "median": 0.051,
+          "p95": 1.083,
+          "max": 7.298,
+          "p99": 4.877
+        }
+      }
+    ],
+    "relevant_events": [
+      {
+        "name": "RenderRepaintBoundary",
+        "sum_ms": 167.76,
+        "duration_ms": {
+          "n": 80,
+          "median": 0.105,
+          "p95": 8.866,
+          "max": 9.17,
+          "p99": 9.17
+        }
+      },
+      {
+        "name": "RenderRepaintBoundary.getDryBaseline",
+        "sum_ms": 0.18,
+        "duration_ms": {
+          "n": 8,
+          "median": 0.011,
+          "p95": 0.074,
+          "max": 0.074
+        }
+      },
+      {
+        "name": "_Timeline",
+        "sum_ms": 0.12,
+        "duration_ms": {
+          "n": 4,
+          "median": 0.032,
+          "p95": 0.041,
+          "max": 0.041
+        }
+      },
+      {
+        "name": "BUILD",
+        "sum_ms": 50.73,
+        "duration_ms": {
+          "n": 69,
+          "median": 0.04,
+          "p95": 4.632,
+          "max": 16.493,
+          "p99": 16.493
+        }
+      },
+      {
+        "name": "_DesktopWeekCard",
+        "sum_ms": 6.7,
+        "duration_ms": {
+          "n": 52,
+          "median": 0.138,
+          "p95": 0.189,
+          "max": 0.226,
+          "p99": 0.226
+        }
+      },
+      {
+        "name": "RenderTapRegionSurface",
+        "sum_ms": 26.77,
+        "duration_ms": {
+          "n": 8,
+          "median": 2.014,
+          "p95": 9.156,
+          "max": 9.156
+        }
+      },
+      {
+        "name": "LAYOUT",
+        "sum_ms": 26.7,
+        "duration_ms": {
+          "n": 8,
+          "median": 1.994,
+          "p95": 9.184,
+          "max": 9.184
+        }
+      },
+      {
+        "name": "LAYOUT (root)",
+        "sum_ms": 26.72,
+        "duration_ms": {
+          "n": 8,
+          "median": 1.996,
+          "p95": 9.188,
+          "max": 9.188
+        }
+      },
+      {
+        "name": "PAINT",
+        "sum_ms": 13.5,
+        "duration_ms": {
+          "n": 8,
+          "median": 1.25,
+          "p95": 4.245,
+          "max": 4.245
+        }
+      },
+      {
+        "name": "PAINT (root)",
+        "sum_ms": 13.51,
+        "duration_ms": {
+          "n": 8,
+          "median": 1.251,
+          "p95": 4.247,
+          "max": 4.247
+        }
+      },
+      {
+        "name": "SurfaceFrame::Encode",
+        "sum_ms": 0.01,
+        "duration_ms": {
+          "n": 8,
+          "median": 0.001,
+          "p95": 0.002,
+          "max": 0.002
+        }
+      },
+      {
+        "name": "SurfaceFrame::Submit",
+        "sum_ms": 0.02,
+        "duration_ms": {
+          "n": 8,
+          "median": 0.002,
+          "p95": 0.014,
+          "max": 0.014
+        }
+      },
+      {
+        "name": "Rasterizer::DrawToSurfaces",
+        "sum_ms": 265.13,
+        "duration_ms": {
+          "n": 7,
+          "median": 29.951,
+          "p95": 65.98,
+          "max": 65.98
+        }
+      },
+      {
+        "name": "GPURasterizer::Draw",
+        "sum_ms": 265.24,
+        "duration_ms": {
+          "n": 7,
+          "median": 29.961,
+          "p95": 65.999,
+          "max": 65.999
+        }
+      },
+      {
+        "name": "RepaintBoundary",
+        "sum_ms": 49.61,
+        "duration_ms": {
+          "n": 30,
+          "median": 0.682,
+          "p95": 7.293,
+          "max": 7.335
+        }
+      },
+      {
+        "name": "DailyAgenda",
+        "sum_ms": 2.82,
+        "duration_ms": {
+          "n": 3,
+          "median": 0.959,
+          "p95": 1.526,
+          "max": 1.526
+        }
+      }
+    ]
+  },
+  "devtools_memory": {
+    "tool": "Dart DevTools 2.60.0",
+    "scenario": "busy, separate run with memory recorder",
+    "observations": 87,
+    "window_ms": 31487,
+    "process_rss_mib": [
+      711.1,
+      1025.6
+    ],
+    "dart_heap_used_mib": [
+      35.7,
+      64.3
+    ],
+    "gc_event_samples": 32,
+    "last_result": "DDS disconnected after benchmark process exit; samples were written and parsed"
+  }
+}

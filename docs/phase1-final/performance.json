@@ -1,0 +1,303 @@
+{
+  "date": "2026-11-26",
+  "android": {
+    "model": "Samsung SM-T585",
+    "version": "8.1.0",
+    "architecture": "armeabi-v7a",
+    "startup_debug": [
+      {
+        "scenario": "cold-process",
+        "sample": 1,
+        "adb_shell_roundtrip_ms": 51,
+        "adb_start_wall_ms": 8530,
+        "android_total_ms": 8299,
+        "android_wait_ms": 8356,
+        "android_launch_event_count": 1,
+        "pss_kib": 218319,
+        "swap_pss_kib": 88,
+        "training_foreground": true
+      },
+      {
+        "scenario": "cold-process",
+        "sample": 2,
+        "adb_shell_roundtrip_ms": 54,
+        "adb_start_wall_ms": 8001,
+        "android_total_ms": 7828,
+        "android_wait_ms": 7884,
+        "android_launch_event_count": 1,
+        "pss_kib": 219498,
+        "swap_pss_kib": 88,
+        "training_foreground": true
+      },
+      {
+        "scenario": "cold-process",
+        "sample": 3,
+        "adb_shell_roundtrip_ms": 52,
+        "adb_start_wall_ms": 7945,
+        "android_total_ms": 7809,
+        "android_wait_ms": 7853,
+        "android_launch_event_count": 1,
+        "pss_kib": 220353,
+        "swap_pss_kib": 89,
+        "training_foreground": true
+      },
+      {
+        "scenario": "retained-process",
+        "sample": 1,
+        "adb_shell_roundtrip_ms": 42,
+        "adb_start_wall_ms": 307,
+        "android_total_ms": 176,
+        "android_wait_ms": 197,
+        "android_launch_event_count": 0,
+        "pss_kib": 217783,
+        "swap_pss_kib": 78,
+        "training_foreground": true
+      },
+      {
+        "scenario": "retained-process",
+        "sample": 2,
+        "adb_shell_roundtrip_ms": 67,
+        "adb_start_wall_ms": 294,
+        "android_total_ms": 164,
+        "android_wait_ms": 183,
+        "android_launch_event_count": 0,
+        "pss_kib": 217717,
+        "swap_pss_kib": 77,
+        "training_foreground": true
+      },
+      {
+        "scenario": "retained-process",
+        "sample": 3,
+        "adb_shell_roundtrip_ms": 51,
+        "adb_start_wall_ms": 251,
+        "android_total_ms": 145,
+        "android_wait_ms": 163,
+        "android_launch_event_count": 0,
+        "pss_kib": 217859,
+        "swap_pss_kib": 77,
+        "training_foreground": true
+      }
+    ],
+    "startup_profile": [
+      {
+        "scenario": "cold-process",
+        "sample": 1,
+        "adb_shell_roundtrip_ms": 54,
+        "adb_start_wall_ms": 1293,
+        "android_total_ms": 1077,
+        "android_wait_ms": 1151,
+        "android_launch_event_count": 1,
+        "pss_kib": 103290,
+        "swap_pss_kib": 78,
+        "training_foreground": true
+      },
+      {
+        "scenario": "cold-process",
+        "sample": 2,
+        "adb_shell_roundtrip_ms": 47,
+        "adb_start_wall_ms": 1009,
+        "android_total_ms": 878,
+        "android_wait_ms": 913,
+        "android_launch_event_count": 1,
+        "pss_kib": 103949,
+        "swap_pss_kib": 80,
+        "training_foreground": true
+      },
+      {
+        "scenario": "cold-process",
+        "sample": 3,
+        "adb_shell_roundtrip_ms": 52,
+        "adb_start_wall_ms": 1126,
+        "android_total_ms": 867,
+        "android_wait_ms": 934,
+        "android_launch_event_count": 1,
+        "pss_kib": 102719,
+        "swap_pss_kib": 77,
+        "training_foreground": true
+      },
+      {
+        "scenario": "retained-process",
+        "sample": 1,
+        "adb_shell_roundtrip_ms": 231,
+        "adb_start_wall_ms": 325,
+        "android_total_ms": 175,
+        "android_wait_ms": 208,
+        "android_launch_event_count": 0,
+        "pss_kib": 94703,
+        "swap_pss_kib": 67,
+        "training_foreground": true
+      },
+      {
+        "scenario": "retained-process",
+        "sample": 2,
+        "adb_shell_roundtrip_ms": 62,
+        "adb_start_wall_ms": 320,
+        "android_total_ms": 188,
+        "android_wait_ms": 208,
+        "android_launch_event_count": 0,
+        "pss_kib": 94852,
+        "swap_pss_kib": 69,
+        "training_foreground": true
+      },
+      {
+        "scenario": "retained-process",
+        "sample": 3,
+        "adb_shell_roundtrip_ms": 49,
+        "adb_start_wall_ms": 253,
+        "android_total_ms": 160,
+        "android_wait_ms": 179,
+        "android_launch_event_count": 0,
+        "pss_kib": 94938,
+        "swap_pss_kib": 69,
+        "training_foreground": true
+      }
+    ],
+    "profile_agenda_pss_before": {
+      "pss_kib": 139777,
+      "swap_pss_kib": 79
+    },
+    "profile_agenda_pss_after": {
+      "pss_kib": 140208,
+      "swap_pss_kib": 70
+    },
+    "profile_appointment_details_confirmed": true,
+    "profile_timeline": {
+      "event_count": 32658,
+      "scope": "mixed training gate, agenda and interactions in one Profile trace",
+      "metrics": {
+        "Rasterizer::DrawToSurfaces": {
+          "n": 313,
+          "median_ms": 9.39,
+          "p95_ms": 22.25,
+          "max_ms": 90.7,
+          "over_16_7ms": 41
+        },
+        "GPURasterizer::Draw": {
+          "n": 313,
+          "median_ms": 9.43,
+          "p95_ms": 22.31,
+          "max_ms": 90.82,
+          "over_16_7ms": 41
+        },
+        "Animator::BeginFrame": {
+          "n": 329,
+          "median_ms": 2.73,
+          "p95_ms": 22.01,
+          "max_ms": 71.46,
+          "over_16_7ms": 22
+        }
+      }
+    },
+    "presentation_timing_available": false
+  },
+  "windows": {
+    "processor": "Intel Core i3-10100",
+    "mode": "profile",
+    "dpr": 1,
+    "resize": [
+      {
+        "width": 1024,
+        "height": 768,
+        "elapsed_ms": 104
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "elapsed_ms": 152
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "elapsed_ms": 120
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "elapsed_ms": 85
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "elapsed_ms": 101
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "elapsed_ms": 118
+      }
+    ],
+    "frames": [
+      {
+        "ui_build_us": 15742,
+        "raster_us": 78102,
+        "total_span_us": 95220
+      },
+      {
+        "ui_build_us": 171,
+        "raster_us": 21173,
+        "total_span_us": 83094
+      },
+      {
+        "ui_build_us": 7621,
+        "raster_us": 78748,
+        "total_span_us": 95221
+      },
+      {
+        "ui_build_us": 70,
+        "raster_us": 17646,
+        "total_span_us": 18412
+      },
+      {
+        "ui_build_us": 9323,
+        "raster_us": 135404,
+        "total_span_us": 145193
+      },
+      {
+        "ui_build_us": 75,
+        "raster_us": 30391,
+        "total_span_us": 31551
+      },
+      {
+        "ui_build_us": 10616,
+        "raster_us": 50532,
+        "total_span_us": 61570
+      },
+      {
+        "ui_build_us": 83,
+        "raster_us": 20860,
+        "total_span_us": 22396
+      },
+      {
+        "ui_build_us": 18608,
+        "raster_us": 41435,
+        "total_span_us": 61230
+      },
+      {
+        "ui_build_us": 203,
+        "raster_us": 31012,
+        "total_span_us": 32173
+      },
+      {
+        "ui_build_us": 8631,
+        "raster_us": 68599,
+        "total_span_us": 78248
+      },
+      {
+        "ui_build_us": 70,
+        "raster_us": 27509,
+        "total_span_us": 28359
+      },
+      {
+        "ui_build_us": 5341,
+        "raster_us": 54858,
+        "total_span_us": 61335
+      },
+      {
+        "ui_build_us": 71,
+        "raster_us": 21623,
+        "total_span_us": 22846
+      }
+    ],
+    "final_rss_bytes": 911757312
+  }
+}
