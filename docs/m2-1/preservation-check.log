@@ -1,0 +1,4 @@
+PASS: all 47 pre-existing user changes/untracked files have unchanged SHA-256.
+PASS: all pre-M2 lib/test/tool files preserved; changes limited to ten reviewed existing Dart paths.
+PASS: formatting and git diff --check.
+PASS: no staged changes or commit requested.

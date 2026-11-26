@@ -1,0 +1,13 @@
+--------- beginning of main
+--------- beginning of system
+I/flutter ( 2170): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+I/flutter ( 2170):     The application opted out of Impeller by either using the
+I/flutter ( 2170):     `--no-enable-impeller` flag or the
+I/flutter ( 2170):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+I/flutter ( 2170):     These options are going to go away in an upcoming Flutter release. Remove
+I/flutter ( 2170):     the explicit opt-out. If you need to opt-out, please report a bug describing
+I/flutter ( 2170):     the issue.
+I/flutter ( 2170): 
+I/flutter ( 2170):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+I/flutter ( 2170): 
+E/SQLiteLog( 2170): (1) parser stack overflow

@@ -158,6 +158,52 @@ void main() {
   );
 
   test(
+    'staged restricted SQL preserves all digit sets, phone masking and scope',
+    () async {
+      final store = LocalDatabase(
+        path: inMemoryDatabasePath,
+        factory: databaseFactoryFfi,
+        syntheticTraining: true,
+      );
+      addTearDown(store.close);
+      final db = await store.database;
+      final id = 'synthetic-parser-regression';
+      const phone = '+٠١٢٣٤٥٦٧٨٩\t(۰۱۲)\n-۳۴\r';
+      await db.insert('patients', {
+        'id': id,
+        'file_number': 'TEST-۰۱۲۳۴۵۶۷۸۹',
+        'full_name': 'تدريب ٠١٢٣٤٥٦٧٨٩',
+        'phone': phone,
+        'created_at': '2040-01-01T00:00:00Z',
+        'updated_at': '2040-01-01T00:00:00Z',
+        'is_archived': 0,
+      });
+      final repo = SqliteTrainingRepository(store);
+      for (final q in [
+        'تدريب 0123456789',
+        'TEST-0123456789',
+        '+0123456789(012)-34',
+      ]) {
+        final row = (await repo.projectLocal(db, q)).single;
+        expect(row.phoneLastFour, '1234');
+        expect(row.reference, 'TEST-۰۱۲۳۴۵۶۷۸۹');
+        expect(row.birthYear, isNull);
+        expect(await repo.projectLocal(db, q, syntheticOnly: true), isEmpty);
+      }
+      expect(
+        (await db.query(
+          'patients',
+          columns: ['phone'],
+          where: 'id = ?',
+          whereArgs: [id],
+        )).single['phone'],
+        phone,
+      );
+      expect(await repo.projectLocal(db, "' OR 1=1 --"), isEmpty);
+    },
+  );
+
+  test(
     'candidate Cubit discards stale requests, clears selections and supports retry',
     () async {
       final repo = TrainingFake()..controlled = true;

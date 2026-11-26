@@ -1,0 +1,14 @@
+{
+  "path": "D:\\Development\\Codex_Software_Studio\\03-apps\\Snowy\\build\\app\\outputs\\flutter-apk\\snowy-training-only-m2.2-armeabi-v7a-debug.apk",
+  "bytes": 63215907,
+  "sha256": "c5a738f09667256c563650ac26a88b30841511b72dadf18981e56843d9bf762a",
+  "package": "com.example.snowy_clinic.training",
+  "label": "Snowy TRAINING ONLY M2.2",
+  "version": "0.1.0-training-m2.2",
+  "abis": [
+    "armeabi-v7a"
+  ],
+  "flutter_elf": "ELF32 ARM e_machine=40",
+  "signature": "apksigner verified debug signature; not production signing",
+  "installed_runtime": "UNVERIFIED: no connected device"
+}

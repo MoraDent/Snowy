@@ -1,0 +1,169 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart
+00:00 +0: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart: load failure retry, empty state and persistent search after save/reload
+00:00 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart: save blocks repeated submissions and retries after failure
+00:01 +2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/date_and_search_test.dart: PatientForm displays, clears and submits a date-only birth date with dirty tracking
+00:03 +3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:03 +4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:06 +5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:06 +6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table identity_reviews already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE identity_reviews (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES registration_operations(id),
+            state TEXT NOT NULL CHECK(state IN ('pending','reviewed','rejected','escalated')),
+            reason_code TEXT NOT NULL, evidence_json TEXT NOT NULL,
+            candidate_refs_json TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
+            reviewer_id TEXT, decision_code TEXT, updated_at TEXT NOT NULL), parameters: ) sql 'CREATE TABLE identity_reviews (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES registration_operations(id),
+            state TEXT NOT NULL CHECK(state IN ('pending','reviewed','rejected','escalated')),
+            reason_code TEXT NOT NULL, evidence_json TEXT NOT NULL,
+            candidate_refs_json TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
+            reviewer_id TEXT, decision_code TEXT, updated_at TEXT NOT NULL)' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_v3_m12_a859346\fixture.sqlite, id: 11, readOnly: false, singleInstance: true}}} during open, closing...
+00:08 +7: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +8: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +9: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +10: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +11: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +12: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +13: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +14: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +15: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +16: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +17: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +18: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +19: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:15 +20: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:15 +21: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:15 +22: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +23: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +24: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +25: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +26: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +27: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +28: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +29: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +30: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +31: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +32: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +33: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +34: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +35: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +36: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +37: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +38: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +39: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +40: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +41: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +42: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +43: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +44: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +45: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +46: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +47: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:21 +48: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:23 +49: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:24 +50: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:24 +51: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:25 +52: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:26 +53: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:27 +54: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:28 +55: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:28 +56: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:28 +57: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:29 +58: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:30 +59: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:33 +60: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:33 +61: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:33 +62: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +63: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +64: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +65: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +66: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:36 +67: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:37 +68: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:37 +69: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:38 +70: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:38 +71: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:39 +72: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:39 +73: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:40 +74: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:40 +75: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:41 +76: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:41 +77: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: administrative read cannot expose linked clinical content or full phone
+00:42 +78: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:43 +79: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed identity binding cannot inherit old synthetic identity clearance
+00:44 +80: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed identity binding cannot inherit old synthetic identity clearance
+00:44 +81: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:45 +82: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review reconciliation distinguishes not-applied, applied and conflicting payloads
+00:45 +83: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +84: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +85: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +86: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +87: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +88: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +89: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:45 +90: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +91: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +92: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +93: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +94: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +95: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +96: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +97: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +98: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +99: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:46 +100: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: legacy random audit review rows acknowledge exact retries without record rewrites
+00:46 +101: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: legacy random audit review rows acknowledge exact retries without record rewrites
+00:47 +102: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: independent v1 fixture upgrades to v3 preserving every legacy value and counter
+00:47 +103: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:48 +103: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: v1 mid-migration failure atomically rolls back schema, version and data
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table branches already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id)), parameters: ) sql 'CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m11_a22d34e3\fixture.sqlite, id: 10, readOnly: false, singleInstance: true}}} during open, closing...
+00:48 +104: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:48 +105: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:48 +106: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: independent v2 fixture upgrades to v3 preserving every legacy value and counter
+00:49 +107: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: registration recovery finds canonical intent and rejects conflicting same-ID payload
+00:49 +108: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:50 +109: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:50 +109: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: v2 mid-migration failure atomically rolls back schema, version and data
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table branches already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id)), parameters: ) sql 'CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m11_32c31777\fixture.sqlite, id: 19, readOnly: false, singleInstance: true}}} during open, closing...
+00:50 +110: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +111: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +112: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +113: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +114: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +115: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: new relationships reject missing, mismatched and falsely attributed legacy provenance
+00:52 +116: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_search_test.dart: restricted search RTL width=390.0 scale=1.0 never preloads full objects or opens profile
+00:52 +117: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +118: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +119: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +120: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +121: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +122: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +123: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +124: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:53 +125: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:54 +126: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:54 +127: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: form validates, preserves failed input, retries and prevents repeated save
+00:54 +128: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: form validates, preserves failed input, retries and prevents repeated save
+00:54 +129: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: form validates, preserves failed input, retries and prevents repeated save
+00:54 +130: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: form validates, preserves failed input, retries and prevents repeated save
+00:55 +131: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: form validates, preserves failed input, retries and prevents repeated save
+00:55 +132: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: profile data, original identity and access audit survive a new database connection
+00:55 +133: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: create update retrieve and reopen without reseeding
+00:56 +134: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: create update retrieve and reopen without reseeding
+00:56 +135: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: create update retrieve and reopen without reseeding
+00:56 +136: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: small screen editor page confirms unsaved changes; home back destination
+00:56 +137: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: unique constraint, atomic allocation, foreign keys, safe lookup
+00:58 +138: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: simulated v1 upgrade preserves patient edits and does not reseed
+01:00 +139: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: repository rejects invalid input and missing patient
+01:00 +140: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: validation of optional fields and dates
+01:00 +141: All tests passed!

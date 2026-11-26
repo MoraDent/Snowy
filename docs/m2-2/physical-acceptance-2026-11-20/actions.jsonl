@@ -1,0 +1,299 @@
+{"time": 1795174813.4594011, "action": ["tap", "إلغاء بصلاحية مستقلة"]}
+{"time": 1795174830.1998973, "action": ["tap", "تأكيد الإجراء المحلي"]}
+{"time": 1795174844.3239894, "action": ["field", "0", "M22-device-cancel-existing"]}
+{"time": 1795174864.2219417, "action": ["tap", "تأكيد الإجراء المحلي"]}
+{"time": 1795174868.1166987, "action": ["shot", "01-cancelled"]}
+{"time": 1795174902.8166595, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"]}
+{"time": 1795174921.1264548, "action": []}
+{"time": 1795174943.4891822, "action": ["tap", "موظف تسجيل تدريبي"]}
+{"time": 1795174950.5994906, "action": ["tap", "أجندة الأطباء وجداول العمل"]}
+{"time": 1795174957.5330658, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"]}
+{"time": 1795174964.4614973, "action": ["tap", "فرع التدريب المحلي"]}
+{"time": 1795174971.8022554, "action": ["tap", "2026-11-20"]}
+{"time": 1795174984.7045012, "action": ["swipe", "1300", "1100", "1300", "700"]}
+{"time": 1795174988.6242034, "action": ["shot", "02-cancelled-after-restart"]}
+{"time": 1795174995.5632198, "action": ["tap", "التاريخ والتدقيق"]}
+{"time": 1795175000.6488864, "action": ["swipe", "1300", "1100", "1300", "600"]}
+{"time": 1795175033.1554184, "action": ["shot", "03-cancellation-history"]}
+{"time": 1795175037.990827, "action": ["back"]}
+{"time": 1795175043.2204618, "action": ["swipe", "1300", "1100", "1300", "600"]}
+{"time": 1795175050.0634058, "action": ["tap", "هنا مصطفى تدريب"]}
+{"time": 1795175055.2656832, "action": ["swipe", "1300", "1100", "1300", "600"]}
+{"time": 1795175062.1528938, "action": ["tap", "طلب حجز موعد — فحص أهلية مستقل"]}
+{"time": 1795175104.744919, "action": ["tap", "طبيب الموعد — اختيار صريح"]}
+{"time": 1795175111.466678, "action": ["tap", "د. سلمى — تدريب"]}
+{"time": 1795175118.4617362, "action": ["tap", "اختيار الفرع الحالي"]}
+{"time": 1795175126.5466359, "action": ["tap", "اختيار تاريخ الموعد"]}
+{"time": 1795175133.607959, "action": ["tap", "22, الأحد"]}
+{"time": 1795175140.9416783, "action": ["tap", "حسنًا"]}
+{"time": 1795175147.7749531, "action": ["tap", "اختيار وقت البداية"]}
+{"time": 1795175154.6819947, "action": ["tap", "التبديل إلى وضع"]}
+{"time": 1795175190.8044298, "action": ["field", "0", "8"]}
+{"time": 1795175197.8672934, "action": ["tap", "حسنًا"]}
+{"time": 1795175204.7644165, "action": ["tap", "حفظ الموعد محليًا"]}
+{"time": 1795175208.664174, "action": ["shot", "04-outside-hours-rejected"]}
+{"time": 1795175244.301889, "action": ["back"]}
+{"time": 1795175249.00056, "action": ["back"]}
+{"time": 1795175255.8458474, "action": ["tap", "طبيب تدريب — منحة أجندة ونقل فقط"]}
+{"time": 1795175262.847161, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"]}
+{"time": 1795175269.6464832, "action": ["tap", "فرع التدريب المحلي"]}
+{"time": 1795175291.171011, "action": ["tap", "2026-11-20"]}
+{"time": 1795175299.1682694, "action": ["tap", "22, الأحد"]}
+{"time": 1795175306.157292, "action": ["tap", "حسنًا"]}
+{"time": 1795175311.3615985, "action": ["swipe", "1300", "1100", "1300", "550"]}
+{"time": 1795175315.2230754, "action": ["shot", "06-clinician-agenda"]}
+{"time": 1795175322.1099677, "action": ["tap", "إعادة جدولة بصلاحية مستقلة"]}
+{"time": 1795175353.1888938, "action": ["tap", "الطبيب"]}
+{"time": 1795175360.0972586, "action": ["tap", "د. عمر — تدريب"]}
+{"time": 1795175367.0957394, "action": ["tap", "2026-11-22"]}
+{"time": 1795175374.1093993, "action": ["tap", "23, الاثنين"]}
+{"time": 1795175381.0948849, "action": ["tap", "حسنًا"]}
+{"time": 1795175387.9211674, "action": ["tap", "9:08"]}
+{"time": 1795175394.735449, "action": ["tap", "التبديل إلى وضع"]}
+{"time": 1795175465.6728678, "action": ["field", "0", "00"], "result": "executed"}
+{"time": 1795175474.1907072, "action": ["field", "1", "10"], "result": "executed"}
+{"time": 1795175490.2380211, "action": ["tap", "Ø­Ø³Ù†Ù‹Ø§"], "error": "Label absent/enabled denied: Ø­Ø³Ù†Ù‹Ø§"}
+{"time": 1795175518.5574365, "action": ["dump"], "result": "executed"}
+{"time": 1795175559.0368886, "action": ["tap", "9:08"], "result": "executed"}
+{"time": 1795175565.704788, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795175590.3693013, "action": ["field", "1", "10"], "result": "executed"}
+{"time": 1795175622.4148173, "action": ["field", "0", "00"], "result": "executed"}
+{"time": 1795175625.802477, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795175635.2023313, "action": ["field", "0", "45"], "result": "executed"}
+{"time": 1795175646.4018643, "action": ["field", "1", "M22-device-reschedule-clinician"], "result": "executed"}
+{"time": 1795175650.037121, "action": ["shot", "07-reschedule-draft"], "result": "executed"}
+{"time": 1795175682.5043902, "action": ["assert", "M22-device-reschedule-clinician"], "result": "executed"}
+{"time": 1795175685.9492288, "action": ["tap", "تأكيد الإجراء المحلي"], "result": "executed"}
+{"time": 1795175687.7033339, "action": ["swipe", "1300", "450", "1300", "1100"], "result": "executed"}
+{"time": 1795175691.1158383, "action": ["tap", "2026-11-22"], "result": "executed"}
+{"time": 1795175694.687303, "action": ["tap", "23, الاثنين"], "result": "executed"}
+{"time": 1795175698.1548712, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795175699.8143446, "action": ["swipe", "1300", "1100", "1300", "700"], "result": "executed"}
+{"time": 1795175703.3682902, "action": ["shot", "09-rescheduled-clinician"], "result": "executed"}
+{"time": 1795175706.786696, "action": ["tap", "التاريخ والتدقيق"], "result": "executed"}
+{"time": 1795175708.4287398, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795175711.9759808, "action": ["shot", "10-reschedule-history"], "result": "executed"}
+{"time": 1795175740.116257, "action": ["restart"], "result": "executed"}
+{"time": 1795175749.6407666, "action": ["tap", "مدير فرع تدريب — بدون أي منحة"], "result": "executed"}
+{"time": 1795175753.9988105, "action": ["shot", "11-manager-without-grants"], "result": "executed"}
+{"time": 1795175755.41348, "action": ["back"], "result": "executed"}
+{"time": 1795175758.9396994, "action": ["tap", "مدير فرع تدريب — منح أجندة وجداول وإلغاء ونقل"], "result": "executed"}
+{"time": 1795175762.5365841, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"], "result": "executed"}
+{"time": 1795175765.9441328, "action": ["tap", "فرع التدريب المحلي"], "result": "executed"}
+{"time": 1795175769.4992924, "action": ["tap", "2026-11-20"], "result": "executed"}
+{"time": 1795175773.2803836, "action": ["tap", "23, الاثنين"], "result": "executed"}
+{"time": 1795175776.9267635, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795175778.5888958, "action": ["swipe", "1300", "1100", "1300", "700"], "result": "executed"}
+{"time": 1795175782.2367783, "action": ["shot", "12-manager-reschedule-after-restart"], "result": "executed"}
+{"time": 1795175827.668693, "action": ["tap", "جدول الطبيب"], "result": "executed"}
+{"time": 1795175829.34003, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795175851.9925175, "action": ["tap", "اختيار طبيب لعرض جدوله"], "result": "executed"}
+{"time": 1795175855.379726, "action": ["tap", "د. عمر — تدريب"], "result": "executed"}
+{"time": 1795175857.1660028, "action": ["swipe", "1300", "1100", "1300", "350"], "result": "executed"}
+{"time": 1795175858.8608356, "action": ["swipe", "1300", "1100", "1300", "350"], "result": "executed"}
+{"time": 1795175900.5536034, "action": ["tap", "2026-11-20"], "result": "executed"}
+{"time": 1795175904.1254127, "action": ["tap", "24, الثلاثاء"], "result": "executed"}
+{"time": 1795175907.6631489, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795175919.0315728, "action": ["field", "2", "M22-device-leave-24"], "result": "executed"}
+{"time": 1795175922.535091, "action": ["tap", "حفظ الاستثناء مع التدقيق"], "result": "executed"}
+{"time": 1795175926.2103071, "action": ["shot", "13-manager-leave-saved"], "result": "executed"}
+{"time": 1795175995.5693974, "action": ["tap", "2026-11-24"], "result": "executed"}
+{"time": 1795175999.1246212, "action": ["tap", "25, الأربعاء"], "result": "executed"}
+{"time": 1795176002.6420918, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176006.0717301, "action": ["tap", "إجازة/عطلة للطبيب"], "result": "executed"}
+{"time": 1795176009.4232247, "action": ["tap", "تعديل ساعات هذا اليوم"], "result": "executed"}
+{"time": 1795176023.3069994, "action": ["swipe", "1300", "1100", "1300", "500"], "result": "executed"}
+{"time": 1795176052.9703746, "action": ["field", "2", "10:00-11:00"], "result": "executed"}
+{"time": 1795176063.4141078, "action": ["field", "3", "M22-device-override-25"], "result": "executed"}
+{"time": 1795176066.8872132, "action": ["tap", "حفظ الاستثناء مع التدقيق"], "result": "executed"}
+{"time": 1795176070.5823503, "action": ["shot", "14-manager-override-saved"], "result": "executed"}
+{"time": 1795176071.878773, "action": ["back"], "result": "executed"}
+{"time": 1795176100.9744942, "action": ["tap", "موظف تسجيل تدريبي"], "result": "executed"}
+{"time": 1795176102.6827528, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795176106.076676, "action": ["tap", "هنا مصطفى تدريب"], "result": "executed"}
+{"time": 1795176107.762037, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795176111.134529, "action": ["tap", "طلب حجز موعد — فحص أهلية مستقل"], "result": "executed"}
+{"time": 1795176114.6230545, "action": ["tap", "طبيب الموعد — اختيار صريح"], "result": "executed"}
+{"time": 1795176117.9824965, "action": ["tap", "د. عمر — تدريب"], "result": "executed"}
+{"time": 1795176121.3993104, "action": ["tap", "اختيار الفرع الحالي"], "result": "executed"}
+{"time": 1795176124.8653214, "action": ["tap", "اختيار تاريخ الموعد"], "result": "executed"}
+{"time": 1795176128.3936157, "action": ["tap", "23, الاثنين"], "result": "executed"}
+{"time": 1795176131.88865, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176135.2760513, "action": ["tap", "اختيار وقت البداية"], "result": "executed"}
+{"time": 1795176138.729738, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795176148.320638, "action": ["field", "1", "8"], "result": "executed"}
+{"time": 1795176151.8558962, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176155.1939712, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176158.698591, "action": ["shot", "15-outside-hours-rejected"], "result": "executed"}
+{"time": 1795176188.4179976, "action": ["tap", "8:00"], "result": "executed"}
+{"time": 1795176191.8185916, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795176200.5589223, "action": ["field", "1", "10"], "result": "executed"}
+{"time": 1795176204.0101416, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176207.4209137, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176210.981212, "action": ["shot", "16-conflict-rejected"], "result": "executed"}
+{"time": 1795176214.3834918, "action": ["tap", "2026-11-23"], "result": "executed"}
+{"time": 1795176217.9586704, "action": ["tap", "24, الثلاثاء"], "result": "executed"}
+{"time": 1795176221.4045591, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176224.8238566, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176228.3383088, "action": ["shot", "17-leave-rejected"], "result": "executed"}
+{"time": 1795176231.7563195, "action": ["tap", "2026-11-24"], "result": "executed"}
+{"time": 1795176235.221693, "action": ["tap", "25, الأربعاء"], "result": "executed"}
+{"time": 1795176238.7112792, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176242.105896, "action": ["tap", "10:00"], "result": "executed"}
+{"time": 1795176245.4881163, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795176254.782341, "action": ["field", "1", "9"], "result": "executed"}
+{"time": 1795176258.2129729, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176261.6006076, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176265.1496732, "action": ["shot", "18-override-hours-rejected"], "result": "executed"}
+{"time": 1795176390.7823274, "action": ["tap", "9:00"], "result": "executed"}
+{"time": 1795176394.2734568, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795176402.8113894, "action": ["field", "1", "10"], "result": "executed"}
+{"time": 1795176406.192998, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176409.7636125, "action": ["shot", "19-before-interrupted-save"], "result": "executed"}
+{"time": 1795176477.3326108, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176590.1539655, "action": ["restart"], "result": "executed"}
+{"time": 1795176599.4962885, "action": ["tap", "موظف تسجيل تدريبي"], "result": "executed"}
+{"time": 1795176602.4713628, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795176606.0602875, "action": ["tap", "هنا مصطفى تدريب"], "result": "executed"}
+{"time": 1795176607.7852182, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795176624.240448, "action": ["tap", "طلب حجز موعد — فحص أهلية مستقل"], "error": "Label absent/enabled denied: طلب حجز موعد — فحص أهلية مستقل"}
+{"time": 1795176638.3653736, "action": ["dump"], "result": "executed"}
+{"time": 1795176660.2093554, "action": ["swipe", "1300", "1100", "1300", "400"], "result": "executed"}
+{"time": 1795176661.8742678, "action": ["swipe", "1300", "1100", "1300", "400"], "result": "executed"}
+{"time": 1795176663.5302143, "action": ["swipe", "1300", "1100", "1300", "400"], "result": "executed"}
+{"time": 1795176666.97195, "action": ["tap", "طلب حجز موعد"], "result": "executed"}
+{"time": 1795176668.758095, "action": ["swipe", "1300", "1100", "1300", "500"], "result": "executed"}
+{"time": 1795176672.4090192, "action": ["shot", "21-recovered-booking-after-kill"], "result": "executed"}
+{"time": 1795176716.0919724, "action": ["swipe", "1300", "1100", "1300", "400"], "result": "executed"}
+{"time": 1795176719.7068076, "action": ["shot", "21b-unknown-result-persisted"], "result": "executed"}
+{"time": 1795176722.2850292, "action": ["assert", "63531136-4c1e-43d9-8ea0-aa1ea22e09d8"], "result": "executed"}
+{"time": 1795176723.9523373, "action": ["swipe", "1300", "400", "1300", "1100"], "result": "executed"}
+{"time": 1795176725.6304538, "action": ["swipe", "1300", "400", "1300", "1100"], "result": "executed"}
+{"time": 1795176729.0292525, "action": ["tap", "طبيب الموعد — اختيار صريح"], "result": "executed"}
+{"time": 1795176732.4408722, "action": ["tap", "د. عمر — تدريب"], "result": "executed"}
+{"time": 1795176735.8408859, "action": ["tap", "اختيار الفرع الحالي"], "result": "executed"}
+{"time": 1795176739.274339, "action": ["tap", "اختيار تاريخ الموعد"], "result": "executed"}
+{"time": 1795176743.035846, "action": ["tap", "25, الأربعاء"], "result": "executed"}
+{"time": 1795176746.5641932, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176749.9521618, "action": ["tap", "اختيار وقت البداية"], "result": "executed"}
+{"time": 1795176753.3472376, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795176762.9526124, "action": ["field", "1", "10"], "result": "executed"}
+{"time": 1795176766.408281, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176770.7292256, "action": ["double", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176774.3743784, "action": ["shot", "22-repeated-intent-same-result"], "result": "executed"}
+{"time": 1795176835.375595, "action": ["assert", "63531136-4c1e-43d9-8ea0-aa1ea22e09d8"], "result": "executed"}
+{"time": 1795176838.8064182, "action": ["tap", "موعد جديد لنفس المريض"], "result": "executed"}
+{"time": 1795176842.3782687, "action": ["tap", "طبيب الموعد — اختيار صريح"], "result": "executed"}
+{"time": 1795176845.8205469, "action": ["tap", "د. عمر — تدريب"], "result": "executed"}
+{"time": 1795176849.2427068, "action": ["tap", "اختيار الفرع الحالي"], "result": "executed"}
+{"time": 1795176852.6803174, "action": ["tap", "اختيار تاريخ الموعد"], "result": "executed"}
+{"time": 1795176856.4566925, "action": ["tap", "25, الأربعاء"], "result": "executed"}
+{"time": 1795176860.0579567, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176863.5333486, "action": ["tap", "اختيار وقت البداية"], "result": "executed"}
+{"time": 1795176866.973146, "action": ["tap", "التبديل إلى وضع"], "result": "executed"}
+{"time": 1795176875.7655644, "action": ["field", "1", "10"], "result": "executed"}
+{"time": 1795176885.3357003, "action": ["field", "0", "30"], "result": "executed"}
+{"time": 1795176888.7336452, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176892.2826338, "action": ["shot", "23-before-precommit-interruption"], "result": "executed"}
+{"time": 1795176895.6678677, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795176955.6517527, "action": ["restart"], "result": "executed"}
+{"time": 1795176964.855851, "action": ["tap", "موظف تسجيل تدريبي"], "result": "executed"}
+{"time": 1795176969.236641, "action": ["tap", "أجندة الأطباء وجداول العمل"], "result": "executed"}
+{"time": 1795176972.830455, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"], "result": "executed"}
+{"time": 1795176976.2399623, "action": ["tap", "فرع التدريب المحلي"], "result": "executed"}
+{"time": 1795176979.8785691, "action": ["tap", "2026-11-20"], "result": "executed"}
+{"time": 1795176983.7299454, "action": ["tap", "25, الأربعاء"], "result": "executed"}
+{"time": 1795176987.3560307, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795176989.065769, "action": ["swipe", "1300", "1100", "1300", "700"], "result": "executed"}
+{"time": 1795176992.6748748, "action": ["shot", "25-precommit-rolled-back"], "result": "executed"}
+{"time": 1795177024.189011, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"], "result": "executed"}
+{"time": 1795177027.543373, "action": ["tap", "فرع ب — تدريب صناعي"], "result": "executed"}
+{"time": 1795177030.1198409, "action": ["absent", "SN-1005"], "result": "executed"}
+{"time": 1795177033.7378979, "action": ["shot", "26-branch-b-no-leak"], "result": "executed"}
+{"time": 1795177037.1731899, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"], "result": "executed"}
+{"time": 1795177040.5525742, "action": ["tap", "فرع التدريب المحلي"], "result": "executed"}
+{"time": 1795177042.2204525, "action": ["swipe", "1300", "400", "1300", "1100"], "result": "executed"}
+{"time": 1795177045.6762226, "action": ["tap", "محاكاة تغيير/فقد سياق الفرع"], "result": "executed"}
+{"time": 1795177048.2055838, "action": ["absent", "SN-1005"], "result": "executed"}
+{"time": 1795177051.7521098, "action": ["shot", "27-context-lost"], "result": "executed"}
+{"time": 1795177055.1934083, "action": ["tap", "استعادة سياق فرع التدريب الأصلي"], "result": "executed"}
+{"time": 1795177058.5979445, "action": ["tap", "تحميل / استعلام آمن بدون إعادة إرسال"], "result": "executed"}
+{"time": 1795177061.1175091, "action": ["assert", "SN-1005"], "result": "executed"}
+{"time": 1795177064.560586, "action": ["tap", "إبطال جلسة التدريب"], "result": "executed"}
+{"time": 1795177067.0855176, "action": ["absent", "SN-1005"], "result": "executed"}
+{"time": 1795177070.6946056, "action": ["shot", "28-authorization-revoked"], "result": "executed"}
+{"time": 1795177074.7887928, "action": ["tap", "تحميل / استعلام آمن بدون إعادة إرسال"], "result": "executed"}
+{"time": 1795177077.5036378, "action": ["absent", "SN-1005"], "result": "executed"}
+{"time": 1795177081.7850335, "action": ["shot", "29-revocation-denies-reload"], "result": "executed"}
+{"time": 1795177132.9400496, "action": ["back"], "result": "executed"}
+{"time": 1795177134.2269747, "action": ["back"], "result": "executed"}
+{"time": 1795177138.1671698, "action": ["tap", "موظف تسجيل تدريبي"], "result": "executed"}
+{"time": 1795177141.648994, "action": ["tap", "أجندة الأطباء وجداول العمل"], "result": "executed"}
+{"time": 1795177145.0791893, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"], "result": "executed"}
+{"time": 1795177148.5055182, "action": ["tap", "فرع التدريب المحلي"], "result": "executed"}
+{"time": 1795177151.8973846, "action": ["tap", "2026-11-20"], "result": "executed"}
+{"time": 1795177155.4140668, "action": ["tap", "25, الأربعاء"], "result": "executed"}
+{"time": 1795177158.9387078, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795177162.323452, "action": ["tap", "جدول الطبيب"], "result": "executed"}
+{"time": 1795177165.7497988, "action": ["tap", "اختيار طبيب لعرض جدوله"], "result": "executed"}
+{"time": 1795177169.2287092, "action": ["tap", "د. عمر — تدريب"], "result": "executed"}
+{"time": 1795177170.9392676, "action": ["swipe", "1300", "1100", "1300", "400"], "result": "executed"}
+{"time": 1795177174.5722048, "action": ["shot", "30-reception-schedule-read-only"], "result": "executed"}
+{"time": 1795177205.5077603, "action": ["tap", "الأجندة"], "result": "executed"}
+{"time": 1795177209.1811962, "action": ["shot", "31-final-agenda"], "result": "executed"}
+{"time": 1795177287.4617088, "action": ["tap", "التاريخ والتدقيق"], "error": "Label absent/enabled denied: التاريخ والتدقيق"}
+{"time": 1795177686.6114597, "action": ["dump"], "result": "executed"}
+{"time": 1795177726.6616032, "action": ["dump"], "result": "executed"}
+{"time": 1795177758.2875276, "action": ["shot", "35-test-only-probe-launch"], "result": "executed"}
+{"time": 1795177771.0518665, "action": ["field", "0", "SN-1005"], "result": "executed"}
+{"time": 1795177772.7367291, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795177776.3369439, "action": ["tap", "هنا مصطفى تدريب"], "result": "executed"}
+{"time": 1795177778.009086, "action": ["swipe", "1300", "1100", "1300", "500"], "result": "executed"}
+{"time": 1795177781.465801, "action": ["tap", "طلب حجز موعد"], "result": "executed"}
+{"time": 1795177785.508424, "action": ["tap", "طبيب الموعد — اختيار صريح"], "result": "executed"}
+{"time": 1795177788.9162211, "action": ["tap", "د. سلمى — تدريب"], "result": "executed"}
+{"time": 1795177792.3309376, "action": ["tap", "اختيار الفرع الحالي"], "result": "executed"}
+{"time": 1795177795.7715166, "action": ["tap", "اختيار تاريخ الموعد"], "result": "executed"}
+{"time": 1795177799.6079006, "action": ["tap", "26, الخميس"], "result": "executed"}
+{"time": 1795177803.2746212, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795177806.740025, "action": ["tap", "اختيار وقت البداية"], "result": "executed"}
+{"time": 1795177810.210414, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795177815.1418457, "action": ["tap", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795177818.6709406, "action": ["shot", "36-live-unknown-result"], "result": "executed"}
+{"time": 1795177843.4489367, "action": ["assert", "استعلام آمن عن النتيجة والسياق"], "result": "executed"}
+{"time": 1795177845.9505525, "action": ["absent", "حفظ الموعد محليًا"], "result": "executed"}
+{"time": 1795177847.5446672, "action": ["back"], "result": "executed"}
+{"time": 1795177850.1083624, "action": ["assert", "استعلام آمن عن النتيجة والسياق"], "result": "executed"}
+{"time": 1795177853.6639678, "action": ["shot", "37-unknown-blocks-blind-navigation"], "result": "executed"}
+{"time": 1795177858.0535946, "action": ["double", "استعلام آمن عن النتيجة والسياق"], "result": "executed"}
+{"time": 1795177861.6828673, "action": ["shot", "38-live-unknown-reconciled"], "result": "executed"}
+{"time": 1795178206.2830153, "action": ["assert", "Snowy M2.2 — TRAINING ONLY"], "result": "executed"}
+{"time": 1795178209.0910225, "action": ["absent", "TEST ONLY — إسقاط"], "result": "executed"}
+{"time": 1795178212.8009796, "action": ["shot", "40-normal-application-restored"], "result": "executed"}
+{"time": 1795178216.754931, "action": ["tap", "موظف تسجيل تدريبي"], "result": "executed"}
+{"time": 1795178221.9489639, "action": ["tap", "أجندة الأطباء وجداول العمل"], "result": "executed"}
+{"time": 1795178225.6001134, "action": ["tap", "اختيار فرع ضمن المنحة التدريبية"], "result": "executed"}
+{"time": 1795178229.1525388, "action": ["tap", "فرع التدريب المحلي"], "result": "executed"}
+{"time": 1795178232.7165284, "action": ["tap", "2026-11-20"], "result": "executed"}
+{"time": 1795178236.461733, "action": ["tap", "26, الخميس"], "result": "executed"}
+{"time": 1795178240.1126823, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795178241.8300955, "action": ["swipe", "1300", "1100", "1300", "700"], "result": "executed"}
+{"time": 1795178245.472982, "action": ["shot", "41-normal-app-recovered-ack-booking"], "result": "executed"}
+{"time": 1795178283.3676047, "action": ["tap", "التاريخ والتدقيق"], "result": "executed"}
+{"time": 1795178285.05055, "action": ["swipe", "1300", "1100", "1300", "600"], "result": "executed"}
+{"time": 1795178288.6166074, "action": ["shot", "41b-normal-app-same-ack-operation"], "result": "executed"}
+{"time": 1795178291.1282828, "action": ["assert", "fbb03d37-1384-4738-90db-f585e45eb0a8"], "result": "executed"}
+{"time": 1795178292.826509, "action": ["swipe", "1300", "350", "1300", "1100"], "result": "executed"}
+{"time": 1795178296.3968055, "action": ["tap", "2026-11-26"], "result": "executed"}
+{"time": 1795178299.971811, "action": ["tap", "22, الأحد"], "result": "executed"}
+{"time": 1795178303.5697827, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795178305.2189302, "action": ["swipe", "1300", "1100", "1300", "700"], "result": "executed"}
+{"time": 1795178308.7913244, "action": ["shot", "42-original-cancelled-final-check"], "result": "executed"}
+{"time": 1795178312.2038634, "action": ["tap", "2026-11-22"], "result": "executed"}
+{"time": 1795178315.7300255, "action": ["tap", "23, الاثنين"], "result": "executed"}
+{"time": 1795178319.2241607, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795178322.80713, "action": ["shot", "43-reschedule-final-check"], "result": "executed"}
+{"time": 1795178326.2712715, "action": ["tap", "2026-11-23"], "result": "executed"}
+{"time": 1795178329.7715716, "action": ["tap", "26, الخميس"], "result": "executed"}
+{"time": 1795178333.2365737, "action": ["tap", "حسنًا"], "result": "executed"}
+{"time": 1795178336.8045967, "action": ["shot", "44-final-normal-agenda"], "result": "executed"}

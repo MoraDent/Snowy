@@ -1,0 +1,595 @@
+{
+  "excludes_self": true,
+  "entries": [
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/01-cancelled.png",
+      "bytes": 284532,
+      "sha256": "225e8c47504e236ca63755c4b99f431f931c05887f3fc86d0a929314da841ce7"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/01-cancelled.xml",
+      "bytes": 12007,
+      "sha256": "67b6b52d4971efec7db444dbd859fba5fc3e582ca938b6cde86afb78695be143"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/02-cancelled-after-restart.png",
+      "bytes": 238016,
+      "sha256": "cf198f44a1c685b0c2cf79c7ca86a609dcb20b3c2386c342d495bf967751bcf6"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/02-cancelled-after-restart.xml",
+      "bytes": 11048,
+      "sha256": "472b189549ba096ba4fe9268651300344b7e41e83828d584e8d2351806e510a3"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/03-cancellation-history.png",
+      "bytes": 201583,
+      "sha256": "76fb873488f23a53f3da7dd79da9d93b9af540c5c27932cba3f05e7da32035ec"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/03-cancellation-history.xml",
+      "bytes": 9627,
+      "sha256": "fb619fcd2019909a17e537306456210270934300b335b7238874c9af211a2c09"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/04-new-booking-0908.png",
+      "bytes": 268331,
+      "sha256": "2f61fb5a79595e7003a32bd2330f0441ecc87524d929e814027dd4267090f551"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/04-new-booking-0908.xml",
+      "bytes": 8877,
+      "sha256": "f113f6710382c13ffb63a5a5c04d00cd09d395780690230736778360309b9d66"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/05-saved-booking-rotation-0.png",
+      "bytes": 302316,
+      "sha256": "c2dffdfdd930d8bf37b97ac04e70f62930a9147f1b3fccd1ad6677da0c678397"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/05-saved-booking-rotation-0.xml",
+      "bytes": 9226,
+      "sha256": "064db8cb0c23deffce48f64ebc86e01d467dd41b50946dc12d755a68a0a20a50"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/05-saved-booking-rotation-1.png",
+      "bytes": 268280,
+      "sha256": "6ee52040a2ca1c7c3d243d69366e25c3c59b568a2e4e420a307c3742954ffcfc"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/05-saved-booking-rotation-1.xml",
+      "bytes": 8877,
+      "sha256": "ea189d3b5c386761cf51461b623f44e4fba8159561e9bfd2c3f9bcbb239c68d5"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/05-saved-booking-rotation.json",
+      "bytes": 459,
+      "sha256": "19b886ba8a948faa8bc5ad4b086b541b7c9de2b0bb11dda61035a5ed9b2d727f"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/06-clinician-agenda.png",
+      "bytes": 183362,
+      "sha256": "6202711038eb5143355c6625eeb760e211a79ea67b611c3705cbff9399efaf86"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/06-clinician-agenda.xml",
+      "bytes": 10605,
+      "sha256": "bd589f157aa73a326900b17a447fecfaf059ff4a49d99a29c30f00046a888ec8"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/07-reschedule-draft.png",
+      "bytes": 243163,
+      "sha256": "432f5466eb3e694e4f5aa04b2e00afee19f02250afd0a59799560cb7ed8c6c47"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/07-reschedule-draft.xml",
+      "bytes": 8212,
+      "sha256": "1ad93af4061d791a129a451ef917a292913e2905c082431ffb0fd914282ac324"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/08-reschedule-draft-rotation-0.png",
+      "bytes": 346899,
+      "sha256": "6d5a5b7bc773101a834beb57184148c9bb6f77c35f066e8e02596b79dac0af49"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/08-reschedule-draft-rotation-0.xml",
+      "bytes": 8218,
+      "sha256": "a8698d30e95b7f83eeb933777d0ae9e9bb3153648458671be6de07183ce89afe"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/08-reschedule-draft-rotation-1.png",
+      "bytes": 296386,
+      "sha256": "a53b033f7523fe00a03b076858783f262ea90f297c17c381a598011d9e470343"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/08-reschedule-draft-rotation-1.xml",
+      "bytes": 8212,
+      "sha256": "b73cb73593389db5d12b2d406829cb5168085099b7662adcf88f1546734deac5"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/08-reschedule-draft-rotation.json",
+      "bytes": 465,
+      "sha256": "0dd6418fba727154dc8773585419d26156d7f8257a0422f35dc5d70063d3cc89"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/09-rescheduled-clinician.png",
+      "bytes": 253768,
+      "sha256": "676e52672508d4538de9dff74f30497f05a3e9efcfec037272414647b877664f"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/09-rescheduled-clinician.xml",
+      "bytes": 11978,
+      "sha256": "348da71210706babc880d9f470f051f2d36e192cb0503294957d2058f65fc21c"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/10-reschedule-history.png",
+      "bytes": 226978,
+      "sha256": "9875bb98819164fc3008f5d5011c4dd8553d12ccbe148b47ac45ad6e58181d88"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/10-reschedule-history.xml",
+      "bytes": 9245,
+      "sha256": "9e09b38108e85c4451307598683580c2dcce06b775fd4dc2ec3d99d457657956"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/11-manager-without-grants.png",
+      "bytes": 217176,
+      "sha256": "9f284757639343bb22afe1f0e25630c3c59620f929d7bed330784a5fc9a7896d"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/11-manager-without-grants.xml",
+      "bytes": 8293,
+      "sha256": "5da96161d17b50048ab643bc2b0ddcebad667ad6a748dd35e1ecf2b9ffbb9618"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/12-manager-reschedule-after-restart.png",
+      "bytes": 240066,
+      "sha256": "c4fcf57e914f0a8057eeeeb9bed27967a437eebcf8b0ea16c7a73f5559fd2f87"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/12-manager-reschedule-after-restart.xml",
+      "bytes": 11044,
+      "sha256": "28c96f19b24609e1762f19fcf505b2312cfb8acf3da3392f0d52d5aaa116a291"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/13-manager-leave-saved.png",
+      "bytes": 164106,
+      "sha256": "fe44055f5aae456e5cb826d8db1aacc2cff1d6640d79175801f5a32d5054481f"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/13-manager-leave-saved.xml",
+      "bytes": 9216,
+      "sha256": "7571bfbb9f275b4037fd623d6e190b679cc1c68df396cb5ec671ce2017d07152"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/14-manager-override-saved.png",
+      "bytes": 153591,
+      "sha256": "3e382521ab047ae9034fa1ce69326e983613a1508b2052d81aa0bb7f08c1d05b"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/14-manager-override-saved.xml",
+      "bytes": 9637,
+      "sha256": "a2f54afd3ce8f3bf51eb6ad0d87d51466f2152bf652c83be0b7233597d249a69"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/15-outside-hours-rejected.png",
+      "bytes": 256224,
+      "sha256": "03113de12fba83d732df6bf8ecedac78ce782000d457b5d5fa7230f4cd481216"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/15-outside-hours-rejected.xml",
+      "bytes": 11393,
+      "sha256": "e072219c7cd698f37a365d9418e7939e640b6500e57aaec09185546db55e2569"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/16-conflict-rejected.png",
+      "bytes": 255346,
+      "sha256": "145b00431534dae2c6e7745af4a8190becd6f037e72603a9abf565cbddbe503a"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/16-conflict-rejected.xml",
+      "bytes": 11393,
+      "sha256": "bdedb02089cb6c8de206e57a614c01c4ad953c65ecf57a75c6309e351985d78f"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/17-leave-rejected.png",
+      "bytes": 256018,
+      "sha256": "8a4ecff4b1b8b52845931b53ee3ffac16d6eaca46a694f2c0ba6fda3b82eab94"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/17-leave-rejected.xml",
+      "bytes": 11394,
+      "sha256": "c712eb1135b3bff00ab18017e72db04a214267fcfc9d556fbd093cb5b900abc8"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/18-override-hours-rejected.png",
+      "bytes": 256113,
+      "sha256": "4b89648a388ef472ce82227dc05e417501241c97ab331e56ab54c7e7ddaf1d27"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/18-override-hours-rejected.xml",
+      "bytes": 11393,
+      "sha256": "49eb73e327d6704259e2d8be644719d9001c2fc11d2845bb5b0c49cf83f6d36a"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/19-before-interrupted-save.png",
+      "bytes": 256336,
+      "sha256": "9d4c881086812f17153073f4738c10a1e5add95e8fc1d59a4bf527a2d5589824"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/19-before-interrupted-save.xml",
+      "bytes": 11394,
+      "sha256": "680d96d26c4b44b64d0b46bacf54ef6f66410b70e61f56d17d695ed0b3f51905"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/20-paused-after-commit.png",
+      "bytes": 171910,
+      "sha256": "1e6505678f23ee4200a711a2238ed006acfbc9a5c1a683e2a4d4e9a21a08b37e"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/20-postcommit-pause-proof.json",
+      "bytes": 669,
+      "sha256": "bf780c54e310201fc766eccb9fcf0999fd743bba4f9db64e9f91e5989b307f74"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/21-recovered-booking-after-kill.png",
+      "bytes": 180816,
+      "sha256": "5714ed9cf45e1040f337bd7db9a3b0c7e267eac308a43e417b87cba78bfc5aca"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/21-recovered-booking-after-kill.xml",
+      "bytes": 9688,
+      "sha256": "12fe7166a05e5a182f0f40746a7b03babe3329efbcfaa5ccf4411a1e34b9caf3"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/21b-unknown-result-persisted.png",
+      "bytes": 180926,
+      "sha256": "4bbb4006cd5a352077c304caf3f249a02d73e12c55d37f11d3fb43b93f4bcea8"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/21b-unknown-result-persisted.xml",
+      "bytes": 7832,
+      "sha256": "c4e2377b2db309db3215807482a1cb3f074659d7205c8b3a7290e3b4f8a30ec2"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/22-repeated-intent-same-result.png",
+      "bytes": 267246,
+      "sha256": "0e297be24d0ef536a84d0bd2afd07f641d184b3b5a06596dffe84a8aa2999f1f"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/22-repeated-intent-same-result.xml",
+      "bytes": 8877,
+      "sha256": "90853e875e1fe405555658b31b248899d144063e9febce6386989064d3ceb8ac"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/23-before-precommit-interruption.png",
+      "bytes": 254526,
+      "sha256": "6bbcc03c0d6ea184b53828adb710456180b047071f895ab8d4a658a9803e7fe4"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/23-before-precommit-interruption.xml",
+      "bytes": 11386,
+      "sha256": "b2ea4209ab4ca8f9d18c847da00d5daf24c6e2c42306c9af265f0d88af530e95"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/24-paused-before-commit.png",
+      "bytes": 171543,
+      "sha256": "dfd3767ccb8a7e6e8ee0d997c335d7ad454f302cfb25f5b4cc694fb4a7d022ab"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/24-precommit-pause-proof.json",
+      "bytes": 618,
+      "sha256": "84fa8290f5a1694be206353f877c6068945a03b3ea228c3398f0a7699e233eb4"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/25-precommit-rolled-back.png",
+      "bytes": 240230,
+      "sha256": "22df86429e8d4367b2ff4e3f0d2f6a6fb75bcc5d5a6e3f80528a0939d0f7bb8a"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/25-precommit-rolled-back.xml",
+      "bytes": 11044,
+      "sha256": "8333a75700505d5c912f6664bf58680d30aa44061a7c004a013bfb3b764dec03"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/26-branch-b-no-leak.png",
+      "bytes": 254378,
+      "sha256": "3603fd793c6844db7fce977a24e11fee9c195ba575ed203328fa391652110673"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/26-branch-b-no-leak.xml",
+      "bytes": 10811,
+      "sha256": "464ccdd6c4b37ebca6cdca879e1e622ab9148f2f0604af67df13a3780cd95d9e"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/27-context-lost.png",
+      "bytes": 232601,
+      "sha256": "44fc57a32dd40104c208ef82076dbecfb089cbf6009e2d83abbc8eabe14ffbf8"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/27-context-lost.xml",
+      "bytes": 8403,
+      "sha256": "65747d944d486bf299b7dc3b16919aa6d5d8c9377ec62a90fec8824f9cf7ab08"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/28-authorization-revoked.png",
+      "bytes": 226128,
+      "sha256": "509315472cb4d2b63fc52ec753d83ff04524e659d85a8bc15217854889f9fb19"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/28-authorization-revoked.xml",
+      "bytes": 8393,
+      "sha256": "f9e3c2fa3b925da1f9293aec237a4212931c690736fea593fe571bb021e1e744"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/29-revocation-denies-reload.png",
+      "bytes": 216122,
+      "sha256": "c59b2d8af90094331cb0b3a0465277843e1d08ad34d282ce5b7ac916ef2f31d9"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/29-revocation-denies-reload.xml",
+      "bytes": 8304,
+      "sha256": "9a3f9410f7dc8610714e3e6a41e96f37c605ba96e788225ceaeb0537604758b5"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/30-reception-schedule-read-only.png",
+      "bytes": 198909,
+      "sha256": "9622f414e8ec463a0c90c8e0a9088f8a1ef1495fc1b446a9e3682a3b3073e889"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/30-reception-schedule-read-only.xml",
+      "bytes": 9671,
+      "sha256": "0c92f4f7ec8220e36d4e187573f73af89030b0173f3a6b652320c7ce4eab0a5c"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/31-final-agenda.png",
+      "bytes": 240273,
+      "sha256": "20843fcb15130f06c4fc7e680ab9b85a61e307a2aa2c80afb1fde5781b6407c7"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/31-final-agenda.xml",
+      "bytes": 11044,
+      "sha256": "8333a75700505d5c912f6664bf58680d30aa44061a7c004a013bfb3b764dec03"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/32-final-agenda-rotation-0.png",
+      "bytes": 281805,
+      "sha256": "b135359cc3e29850507c150eda14867fd12a5db5a590305ae875d2dbd5dd9a4d"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/32-final-agenda-rotation-0.xml",
+      "bytes": 12322,
+      "sha256": "efb6ac25c5cb13a7bb225ac72df0cdb8d7f82a9ab2f4d757f984ecb8d99ed467"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/32-final-agenda-rotation-1.png",
+      "bytes": 271582,
+      "sha256": "db04e02173b489580d220f37377ff267eca14ba898d78acc114bdabb4aa3d49e"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/32-final-agenda-rotation-1.xml",
+      "bytes": 11217,
+      "sha256": "7386212590046c9387d18604853e410dc0d3a2bf658dbb09bff929a3f209e62d"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/32-final-agenda-rotation.json",
+      "bytes": 457,
+      "sha256": "e683abbf0ffa21fa9392492996558cebed9e1ca13687892fb1211a21961ad336"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/35-test-only-probe-launch.png",
+      "bytes": 293873,
+      "sha256": "0032d836bb460b157f5b68b47587efe345a54a6a131423f6cc5fbf5997412c97"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/35-test-only-probe-launch.xml",
+      "bytes": 12014,
+      "sha256": "a04a37e6bf47f90deb0fd64c3ab12706dacfc5f582a4e22b3e6b264360ccf6aa"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/36-live-unknown-result.png",
+      "bytes": 198415,
+      "sha256": "5ee9f8546f4e809f573fd537f041224491897178ade3e6ed687746c19f6c84db"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/36-live-unknown-result.xml",
+      "bytes": 7793,
+      "sha256": "f51d5f81af48a69d0b973139a89d7d134fbfa527e237f64731b985fb740443a1"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/37-unknown-blocks-blind-navigation.png",
+      "bytes": 198463,
+      "sha256": "049e13eff626c84c524685c9b0eb8f0fa8fa20d136da44c724949cc9d3821f21"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/37-unknown-blocks-blind-navigation.xml",
+      "bytes": 7793,
+      "sha256": "f51d5f81af48a69d0b973139a89d7d134fbfa527e237f64731b985fb740443a1"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/38-live-unknown-reconciled.png",
+      "bytes": 269870,
+      "sha256": "6b9eeddbdd28e5f892b79d99f7891354f2c6d10784542b47607f61ca8389e7a0"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/38-live-unknown-reconciled.xml",
+      "bytes": 8877,
+      "sha256": "69aa9b0cefc8be1749a2b8cd7036f0159299ad23e4d8de66a8827d4e196a0a49"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/40-normal-application-restored.png",
+      "bytes": 222987,
+      "sha256": "2cd786bd32f820f9d6054fb6d79eddf726e86a07d5969cd4b0d2d44cf82271b5"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/40-normal-application-restored.xml",
+      "bytes": 12214,
+      "sha256": "aaa72774190f42658945bd9180457de1994fee25c92010346529791a30b00706"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/41-normal-app-recovered-ack-booking.png",
+      "bytes": 241939,
+      "sha256": "7ff284acef266ac0ec2d95fe30fa5418a3fe0e43b0fb762d9164d885c27991ef"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/41-normal-app-recovered-ack-booking.xml",
+      "bytes": 11046,
+      "sha256": "1a35b9209880a1442743906e806b7891bf8e4556df5038ca366b4af149004f2f"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/41b-normal-app-same-ack-operation.png",
+      "bytes": 202291,
+      "sha256": "8ca72dd96f73543a08cca715b3f0255883cfd7e759cd24cd2e2282b5dd267847"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/41b-normal-app-same-ack-operation.xml",
+      "bytes": 10041,
+      "sha256": "aafc1c3aa8571a1591806a34c5f091e450fab60109fb900cb86ac017f8ec3d95"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/42-original-cancelled-final-check.png",
+      "bytes": 238241,
+      "sha256": "af843862b90cf9a3edbe35829bcbfbda20e26bb4ccbf9349674c718474e1c470"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/42-original-cancelled-final-check.xml",
+      "bytes": 11048,
+      "sha256": "472b189549ba096ba4fe9268651300344b7e41e83828d584e8d2351806e510a3"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/43-reschedule-final-check.png",
+      "bytes": 273128,
+      "sha256": "355ae20a586e485484accc347115a3527454096735ec32005cf90c62448b5b0c"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/43-reschedule-final-check.xml",
+      "bytes": 11217,
+      "sha256": "81fc1c3aebd37abaa3efee37fe7ba5074a7207573de6bc3f35a8e507198573bb"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/44-final-normal-agenda.png",
+      "bytes": 274679,
+      "sha256": "675f92d702a63806ba1032a392470729cbe28a07b4dc0a587da83b0d7aa211bc"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/44-final-normal-agenda.xml",
+      "bytes": 11219,
+      "sha256": "1150660204b5e1b85fc20357c25321d15acd73310ce812dcca5559111360f921"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/acceptance-report.md",
+      "bytes": 12583,
+      "sha256": "99410be9a00f438ab5829086c2998305501ef064e1672d5955b57756a7a54619"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/ack-probe-build.log",
+      "bytes": 131,
+      "sha256": "d99ad0d0d359e152de4e92f71d4ec409150da6c9c8bd437735799e63605f302e"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/ack-probe-regression.log",
+      "bytes": 299,
+      "sha256": "225b3501d5b25499dfddf4dfed02e0cce893728f42616d1c24b51f23d960abf3"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/actions.jsonl",
+      "bytes": 28993,
+      "sha256": "95ef1481c1d625d4c7ac3b82a50ff63a46f367f5363e6492caaca98440605689"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/analyze.log",
+      "bytes": 97,
+      "sha256": "e803df61b4b3900581a2cc4b240610d4b5c1ea909de045b97eaf44358e7b50ba"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/apk-metadata.json",
+      "bytes": 869,
+      "sha256": "75ef67d9f34255cfa9d60f5a858ab32e05b8be77e3026c6710942d8229282903"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/automation-last-error.png",
+      "bytes": 272512,
+      "sha256": "4c511f4d666f64f31f6c5a3c976e3f064d371c8a764b77c7476976b6500e1df3"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/automation-last-error.xml",
+      "bytes": 11217,
+      "sha256": "241961fd1919b42ec225a8e4e407b151d205b8b8ec76cdfcc987493f6d9e62d1"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/changed-files.txt",
+      "bytes": 8786,
+      "sha256": "7de14fc7540b1dbc9b4ca290c51cc59227337281ea8264cba91b70ee094ada32"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/current.png",
+      "bytes": 274609,
+      "sha256": "efc41adad0e45c2f78486637140aed9a9f62b3256251fc9b77fdcc056ac7cfd9"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/current.xml",
+      "bytes": 11219,
+      "sha256": "1150660204b5e1b85fc20357c25321d15acd73310ce812dcca5559111360f921"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/evidence-checks-progress.json",
+      "bytes": 1398,
+      "sha256": "3ba81361f7aa113c03ef1ec3ab809f08b5a9245898b71b9f58a6119c9d6928ee"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/format.log",
+      "bytes": 47,
+      "sha256": "496e595f1c6c48775fe87dc8f716b26746dc64a8405f3168ac13bf5d14248b1a"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/live-ack-drop.log",
+      "bytes": 92,
+      "sha256": "f711aa62db990a135c2a6fcde84d4b479672c8039f9e8c2923e4c421c3233475"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/normal-apk-badging.log",
+      "bytes": 6235,
+      "sha256": "93ea43a4c1b4bd79bbd32fcc2145385e3d2ebc649a2f1547eb17018b67e58553"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/normal-apk-signature.log",
+      "bytes": 351,
+      "sha256": "b9c6879e48d25a9786d2beb8a15738c06edce7d06f2722dd860894618592bd09"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/normal-build.log",
+      "bytes": 131,
+      "sha256": "bc4785dc385de32d1c094bb54ef367364cf5151024e0ab78913f6ad7b0468763"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/preservation.json",
+      "bytes": 322,
+      "sha256": "f4b514bf7638b0f5f0f77d0de34e1122b90ea80b9ab9b9be026d2290d05ee1ea"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/results.json",
+      "bytes": 4971,
+      "sha256": "cc630d80988067476123439d826882357634a93755be25b406fdb0a394f76709"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/tests.log",
+      "bytes": 46638,
+      "sha256": "153741be8362d244d82ae72e97392dffbc4408ed10b8a392ed18e950a41ba16c"
+    },
+    {
+      "path": "docs/m2-2/physical-acceptance-2026-11-20/vm-projected-evidence.json",
+      "bytes": 607,
+      "sha256": "795b5543c4ea30f63486db313d5cdf40859aa13d3cc8447fe91150e4a1559b6c"
+    },
+    {
+      "path": "tool/m22_physical_ack_probe.dart",
+      "bytes": 3206,
+      "sha256": "104a5cc2aeb07df5f71c0a9a097dbdd56987e07bc81958900c97a26ac74a782a"
+    },
+    {
+      "path": "test/m22_ack_probe_test.dart",
+      "bytes": 3038,
+      "sha256": "1332c409541c1d705784e13c9339101c8b3c95a6afc542cf0b504fa32b6e0c1a"
+    }
+  ]
+}

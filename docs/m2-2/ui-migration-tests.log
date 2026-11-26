@@ -1,0 +1,605 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart
+00:00 +0: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 1.0
+00:02 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 1.0
+00:03 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_migration_test.dart: independent v5 -> v6 atomic rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table booking_changes already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE booking_changes (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES scheduling_operations(id) DEFERRABLE INITIALLY DEFERRED,
+            booking_id TEXT NOT NULL REFERENCES training_bookings(operation_id), revision INTEGER NOT NULL CHECK(revision > 0),
+            doctor_id TEXT REFERENCES training_doctors(id), start_local TEXT NOT NULL, start_tick INTEGER NOT NULL, duration_minutes INTEGER NOT NULL CHECK(duration_minutes BETWEEN 1 AND 480),
+            status TEXT NOT NULL CHECK(status IN ('booked','cancelled','arrived')), UNIQUE(booking_id, revision)), parameters: ) sql 'CREATE TABLE booking_changes (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES scheduling_operations(id) DEFERRABLE INITIALLY DEFERRED,
+            booking_id TEXT NOT NULL REFERENCES training_bookings(operation_id), revision INTEGER NOT NULL CHECK(revision > 0),
+            doctor_id TEXT REFERENCES training_doctors(id), start_local TEXT NOT NULL, start_tick INTEGER NOT NULL, duration_minutes INTEGER NOT NULL CHECK(duration_minutes BETWEEN 1 AND 480),
+            status TEXT NOT NULL CHECK(status IN ('booked','cancelled','arrived')), UNIQUE(booking_id, revision))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m22_v5_4d05edde\synthetic.sqlite, id: 7, readOnly: false, singleInstance: true}}} during open, closing...
+00:03 +2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 1.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 178 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:249:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart line 249
+The test description was:
+  daily/weekly and schedule layouts RTL 390.0 x 1.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +2 -1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 1.0 [E]
+  Test failed. See exception logs above.
+  The test description was: daily/weekly and schedule layouts RTL 390.0 x 1.0
+  
+00:06 +2 -1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 2.0
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 690 pixels on the right.
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#7c85a DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#719f6(DEFUNCT) ←
+    SingleChildRenderObjectElement#1a2d3(DEFUNCT) ← SingleChildRenderObjectElement#21fbe(DEFUNCT) ←
+    InheritedElement#f4a93(DEFUNCT) ← MultiChildRenderObjectElement#3dcd7(DEFUNCT) ←
+    SingleChildRenderObjectElement#97c44(DEFUNCT) ← StatefulElement#8119a(DEFUNCT) ←
+    StatelessElement#71126(DEFUNCT) ← SingleChildRenderObjectElement#b263f(DEFUNCT) ←
+    InheritedElement#0a2e1(DEFUNCT) ← StatelessElement#01607(DEFUNCT) ←
+    SingleChildRenderObjectElement#418e8(DEFUNCT) ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=358.0, 0.0<=h<=Infinity)
+  size: Size(358.0, 48.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: rtl
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 690 pixels on the right.
+
+The relevant error-causing widget was:
+  DropdownButton<int>-[<'agenda-days'>]
+  DropdownButton:file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/lib/features/scheduling/scheduling_screen.dart:301:29
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#15d7d relayoutBoundary=up14 OVERFLOWING:
+  creator: Row ← Padding ← SizedBox ← DefaultTextStyle ← Stack ← Listener ← RawGestureDetector ←
+    GestureDetector ← Semantics ← DefaultSelectionStyle ← Builder ← MouseRegion ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=358.0, 0.0<=h<=Infinity)
+  size: Size(358.0, 48.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: rtl
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1780:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#20     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#21     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#22     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#23     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#24     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#25     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#26     RenderStack.paintStack (package:flutter/src/rendering/stack.dart:713:5)
+#27     RenderStack.paint (package:flutter/src/rendering/stack.dart:729:7)
+#28     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#29     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#30     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#31     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#32     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#33     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#34     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#35     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#36     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#37     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#38     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#39     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#40     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#41     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#42     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#43     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#44     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#45     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#46     RenderWrap.paint (package:flutter/src/rendering/wrap.dart:861:7)
+#47     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#48     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#49     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#50     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#51     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#52     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#53     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#54     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#55     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#56     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#57     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#58     RenderSliverMultiBoxAdaptor.paint (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:742:17)
+#59     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#60     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#61     RenderSliverEdgeInsetsPadding.paint (package:flutter/src/rendering/sliver_padding.dart:270:15)
+#62     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#63     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#64     RenderViewportBase._paintContents (package:flutter/src/rendering/viewport.dart:999:17)
+#65     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#66     PaintingContext.pushClipRect (package:flutter/src/rendering/object.dart:589:7)
+#67     RenderViewportBase.paint (package:flutter/src/rendering/viewport.dart:974:38)
+#68     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#69     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#70     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#71     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#72     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#73     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2438:31)
+#74     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#75     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#76     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#77     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#80     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#81     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#82     WidgetTester.pump.<anonymous closure> (package:flutter_test/src/widget_tester.dart:652:53)
+#85     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#86     WidgetTester.pump (package:flutter_test/src/widget_tester.dart:652:27)
+#87     WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2485:15)
+<asynchronous suspension>
+#88     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#89     WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2439:7)
+<asynchronous suspension>
+#90     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#91     visible (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:208:3)
+<asynchronous suspension>
+#92     choose (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:217:3)
+<asynchronous suspension>
+#93     main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:241:9)
+<asynchronous suspension>
+#94     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#95     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1780:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#20     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#21     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#22     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#23     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#24     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#25     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#26     RenderStack.paintStack (package:flutter/src/rendering/stack.dart:713:5)
+#27     RenderStack.paint (package:flutter/src/rendering/stack.dart:729:7)
+#28     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#29     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#30     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#31     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#32     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#33     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#34     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#35     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#36     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#37     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#38     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#39     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#40     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#41     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#42     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#43     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#44     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#45     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#46     RenderWrap.paint (package:flutter/src/rendering/wrap.dart:861:7)
+#47     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#48     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#49     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#50     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#51     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#52     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#53     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#54     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#55     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#56     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#57     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#58     RenderSliverMultiBoxAdaptor.paint (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:742:17)
+#59     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#60     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#61     RenderSliverEdgeInsetsPadding.paint (package:flutter/src/rendering/sliver_padding.dart:270:15)
+#62     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#63     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#64     RenderViewportBase._paintContents (package:flutter/src/rendering/viewport.dart:999:17)
+#65     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#66     PaintingContext.pushClipRect (package:flutter/src/rendering/object.dart:589:7)
+#67     RenderViewportBase.paint (package:flutter/src/rendering/viewport.dart:974:38)
+#68     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#69     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#70     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#71     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#72     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#73     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2438:31)
+#74     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#75     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#76     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#77     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#80     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#81     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#82     WidgetTester.pump.<anonymous closure> (package:flutter_test/src/widget_tester.dart:652:53)
+#85     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#86     WidgetTester.pump (package:flutter_test/src/widget_tester.dart:652:27)
+#87     WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2485:15)
+<asynchronous suspension>
+#88     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#89     WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2439:7)
+<asynchronous suspension>
+#90     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#91     visible (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:208:3)
+<asynchronous suspension>
+#92     choose (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:217:3)
+<asynchronous suspension>
+#93     main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:241:9)
+<asynchronous suspension>
+#94     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#95     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 690 pixels on the right.
+
+The relevant error-causing widget was:
+  DropdownButton<int>-[<'agenda-days'>]
+  DropdownButton:file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/lib/features/scheduling/scheduling_screen.dart:301:29
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#1f3c0 relayoutBoundary=up14 OVERFLOWING:
+  creator: Row ← Padding ← SizedBox ← DefaultTextStyle ← Stack ← Listener ← RawGestureDetector ←
+    GestureDetector ← Semantics ← DefaultSelectionStyle ← Builder ← MouseRegion ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=358.0, 0.0<=h<=Infinity)
+  size: Size(358.0, 48.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: rtl
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 690 pixels on the right.
+
+The relevant error-causing widget was:
+  DropdownButton<int>-[<'agenda-days'>]
+  DropdownButton:file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/lib/features/scheduling/scheduling_screen.dart:301:29
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#abd8f relayoutBoundary=up14 OVERFLOWING:
+  creator: Row ← Padding ← SizedBox ← DefaultTextStyle ← Stack ← Listener ← RawGestureDetector ←
+    GestureDetector ← Semantics ← DefaultSelectionStyle ← Builder ← MouseRegion ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=358.0, 0.0<=h<=Infinity)
+  size: Size(358.0, 48.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: rtl
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 690 pixels on the right.
+
+The relevant error-causing widget was:
+  DropdownButton<int>-[<'agenda-days'>]
+  DropdownButton:file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/lib/features/scheduling/scheduling_screen.dart:301:29
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#3824b relayoutBoundary=up14 OVERFLOWING:
+  creator: Row ← Padding ← SizedBox ← DefaultTextStyle ← Stack ← Listener ← RawGestureDetector ←
+    GestureDetector ← Semantics ← DefaultSelectionStyle ← Builder ← MouseRegion ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=358.0, 0.0<=h<=Infinity)
+  size: Size(358.0, 48.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: rtl
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 690 pixels on the right.
+
+The relevant error-causing widget was:
+  DropdownButton<int>-[<'agenda-days'>]
+  DropdownButton:file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/lib/features/scheduling/scheduling_screen.dart:301:29
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#80b59 relayoutBoundary=up14 OVERFLOWING:
+  creator: Row ← Padding ← SizedBox ← DefaultTextStyle ← Stack ← Listener ← RawGestureDetector ←
+    GestureDetector ← Semantics ← DefaultSelectionStyle ← Builder ← MouseRegion ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=358.0, 0.0<=h<=Infinity)
+  size: Size(358.0, 48.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: rtl
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: 'Multiple exceptions (8) were detected during the running of the current test, and at
+least one was unexpected.'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:249:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart line 249
+The test description was:
+  daily/weekly and schedule layouts RTL 390.0 x 2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +2 -2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: daily/weekly and schedule layouts RTL 390.0 x 2.0
+  
+00:07 +2 -2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 699.0 x 1.0
+00:08 +3 -2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 699.0 x 2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 381 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:249:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart line 249
+The test description was:
+  daily/weekly and schedule layouts RTL 699.0 x 2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +3 -3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 699.0 x 2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: daily/weekly and schedule layouts RTL 699.0 x 2.0
+  
+00:08 +3 -3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 700.0 x 1.0
+00:09 +4 -3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 700.0 x 2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 380 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:249:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart line 249
+The test description was:
+  daily/weekly and schedule layouts RTL 700.0 x 2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +4 -4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 700.0 x 2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: daily/weekly and schedule layouts RTL 700.0 x 2.0
+  
+00:10 +4 -4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 849.0 x 1.0
+00:10 +5 -4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 849.0 x 2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 231 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:249:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart line 249
+The test description was:
+  daily/weekly and schedule layouts RTL 849.0 x 2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +5 -5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 849.0 x 2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: daily/weekly and schedule layouts RTL 849.0 x 2.0
+  
+00:10 +5 -5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 850.0 x 1.0
+00:11 +6 -5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 850.0 x 2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 230 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart:249:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart line 249
+The test description was:
+  daily/weekly and schedule layouts RTL 850.0 x 2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +6 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 850.0 x 2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: daily/weekly and schedule layouts RTL 850.0 x 2.0
+  
+00:11 +6 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 1100.0 x 1.0
+00:11 +7 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 1100.0 x 2.0
+00:12 +8 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: default deny route exposes no agenda/patient/doctor data
+00:12 +9 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: branch and doctor filters clear previous results
+00:12 +10 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: cancellation requires reason and preserves a cancelled visible status
+00:13 +11 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: reschedule explicit doctor and Arabic duration then audit view
+00:13 +12 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: Arrived actions disabled and session invalidation clears nested dialogs
+00:14 +13 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: weekly interval editor and leave save with operation identity
+00:14 +14 -6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: unknown action blocks navigation/repetition and reconciles saved result
+00:15 +15 -6: Some tests failed.
+
+Failing tests:
+  D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 1.0
+  D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 390.0 x 2.0
+  D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 699.0 x 2.0
+  D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_ui_test.dart: daily/weekly and schedule layouts RTL 700.0 x 2.0
+  ... and 2 more

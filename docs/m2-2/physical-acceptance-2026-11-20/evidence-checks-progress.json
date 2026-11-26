@@ -1,0 +1,58 @@
+{
+  "02-cancelled-after-restart": {
+    "SN1005_cards": 1,
+    "cancel_enabled": false,
+    "denied": false,
+    "saved_override": false,
+    "leave_date": false,
+    "override_date": false
+  },
+  "06-clinician-agenda": {
+    "SN1005_cards": 2,
+    "cancel_enabled": false,
+    "denied": false,
+    "saved_override": false,
+    "leave_date": false,
+    "override_date": false
+  },
+  "09-rescheduled-clinician": {
+    "SN1005_cards": 1,
+    "cancel_enabled": false,
+    "denied": false,
+    "saved_override": false,
+    "leave_date": false,
+    "override_date": false
+  },
+  "11-manager-without-grants": {
+    "SN1005_cards": 0,
+    "cancel_enabled": false,
+    "denied": true,
+    "saved_override": false,
+    "leave_date": false,
+    "override_date": false
+  },
+  "12-manager-reschedule-after-restart": {
+    "SN1005_cards": 1,
+    "cancel_enabled": true,
+    "denied": false,
+    "saved_override": false,
+    "leave_date": false,
+    "override_date": false
+  },
+  "13-manager-leave-saved": {
+    "SN1005_cards": 0,
+    "cancel_enabled": false,
+    "denied": false,
+    "saved_override": false,
+    "leave_date": true,
+    "override_date": false
+  },
+  "14-manager-override-saved": {
+    "SN1005_cards": 0,
+    "cancel_enabled": false,
+    "denied": false,
+    "saved_override": true,
+    "leave_date": true,
+    "override_date": true
+  }
+}

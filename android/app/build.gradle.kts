@@ -31,7 +31,7 @@ android {
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
         versionCode = flutter.versionCode
-        versionName = "${flutter.versionName}-training-m1.4"
+        versionName = "${flutter.versionName}-training-m2.2"
     }
 
     buildTypes {

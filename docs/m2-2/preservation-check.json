@@ -1,0 +1,30 @@
+{
+  "snapshot_verified_files": 150,
+  "prior_user_paths_byte_identical": 47,
+  "changed_existing_since_M22_snapshot": [
+    "README.md",
+    "android/app/build.gradle.kts",
+    "android/app/src/main/AndroidManifest.xml",
+    "lib/app.dart",
+    "lib/data/local_database.dart",
+    "lib/features/appointments/appointment_cubit.dart",
+    "lib/features/appointments/appointment_repository.dart",
+    "lib/features/appointments/appointment_screen.dart",
+    "lib/features/appointments/sqlite_appointment_repository.dart",
+    "lib/features/registration/data/sqlite_registration_repository.dart",
+    "lib/features/registration/registration_screen.dart",
+    "lib/features/training/training_workspace.dart",
+    "test/m21_booking_test.dart",
+    "test/m21_migration_test.dart",
+    "test/m21_workflow_test.dart",
+    "test/repository_test.dart",
+    "tool/m21_restart_probe.dart"
+  ],
+  "new_dart_files": 15,
+  "unchanged_snapshot_files": 129,
+  "all_prior_M21_evidence_unchanged": true,
+  "studio_historical_text_preserved": true,
+  "source_deletions": 0,
+  "local_document_links": "passed",
+  "limited_secret_signature_review": "no matches; not a security audit"
+}

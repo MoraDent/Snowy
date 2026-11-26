@@ -1,0 +1,5 @@
+DTD discovery: no running debug application or DTD instance found.
+Hot reload attempted: unavailable without a DTD-connected running application.
+Android attached-device inventory empty; installed-device verification remains pending.
+Windows build/runtime not attempted; prior symlink/environment recreation limitation remains unverified.
+No global settings or toolchains changed; no clean-room recreation claim.

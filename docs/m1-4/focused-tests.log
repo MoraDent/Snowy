@@ -1,0 +1,33 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart
+00:00 +0: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:03 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:04 +2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:04 +3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:05 +4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:06 +5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:06 +6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=390.0 scale=1.0 clears protected content
+00:07 +7: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review command retries are durable and produce one decision and one audit
+00:07 +8: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review command retries are durable and produce one decision and one audit
+00:07 +9: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review command retries are durable and produce one decision and one audit
+00:07 +10: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review command retries are durable and produce one decision and one audit
+00:07 +11: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=700.0 scale=1.0 clears protected content
+00:07 +12: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:07 +13: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:07 +14: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:07 +15: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:08 +16: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:08 +17: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: open profile revocation width=850.0 scale=2.0 clears protected content
+00:08 +18: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: lost review acknowledgement blocks blind UI retries until read-only reconciliation
+00:08 +19: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: lost review acknowledgement blocks blind UI retries until read-only reconciliation
+00:08 +20: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: lost review acknowledgement blocks blind UI retries until read-only reconciliation
+00:08 +21: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: lost review acknowledgement blocks blind UI retries until read-only reconciliation
+00:08 +22: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: context loss and restoration require a fresh protected read
+00:08 +23: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review reconciliation distinguishes not-applied, applied and conflicting payloads
+00:08 +24: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: search context change removes candidates and selected identity immediately
+00:09 +25: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: legacy random audit review rows acknowledge exact retries without record rewrites
+00:09 +26: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_ui_test.dart: invalid session denies a direct profile route
+00:09 +27: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: startup recovers pending registration without automatically creating a patient
+00:09 +28: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: startup recovers pending registration without automatically creating a patient
+00:09 +29: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: registration recovery finds canonical intent and rejects conflicting same-ID payload
+00:10 +30: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: context loss clears operation UI and reconciliation returns original durable context
+00:10 +31: All tests passed!

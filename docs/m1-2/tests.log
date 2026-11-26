@@ -1,0 +1,103 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart
+00:00 +0: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart: load failure retry, empty state and persistent search after save/reload
+00:00 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart: save blocks repeated submissions and retries after failure
+00:00 +2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/date_and_search_test.dart: PatientForm displays, clears and submits a date-only birth date with dirty tracking
+00:01 +3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:01 +4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:02 +5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:03 +6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: valid fixture registers locally with atomic provenance, counter and minimal audit
+00:03 +7: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table identity_reviews already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE identity_reviews (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES registration_operations(id),
+            state TEXT NOT NULL CHECK(state IN ('pending','reviewed','rejected','escalated')),
+            reason_code TEXT NOT NULL, evidence_json TEXT NOT NULL,
+            candidate_refs_json TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
+            reviewer_id TEXT, decision_code TEXT, updated_at TEXT NOT NULL), parameters: ) sql 'CREATE TABLE identity_reviews (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES registration_operations(id),
+            state TEXT NOT NULL CHECK(state IN ('pending','reviewed','rejected','escalated')),
+            reason_code TEXT NOT NULL, evidence_json TEXT NOT NULL,
+            candidate_refs_json TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
+            reviewer_id TEXT, decision_code TEXT, updated_at TEXT NOT NULL)' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_v3_m12_dd19a534\fixture.sqlite, id: 11, readOnly: false, singleInstance: true}}} during open, closing...
+00:04 +8: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration rollback
+00:04 +9: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: concurrent same-operation submissions and completions produce exactly one patient
+00:04 +10: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:06 +11: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:07 +12: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:07 +13: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:07 +14: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:08 +15: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:08 +16: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:08 +17: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:08 +18: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:09 +19: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:09 +20: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:09 +21: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:09 +22: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:09 +22: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: v1 mid-migration failure atomically rolls back schema, version and data
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table branches already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id)), parameters: ) sql 'CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m11_a25878de\fixture.sqlite, id: 10, readOnly: false, singleInstance: true}}} during open, closing...
+00:09 +23: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:09 +24: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +25: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +26: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +27: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +28: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +29: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +29: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: v2 mid-migration failure atomically rolls back schema, version and data
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table branches already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id)), parameters: ) sql 'CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m11_f1f31d63\fixture.sqlite, id: 19, readOnly: false, singleInstance: true}}} during open, closing...
+00:10 +30: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +31: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +32: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +33: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +34: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +35: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +36: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +37: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +38: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +39: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +40: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +41: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +42: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +43: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:14 +44: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +45: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +46: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +47: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +48: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +49: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +50: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +51: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +52: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +53: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +54: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +55: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +56: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +57: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +58: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +59: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +60: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +61: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/patient_ui_test.dart: form validates, preserves failed input, retries and prevents repeated save
+00:18 +62: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: review concurrency rejects stale decisions and changed candidate sets invalidate approval
+00:19 +63: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: review concurrency rejects stale decisions and changed candidate sets invalidate approval
+00:20 +64: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: review concurrency rejects stale decisions and changed candidate sets invalidate approval
+00:20 +65: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: dependent, modified, unknown and sensitive evidence cannot be cleared by routine review
+00:21 +66: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: create update retrieve and reopen without reseeding
+00:22 +67: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: new routes deny unknown actors, foreign contexts and untagged records
+00:24 +68: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: unique constraint, atomic allocation, foreign keys, safe lookup
+00:26 +69: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: unique constraint, atomic allocation, foreign keys, safe lookup
+00:26 +70: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: actual shared-form empty optional values retain the bound synthetic evidence case
+00:27 +71: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: simulated v1 upgrade preserves patient edits and does not reseed
+00:31 +72: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: simulated v1 upgrade preserves patient edits and does not reseed
+00:31 +73: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: repository rejects invalid input and missing patient
+00:31 +74: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/repository_test.dart: validation of optional fields and dates
+00:31 +75: All tests passed!

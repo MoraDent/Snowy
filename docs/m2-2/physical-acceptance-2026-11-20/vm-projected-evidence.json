@@ -1,0 +1,19 @@
+{
+  "afterCommit": {
+    "kind": "PauseBreakpoint",
+    "script": "package:snowy_clinic/features/scheduling/doctor_appointment_adapter.dart",
+    "line": 67,
+    "operationId": "63531136-4c1e-43d9-8ea0-aa1ea22e09d8",
+    "receipt": {
+      "operationId": "63531136-4c1e-43d9-8ea0-aa1ea22e09d8",
+      "bookingId": "63531136-4c1e-43d9-8ea0-aa1ea22e09d8"
+    }
+  },
+  "beforeCommit": {
+    "kind": "PauseBreakpoint",
+    "script": "package:snowy_clinic/features/scheduling/sqlite_scheduling_repository.dart",
+    "line": 414,
+    "operationId": "3c963d5a-dbad-4846-bd24-0f0dbd75abbe",
+    "pid": 16649
+  }
+}

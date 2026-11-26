@@ -42,7 +42,7 @@ void main() {
           );
         } else {
           db = await store.database;
-          expect(await db.getVersion(), 4);
+          expect(await db.getVersion(), LocalDatabase.version);
           expect(
             (await db.query('training_runtime')).single['synthetic_eligible'],
             0,

@@ -1,3 +1,8 @@
+import '../scheduling/scheduling_repository.dart';
+import '../scheduling/sqlite_scheduling_repository.dart';
+import '../scheduling/doctor_appointment_adapter.dart';
+import '../scheduling/scheduling_screen.dart';
+import '../training/domain/training_session.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/local_database.dart';
@@ -23,7 +28,7 @@ class RegistrationHost extends StatelessWidget {
             padding: const EdgeInsets.all(24),
             children: [
               const Text(
-                'Snowy M1.4 — TRAINING ONLY',
+                'Snowy M2.2 — TRAINING ONLY',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
@@ -43,18 +48,95 @@ class RegistrationHost extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
-                        builder: (_) => TrainingWorkspace(
-                          repository: SqliteRegistrationRepository(
+                        builder: (_) {
+                          final access = SqliteRegistrationRepository(
                             store,
                             actorId: role.key,
-                          ),
-                          legacyWorkspace: const SizedBox(),
-                        ),
+                          );
+                          final grants = role.key == 'reception'
+                              ? SchedulingGrants(
+                                  actorId: role.key,
+                                  branches: {
+                                    'training-branch',
+                                    'training-branch-b',
+                                  },
+                                  agenda: true,
+                                  book: true,
+                                  cancel: true,
+                                  reschedule: true,
+                                )
+                              : SchedulingGrants();
+                          final scheduling = SqliteSchedulingRepository(
+                            store,
+                            access.trainingSession,
+                            grants: grants,
+                          );
+                          return TrainingWorkspace(
+                            repository: access,
+                            appointments: DoctorAppointmentAdapter(
+                              scheduling,
+                              'training-branch',
+                            ),
+                            scheduling: scheduling,
+                            legacyWorkspace: const SizedBox(),
+                          );
+                        },
                       ),
                     ),
                     child: Text(role.value),
                   ),
                 ),
+              for (final persona in const [
+                'clinician',
+                'manager',
+                'manager-without-grants',
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) {
+                          final actor = persona == 'clinician'
+                              ? 'training-clinician'
+                              : 'training-manager';
+                          final session = TrainingSession(actor);
+                          // Explicit fixture grants, never inferred by repository role name.
+                          final grants = persona == 'manager-without-grants'
+                              ? SchedulingGrants()
+                              : SchedulingGrants(
+                                  actorId: actor,
+                                  branches: {
+                                    'training-branch',
+                                    'training-branch-b',
+                                  },
+                                  agenda: true,
+                                  manage: persona == 'manager',
+                                  cancel: persona == 'manager',
+                                  reschedule: true,
+                                );
+                          return SchedulingScreen(
+                            repository: SqliteSchedulingRepository(
+                              store,
+                              session,
+                              grants: grants,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    child: Text(
+                      persona == 'clinician'
+                          ? 'طبيب تدريب — منحة أجندة ونقل فقط'
+                          : persona == 'manager'
+                          ? 'مدير فرع تدريب — منح أجندة وجداول وإلغاء ونقل'
+                          : 'مدير فرع تدريب — بدون أي منحة',
+                    ),
+                  ),
+                ),
+              const Text(
+                'منح الجدولة أعلاه صريحة للمحاكاة فقط؛ لا مصادقة أو إذن طبي/مالي. اسم الوظيفة لا يمنح الصلاحيات.',
+              ),
               const SizedBox(height: 16),
               const Text(
                 'الربط وتصحيح الهوية وربط سجلات الطوارئ غير متاحة. لا دمج أو قبول مركزي أو وصول طبي/مالي.',

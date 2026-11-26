@@ -1,0 +1,47 @@
+android/app/build.gradle.kts
+android/app/src/main/AndroidManifest.xml
+Baseline: ba713e5de295fd80dec963ead30459aa9bc829ad
+docs/m2-1/adb-devices.log
+docs/m2-1/analyze.log
+docs/m2-1/android-build.log
+docs/m2-1/android-manual-test.md
+docs/m2-1/apk-badging.log
+docs/m2-1/apk-metadata.json
+docs/m2-1/apk-signature.log
+docs/m2-1/changed-files.txt
+docs/m2-1/focused-tests.log
+docs/m2-1/format.log
+docs/m2-1/implementation-report.md
+docs/m2-1/preservation-check.log
+docs/m2-1/previews/booking-form-390.png
+docs/m2-1/previews/booking-saved-390.png
+docs/m2-1/restart-read.log
+docs/m2-1/restart-write.log
+docs/m2-1/runtime-status.log
+docs/m2-1/tests.log
+docs/m2-1/ui-contract.md
+docs/m2-1/ui-tests.log
+docs/m2-1/workflow-preview.log
+lib/app.dart
+lib/data/local_database.dart
+lib/features/appointments/appointment_cubit.dart
+lib/features/appointments/appointment_repository.dart
+lib/features/appointments/appointment_screen.dart
+lib/features/appointments/sqlite_appointment_repository.dart
+lib/features/registration/data/sqlite_registration_repository.dart
+lib/features/registration/registration_screen.dart
+lib/features/training/training_workspace.dart
+M2.1 authored and generated paths (not staged):
+README.md
+Repository: D:/Development/Codex_Software_Studio/03-apps/Snowy
+test/fixtures/v4_database.dart
+test/m12_migration_test.dart
+test/m13_profile_test.dart
+test/m21_booking_test.dart
+test/m21_booking_ui_test.dart
+test/m21_migration_test.dart
+test/m21_workflow_test.dart
+test/repository_test.dart
+tool/administrative_profile_restart_probe.dart
+tool/m14_recovery_restart_probe.dart
+tool/m21_restart_probe.dart

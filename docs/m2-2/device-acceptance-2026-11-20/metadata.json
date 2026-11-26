@@ -1,0 +1,18 @@
+{
+  "device": "Samsung SM-T585",
+  "android": "8.1.0",
+  "abi": "armeabi-v7a",
+  "apk": "D:\\Development\\Codex_Software_Studio\\03-apps\\Snowy\\build\\app\\outputs\\flutter-apk\\snowy-training-only-m2.2-devicefix-20261120-armeabi-v7a-debug.apk",
+  "bytes": 83379080,
+  "sha256": "fb9c5f1444a9678913979d089b5b1b266c7fb14e5181658123c88a22c675a767",
+  "package": "com.example.snowy_clinic.training",
+  "patient_reference": "SN-1005",
+  "booking_id": "ae14ada1-1f05-4325-8162-b97c92835c54",
+  "date": "2026-11-22",
+  "time": "09:00",
+  "minutes": 30,
+  "doctor": "doctor-a (synthetic)",
+  "pid_before": "4199",
+  "pid_after": "6945",
+  "installed_runtime": "PASS: registration/search/booking/agenda/force-stop/relaunch persistence smoke subset; not complete acceptance"
+}

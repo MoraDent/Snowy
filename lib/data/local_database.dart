@@ -16,7 +16,7 @@ class LocalDatabase {
   final bool syntheticTraining;
   final DatabaseFactory? factory;
   Future<Database>? _opening;
-  static const version = 4;
+  static const version = 6;
 
   Future<Database> get database => _opening ??= _openRecoverable();
   Future<Database> _openRecoverable() async {
@@ -129,6 +129,7 @@ class LocalDatabase {
             await db.execute(
               'INSERT INTO synthetic_patients(patient_id) SELECT id FROM patients',
             );
+            await _seedDoctorTraining(db);
           }
         },
         onUpgrade: _upgrade,
@@ -231,8 +232,115 @@ class LocalDatabase {
           await db.execute(
             'CREATE INDEX registration_audit_operation ON registration_audit(operation_id, created_at)',
           );
+        case 5:
+          await db.execute(
+            """CREATE TABLE training_bookings (
+            operation_id TEXT NOT NULL PRIMARY KEY CHECK(length(operation_id) BETWEEN 1 AND 128),
+            patient_id TEXT NOT NULL REFERENCES patients(id), patient_reference TEXT NOT NULL,
+            organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            start_local TEXT NOT NULL, duration_minutes INTEGER NOT NULL CHECK(duration_minutes BETWEEN 1 AND 480),
+            start_tick INTEGER NOT NULL, end_tick INTEGER NOT NULL CHECK(end_tick > start_tick),
+            actor_id TEXT NOT NULL, created_at TEXT NOT NULL,
+            UNIQUE(branch_id, patient_id, start_tick, duration_minutes),
+            FOREIGN KEY(branch_id, organization_id) REFERENCES branches(id, organization_id))""",
+          );
+          await db.execute(
+            'CREATE INDEX training_booking_interval ON training_bookings(branch_id, start_tick, end_tick)',
+          );
+          await db.execute(
+            """CREATE TABLE booking_audit (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES training_bookings(operation_id),
+            actor_id TEXT NOT NULL, organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            action TEXT NOT NULL, reason_code TEXT NOT NULL, created_at TEXT NOT NULL)""",
+          );
+        case 6:
+          await db.execute(
+            """CREATE TABLE training_doctors (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, is_training INTEGER NOT NULL CHECK(is_training = 1))""",
+          );
+          await db.execute(
+            """CREATE TABLE doctor_branches (doctor_id TEXT NOT NULL REFERENCES training_doctors(id), branch_id TEXT NOT NULL, organization_id TEXT NOT NULL,
+            PRIMARY KEY(doctor_id, branch_id), FOREIGN KEY(branch_id, organization_id) REFERENCES branches(id, organization_id))""",
+          );
+          await db.execute(
+            """CREATE TABLE doctor_weekly (doctor_id TEXT NOT NULL, branch_id TEXT NOT NULL, weekday INTEGER NOT NULL CHECK(weekday BETWEEN 1 AND 7), intervals_json TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision > 0),
+            PRIMARY KEY(doctor_id, branch_id, weekday), FOREIGN KEY(doctor_id, branch_id) REFERENCES doctor_branches(doctor_id, branch_id))""",
+          );
+          await db.execute(
+            """CREATE TABLE doctor_exceptions (doctor_id TEXT NOT NULL, branch_id TEXT NOT NULL, date TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('leave','extra','override','inherit')), intervals_json TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision > 0),
+            PRIMARY KEY(doctor_id, branch_id, date), FOREIGN KEY(doctor_id, branch_id) REFERENCES doctor_branches(doctor_id, branch_id))""",
+          );
+          await db.execute(
+            """CREATE TABLE scheduling_operations (id TEXT PRIMARY KEY NOT NULL, action TEXT NOT NULL, payload TEXT NOT NULL, actor_id TEXT NOT NULL, organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            reason TEXT NOT NULL, before_json TEXT NOT NULL, after_json TEXT NOT NULL, result_json TEXT NOT NULL, created_at TEXT NOT NULL,
+            FOREIGN KEY(branch_id, organization_id) REFERENCES branches(id, organization_id))""",
+          );
+          await db.execute(
+            """CREATE TABLE scheduling_aliases (id TEXT PRIMARY KEY NOT NULL, canonical_id TEXT NOT NULL REFERENCES scheduling_operations(id))""",
+          );
+          await db.execute(
+            'CREATE UNIQUE INDEX training_booking_scope ON training_bookings(operation_id, branch_id, organization_id)',
+          );
+          await db.execute(
+            """CREATE TABLE booking_doctors (booking_id TEXT PRIMARY KEY NOT NULL, doctor_id TEXT NOT NULL, branch_id TEXT NOT NULL, organization_id TEXT NOT NULL,
+            FOREIGN KEY(booking_id, branch_id, organization_id) REFERENCES training_bookings(operation_id, branch_id, organization_id),
+            FOREIGN KEY(doctor_id, branch_id) REFERENCES doctor_branches(doctor_id, branch_id))""",
+          );
+          await db.execute(
+            'CREATE INDEX booking_doctor_lookup ON booking_doctors(doctor_id, booking_id)',
+          );
+          await db.execute(
+            """CREATE TABLE booking_changes (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES scheduling_operations(id) DEFERRABLE INITIALLY DEFERRED,
+            booking_id TEXT NOT NULL REFERENCES training_bookings(operation_id), revision INTEGER NOT NULL CHECK(revision > 0),
+            doctor_id TEXT REFERENCES training_doctors(id), start_local TEXT NOT NULL, start_tick INTEGER NOT NULL, duration_minutes INTEGER NOT NULL CHECK(duration_minutes BETWEEN 1 AND 480),
+            status TEXT NOT NULL CHECK(status IN ('booked','cancelled','arrived')), UNIQUE(booking_id, revision))""",
+          );
+          await db.execute(
+            'CREATE INDEX booking_change_latest ON booking_changes(booking_id, revision DESC)',
+          );
+          if ((await db.query(
+            'training_runtime',
+            where: 'singleton = 1 AND synthetic_eligible = 1',
+          )).isNotEmpty)
+            await _seedDoctorTraining(db);
         default:
           throw UnsupportedError('No migration for schema $target');
+      }
+    }
+  }
+
+  static Future<void> _seedDoctorTraining(Database db) async {
+    await db.insert('branches', {
+      'id': 'training-branch-b',
+      'organization_id': 'training-org',
+      'display_name': 'فرع ب — تدريب صناعي',
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
+    for (final doctor in const {
+      'doctor-a': 'د. سلمى — تدريب',
+      'doctor-b': 'د. عمر — تدريب',
+    }.entries) {
+      await db.insert('training_doctors', {
+        'id': doctor.key,
+        'name': doctor.value,
+        'is_training': 1,
+      });
+      for (final branch
+          in doctor.key == 'doctor-a'
+              ? ['training-branch', 'training-branch-b']
+              : ['training-branch']) {
+        await db.insert('doctor_branches', {
+          'doctor_id': doctor.key,
+          'branch_id': branch,
+          'organization_id': 'training-org',
+        });
+        for (final day in [7, 1, 2, 3, 4]) {
+          await db.insert('doctor_weekly', {
+            'doctor_id': doctor.key,
+            'branch_id': branch,
+            'weekday': day,
+            'intervals_json': '[[540,720],[780,1020]]',
+            'revision': 1,
+          });
+        }
       }
     }
   }

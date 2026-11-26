@@ -1,0 +1,26 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart
+00:00 +0: weekly multi-interval availability and closed day/break boundaries
+00:01 +1: leave flags existing booking without cancelling or touching original
+00:13 +2: extra working day and hour override with explicit revisions
+00:26 +3: inherit restores weekly schedule and exception history remains
+00:38 +4: weekly editing normalizes adjacent intervals and rejects overlaps
+00:48 +5: doctor membership, explicit selection and identity gate
+00:56 +6: same doctor conflicts across branches but distinct doctors can run concurrently
+01:12 +7: conservative patient overlap is separate from doctor conflict
+01:21 +8: M2.1 original rows remain unassigned and normal doctorless writes deny
+01:33 +9: role title alone grants nothing: reception
+01:39 +10: role title alone grants nothing: training-clinician
+01:42 +11: role title alone grants nothing: training-manager
+01:42 +12: cancel and reschedule capabilities are independent and actor-bound
+01:43 +13: scope, reason and revision checks leave no partial history
+01:44 +14: cancel preserves original, audit old/new, visits, counters and financial boundary
+01:45 +15: Arrived is protected without introducing an arrival workflow
+01:46 +16: reschedule revalidates availability, preserves original and append-only history
+01:47 +17: concurrent canonical requests and durable aliases reject conflicting payloads
+01:48 +18: concurrent cross-branch conflict permits only one doctor booking
+01:49 +19: concurrent cancellation/reschedule use optimistic revision
+01:50 +20: audit failure rolls back original booking and doctor association
+01:51 +21: unknown acknowledgement blocks repeat/context change and reconciles read-only
+01:52 +22: stale agenda reply and context revocation clear protected state
+01:53 +23: minimum-disclosure agenda/history and local restart persistence
+01:55 +24: All tests passed!

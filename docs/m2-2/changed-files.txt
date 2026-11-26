@@ -1,0 +1,105 @@
+Exact M2.2 inventory relative to verified pre-M2.2 snapshot (not HEAD).
+17 modified existing files; 15 new Dart files; additional documentation/evidence below.
+All 47 pre-M2.1 unrelated/user paths unchanged; M2.1 source extended only as listed.
+No source deletions. APK/cache/backup generated files excluded from source inventory.
+
+SNOWY — MODIFIED EXISTING FILES
+README.md
+android/app/build.gradle.kts
+android/app/src/main/AndroidManifest.xml
+lib/app.dart
+lib/data/local_database.dart
+lib/features/appointments/appointment_cubit.dart
+lib/features/appointments/appointment_repository.dart
+lib/features/appointments/appointment_screen.dart
+lib/features/appointments/sqlite_appointment_repository.dart
+lib/features/registration/data/sqlite_registration_repository.dart
+lib/features/registration/registration_screen.dart
+lib/features/training/training_workspace.dart
+test/m21_booking_test.dart
+test/m21_migration_test.dart
+test/m21_workflow_test.dart
+test/repository_test.dart
+tool/m21_restart_probe.dart
+
+SNOWY — NEW FILES
+docs/m2-2/adb-devices.log
+docs/m2-2/analyze.log
+docs/m2-2/android-build.log
+docs/m2-2/android-manual-test.md
+docs/m2-2/apk-badging.log
+docs/m2-2/apk-metadata.json
+docs/m2-2/apk-signature.log
+docs/m2-2/changed-files.txt
+docs/m2-2/focused-tests.log
+docs/m2-2/format.log
+docs/m2-2/git-status.txt
+docs/m2-2/implementation-report.md
+docs/m2-2/preservation-check.json
+docs/m2-2/previews/cancelled-agenda-390.png
+docs/m2-2/previews/doctor-booking-saved-390.png
+docs/m2-2/previews/weekly-agenda-1100.png
+docs/m2-2/previews/weekly-schedule-editor-390.png
+docs/m2-2/restart-database-path.txt
+docs/m2-2/restart-read.log
+docs/m2-2/restart-write.log
+docs/m2-2/runtime-tool-status.log
+docs/m2-2/tests.log
+docs/m2-2/ui-contract.md
+docs/m2-2/ui-migration-tests.log
+docs/m2-2/ui-tests.log
+docs/m2-2/visual-evidence.log
+docs/m2-2/workflow-preview.log
+lib/features/appointments/booking_storage.dart
+lib/features/scheduling/doctor_appointment_adapter.dart
+lib/features/scheduling/schedule_editor.dart
+lib/features/scheduling/scheduling_cubit.dart
+lib/features/scheduling/scheduling_dialog.dart
+lib/features/scheduling/scheduling_repository.dart
+lib/features/scheduling/scheduling_screen.dart
+lib/features/scheduling/sqlite_scheduling_repository.dart
+lib/features/training/data/synthetic_identity.dart
+test/fixtures/v5_database.dart
+test/m22_migration_test.dart
+test/m22_scheduling_test.dart
+test/m22_ui_test.dart
+test/m22_workflow_test.dart
+tool/m22_restart_probe.dart
+
+SNOWYDESIGNSTUDIO — THREE ADDITIVE DOCUMENT UPDATES + ONE NEW SPEC
+docs/product/decisions.md
+docs/product/permissions.md
+docs/specifications/operations.md
+docs/specifications/scheduling.md
+
+PHYSICAL DEVICE FOLLOW-UP 2026-11-20 (additional to initial inventory):
+Modified: lib/features/training/data/sqlite_training_repository.dart
+Modified: test/m1_search_test.dart
+Updated existing documentation: README.md, docs/m2-2/android-manual-test.md, docs/m2-2/implementation-report.md, docs/m2-2/changed-files.txt
+New device evidence:
+docs/m2-2/device-acceptance-2026-11-20/agenda-after-restart.png
+docs/m2-2/device-acceptance-2026-11-20/agenda-after-restart.xml
+docs/m2-2/device-acceptance-2026-11-20/agenda-before-restart.png
+docs/m2-2/device-acceptance-2026-11-20/analyze.log
+docs/m2-2/device-acceptance-2026-11-20/android-build.log
+docs/m2-2/device-acceptance-2026-11-20/apk-badging.log
+docs/m2-2/device-acceptance-2026-11-20/apk-signature.log
+docs/m2-2/device-acceptance-2026-11-20/appointment-saved.png
+docs/m2-2/device-acceptance-2026-11-20/appointment-saved.xml
+docs/m2-2/device-acceptance-2026-11-20/before-fix-search-error.png
+docs/m2-2/device-acceptance-2026-11-20/current.png
+docs/m2-2/device-acceptance-2026-11-20/current.xml
+docs/m2-2/device-acceptance-2026-11-20/final-app-runtime.log
+docs/m2-2/device-acceptance-2026-11-20/hot-reload.log
+docs/m2-2/device-acceptance-2026-11-20/initial-app-runtime.log
+docs/m2-2/device-acceptance-2026-11-20/launch.png
+docs/m2-2/device-acceptance-2026-11-20/metadata.json
+docs/m2-2/device-acceptance-2026-11-20/patient-saved.png
+docs/m2-2/device-acceptance-2026-11-20/pid-after.txt
+docs/m2-2/device-acceptance-2026-11-20/pid-before.txt
+docs/m2-2/device-acceptance-2026-11-20/preservation.json
+docs/m2-2/device-acceptance-2026-11-20/report.md
+docs/m2-2/device-acceptance-2026-11-20/search-regression.log
+docs/m2-2/device-acceptance-2026-11-20/tests.log
+
+COMPLETE PHYSICAL ACCEPTANCE FOLLOW-UP: tool/m22_physical_ack_probe.dart; test/m22_ack_probe_test.dart; README.md; docs/m2-2/implementation-report.md. Exact evidence/scratch inventory: docs/m2-2/physical-acceptance-2026-11-20/changed-files.txt. No production lib or migration changes.

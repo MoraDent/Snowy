@@ -1,0 +1,282 @@
+
+┌─────────────────────────────────────────────────────────┐
+│ A new version of Flutter is available!                  │
+│                                                         │
+│ To update to the latest version, run "flutter upgrade". │
+└─────────────────────────────────────────────────────────┘
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/cubit_test.dart
+00:00 +0: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration preservation and fail-closed runtime
+00:02 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: valid fixture registers locally with atomic provenance, counter and minimal audit
+00:02 +2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration rollback
+00:03 +3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_migration_test.dart: independent v3 fixture: v4 migration rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table identity_reviews already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE identity_reviews (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES registration_operations(id),
+            state TEXT NOT NULL CHECK(state IN ('pending','reviewed','rejected','escalated')),
+            reason_code TEXT NOT NULL, evidence_json TEXT NOT NULL,
+            candidate_refs_json TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
+            reviewer_id TEXT, decision_code TEXT, updated_at TEXT NOT NULL), parameters: ) sql 'CREATE TABLE identity_reviews (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES registration_operations(id),
+            state TEXT NOT NULL CHECK(state IN ('pending','reviewed','rejected','escalated')),
+            reason_code TEXT NOT NULL, evidence_json TEXT NOT NULL,
+            candidate_refs_json TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
+            reviewer_id TEXT, decision_code TEXT, updated_at TEXT NOT NULL)' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_v3_m12_bb3b15df\fixture.sqlite, id: 11, readOnly: false, singleInstance: true}}} during open, closing...
+00:03 +4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: concurrent same-operation submissions and completions produce exactly one patient
+00:04 +5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: new transport IDs for the identical fixture intent recover a single canonical operation
+00:07 +6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:08 +7: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:10 +8: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:11 +9: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:12 +10: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +11: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +12: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +13: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:13 +14: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:15 +15: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:16 +16: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +17: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:17 +18: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +19: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +20: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:18 +21: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +22: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +23: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +24: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +25: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +26: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:19 +27: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +28: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +29: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:20 +30: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:21 +31: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:21 +32: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:21 +33: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:21 +34: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:21 +35: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:22 +36: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:22 +37: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_sql_ui_test.dart: real form to SQLite duplicate review to resumed registration end-to-end
+00:22 +38: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: legacy full-data repository and all higher-risk actions are denied in runtime composition
+00:22 +39: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: legacy full-data repository and all higher-risk actions are denied in runtime composition
+00:22 +40: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_ui_test.dart: default restricted workspace denies full training management and does not read full objects
+00:22 +41: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: actual shared-form empty optional values retain the bound synthetic evidence case
+00:23 +42: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: actual shared-form empty optional values retain the bound synthetic evidence case
+00:24 +43: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: actual shared-form empty optional values retain the bound synthetic evidence case
+00:24 +44: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: authorized read returns minimal stored demographics and auditable separate grant
+00:25 +45: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: authorized read returns minimal stored demographics and auditable separate grant
+00:25 +46: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:25 +47: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:25 +48: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +49: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +50: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +51: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +52: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +53: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +54: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +55: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +56: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +57: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +58: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:26 +59: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:27 +60: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:27 +61: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:27 +62: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:27 +63: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m12_registration_test.dart: disagreement cannot be cleared by routine alternate and a changed policy invalidates evidence
+00:27 +64: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: default, registration, review, alternate, search and unknown actors deny reads before disclosing existence
+00:31 +65: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:32 +66: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:32 +67: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:33 +68: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +69: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +70: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +71: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +72: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +73: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +74: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +75: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +76: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +77: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +78: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:34 +79: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +80: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +81: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +82: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +83: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +84: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:35 +85: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:36 +86: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:36 +87: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:37 +88: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:38 +89: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:39 +90: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:40 +91: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:40 +92: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:40 +93: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:41 +93: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: v1 mid-migration failure atomically rolls back schema, version and data
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table branches already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id)), parameters: ) sql 'CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m11_a259081a\fixture.sqlite, id: 10, readOnly: false, singleInstance: true}}} during open, closing...
+00:41 +94: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:41 +95: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:42 +96: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:42 +97: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:42 +97: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_migration_test.dart: v2 mid-migration failure atomically rolls back schema, version and data
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table branches already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id)), parameters: ) sql 'CREATE TABLE branches (
+            id TEXT NOT NULL PRIMARY KEY, organization_id TEXT NOT NULL REFERENCES organizations(id),
+            display_name TEXT NOT NULL, UNIQUE(id, organization_id))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m11_314e9ac0\fixture.sqlite, id: 19, readOnly: false, singleInstance: true}}} during open, closing...
+00:42 +98: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:43 +99: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:44 +100: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:44 +101: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_workflow_test.dart: real training context registration review selection and authorized administrative profile
+00:45 +102: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: redundant approval with current revision cannot add duplicate review events
+00:45 +103: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:48 +104: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed policy binding cannot inherit old synthetic identity clearance
+00:48 +105: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review reconciliation distinguishes not-applied, applied and conflicting payloads
+00:48 +106: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: review reconciliation distinguishes not-applied, applied and conflicting payloads
+00:49 +107: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:50 +108: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:50 +109: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:50 +110: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed origin binding cannot inherit old synthetic identity clearance
+00:50 +111: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m14_hardening_test.dart: legacy random audit review rows acknowledge exact retries without record rewrites
+00:50 +112: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_search_test.dart: restricted search RTL width=390.0 scale=1.0 never preloads full objects or opens profile
+00:51 +113: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +114: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +115: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +116: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:51 +117: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +118: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +119: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +120: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +121: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +122: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +123: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +124: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:52 +125: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: changed review binding cannot inherit old synthetic identity clearance
+00:53 +126: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: valid booking and audit persist across repository and SQLite restart without clinical effects
+00:53 +127: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: valid booking and audit persist across repository and SQLite restart without clinical effects
+00:53 +128: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:54 +129: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:56 +130: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:56 +131: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: foreign branch or ineligible dataset cannot disclose an administrative profile
+00:57 +132: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid duration -1 with no write
+00:57 +133: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid duration -1 with no write
+00:57 +134: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:57 +135: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:57 +136: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:57 +137: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:57 +138: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:57 +139: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +140: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +141: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +142: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +143: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +144: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +145: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +146: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:58 +147: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m13_profile_test.dart: mandatory read-audit failure prevents returning protected data
+00:59 +148: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_ui_test.dart: complete booking form validates selection and saves normalized Arabic duration
+00:59 +149: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid date and branch
+00:59 +150: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid date and branch
+00:59 +151: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid date and branch
+01:01 +152: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 preservation and second reopen
+01:02 +153: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 preservation and second reopen
+01:02 +154: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: legacy UNKNOWN, missing and changed identity cannot book
+01:03 +155: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: legacy UNKNOWN, missing and changed identity cannot book
+01:03 +156: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table booking_audit already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE booking_audit (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES training_bookings(operation_id),
+            actor_id TEXT NOT NULL, organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            action TEXT NOT NULL, reason_code TEXT NOT NULL, created_at TEXT NOT NULL), parameters: ) sql 'CREATE TABLE booking_audit (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES training_bookings(operation_id),
+            actor_id TEXT NOT NULL, organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            action TEXT NOT NULL, reason_code TEXT NOT NULL, created_at TEXT NOT NULL)' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m21_v4_ec60e8ac\synthetic.sqlite, id: 7, readOnly: false, singleInstance: true}}} during open, closing...
+01:06 +157: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: archived identity cannot book
+01:07 +158: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:10 +159: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:12 +160: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:14 +161: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:15 +162: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:15 +163: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:16 +164: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:16 +164: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_migration_test.dart: independent v5 -> v6 atomic rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table booking_changes already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE booking_changes (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES scheduling_operations(id) DEFERRABLE INITIALLY DEFERRED,
+            booking_id TEXT NOT NULL REFERENCES training_bookings(operation_id), revision INTEGER NOT NULL CHECK(revision > 0),
+            doctor_id TEXT REFERENCES training_doctors(id), start_local TEXT NOT NULL, start_tick INTEGER NOT NULL, duration_minutes INTEGER NOT NULL CHECK(duration_minutes BETWEEN 1 AND 480),
+            status TEXT NOT NULL CHECK(status IN ('booked','cancelled','arrived')), UNIQUE(booking_id, revision)), parameters: ) sql 'CREATE TABLE booking_changes (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES scheduling_operations(id) DEFERRABLE INITIALLY DEFERRED,
+            booking_id TEXT NOT NULL REFERENCES training_bookings(operation_id), revision INTEGER NOT NULL CHECK(revision > 0),
+            doctor_id TEXT REFERENCES training_doctors(id), start_local TEXT NOT NULL, start_tick INTEGER NOT NULL, duration_minutes INTEGER NOT NULL CHECK(duration_minutes BETWEEN 1 AND 480),
+            status TEXT NOT NULL CHECK(status IN ('booked','cancelled','arrived')), UNIQUE(booking_id, revision))' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m22_v5_97e41449\synthetic.sqlite, id: 7, readOnly: false, singleInstance: true}}} during open, closing...
+01:16 +165: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:18 +166: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:18 +167: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_workflow_test.dart: actual restricted selection -> eligible booking -> durable SQLite restart
+01:18 +168: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: lost branch context blocks reads/writes and clears active state
+01:20 +169: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: extra working day and hour override with explicit revisions
+01:21 +170: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: extra working day and hour override with explicit revisions
+01:21 +171: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: same ID replay, canonical restart-intent replay and conflict
+01:22 +172: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: same ID replay, canonical restart-intent replay and conflict
+01:23 +173: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: same ID replay, canonical restart-intent replay and conflict
+01:23 +174: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: same ID replay, canonical restart-intent replay and conflict
+01:24 +175: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:24 +176: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:25 +177: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:25 +178: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:26 +179: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:26 +180: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:27 +181: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: inherit restores weekly schedule and exception history remains
+01:27 +182: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:27 +183: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:27 +184: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:27 +185: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:28 +186: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:28 +187: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:29 +188: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:30 +189: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:30 +190: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:31 +191: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:31 +192: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:32 +193: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:32 +194: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:32 +195: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:33 +196: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:33 +197: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:33 +198: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:36 +199: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:37 +200: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:39 +201: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:39 +202: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:39 +203: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:39 +204: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:40 +205: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:42 +206: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:43 +207: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:44 +208: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:45 +209: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:46 +210: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:46 +211: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:47 +212: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:49 +213: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:49 +214: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:51 +215: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:52 +216: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:54 +217: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:55 +218: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:55 +219: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:55 +220: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:56 +221: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:58 +222: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:58 +223: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+01:59 +224: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+02:00 +225: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+02:01 +226: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+02:02 +227: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+02:04 +228: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_workflow_test.dart: real identity selection -> explicit doctor booking -> agenda reschedule/cancel -> restart
+02:05 +229: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: overdue remains booked: no automatic No-show or attendance
+02:05 +230: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m22_scheduling_test.dart: post-commit typed read denial remains unknown until reconciliation
+02:06 +231: All tests passed!

@@ -1,0 +1,17 @@
+{
+  "normal_apk": "D:\\Development\\Codex_Software_Studio\\03-apps\\Snowy\\build\\app\\outputs\\flutter-apk\\snowy-training-only-m2.2-physical-tested-20261120-armeabi-v7a-debug.apk",
+  "normal_entry": "lib/main.dart",
+  "bytes": 83382586,
+  "sha256": "22e3c9fa7abc01e8ea7e2bf02dd3039627ea2b168f3655a39ec68e8886852369",
+  "package": "com.example.snowy_clinic.training",
+  "version": "0.1.0-training-m2.2",
+  "abi": [
+    "armeabi-v7a"
+  ],
+  "signature": "verified debug signature",
+  "physical_device": "Samsung SM-T585 / Android 8.1.0",
+  "live_ack_probe_entry": "tool/m22_physical_ack_probe.dart (test-only, not normal entry)",
+  "probe_booking_id": "fbb03d37-1384-4738-90db-f585e45eb0a8",
+  "normal_restoration": "PASS: normal chooser restored, probe banner absent, all named appointment states preserved",
+  "normal_kernel_has_ack_injector": false
+}

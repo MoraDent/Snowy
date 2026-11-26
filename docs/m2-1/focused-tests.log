@@ -1,0 +1,31 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart
+00:00 +0: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 preservation and second reopen
+00:02 +1: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 preservation and second reopen
+00:02 +2: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid duration 0 with no write
+00:03 +3: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 rollback
+00:03 +4: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_migration_test.dart: independent baseline v4 -> v5 rollback
+error DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, table booking_audit already exists, SQL logic error (code 1)
+  Causing statement (at position 13): CREATE TABLE booking_audit (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES training_bookings(operation_id),
+            actor_id TEXT NOT NULL, organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            action TEXT NOT NULL, reason_code TEXT NOT NULL, created_at TEXT NOT NULL), parameters: ) sql 'CREATE TABLE booking_audit (
+            id TEXT NOT NULL PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE REFERENCES training_bookings(operation_id),
+            actor_id TEXT NOT NULL, organization_id TEXT NOT NULL, branch_id TEXT NOT NULL,
+            action TEXT NOT NULL, reason_code TEXT NOT NULL, created_at TEXT NOT NULL)' {details: {database: {path: C:\Users\DRF9AA~1.SNO\AppData\Local\Temp\snowy_m21_v4_256bbe45\synthetic.sqlite, id: 7, readOnly: false, singleInstance: true}}} during open, closing...
+00:04 +5: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid duration 481 with no write
+00:04 +6: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: reject invalid date and branch
+00:04 +7: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: legacy UNKNOWN, missing and changed identity cannot book
+00:05 +8: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: archived identity cannot book
+00:06 +9: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: default deny independent appointment capability: admin-reader
+00:06 +10: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: default deny independent appointment capability: reviewer
+00:07 +11: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: default deny independent appointment capability: observer
+00:07 +12: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: default deny independent appointment capability: untrusted
+00:09 +13: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: default deny independent appointment capability: unknown
+00:18 +14: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: lost branch context blocks reads/writes and clears active state
+00:28 +15: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: same ID replay, canonical restart-intent replay and conflict
+00:38 +16: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: overlap containment and boundary handling under single training lane
+00:49 +17: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: concurrent identical operations create one booking/audit
+00:58 +18: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: concurrent competing intervals permit exactly one
+01:06 +19: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: audit failure rolls back booking and permits explicit same-ID retry
+01:20 +20: D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_test.dart: unknown result blocks blind retry then reconciles without another write
+01:24 +21: All tests passed!

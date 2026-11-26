@@ -1,0 +1,17 @@
+{
+  "milestone": "M1.4",
+  "training_only": true,
+  "package": "com.example.snowy_clinic.training",
+  "launcher_label": "Snowy TRAINING ONLY M1.4",
+  "version_name": "0.1.0-training-m1.4",
+  "architecture": [
+    "armeabi-v7a"
+  ],
+  "elf_class": "ELF32",
+  "elf_machine": "ARM (40)",
+  "signature_verified": true,
+  "bytes": 63104371,
+  "sha256": "810D24F000F081D8642FAB568A72413A54A75314EDE01E20A0C3AC47EF5C7F45",
+  "apk": "build/app/outputs/flutter-apk/snowy-training-only-m1.4-armeabi-v7a-debug.apk",
+  "installed_device_runtime": "PENDING"
+}

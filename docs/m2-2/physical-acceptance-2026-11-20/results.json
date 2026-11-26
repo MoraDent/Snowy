@@ -1,0 +1,182 @@
+[
+  {
+    "id": "C01",
+    "scenario": "Cancel with reason; cancelled agenda persists after restart",
+    "status": "PASS",
+    "evidence": [
+      "02-cancelled-after-restart.png",
+      "03-cancellation-history.png"
+    ]
+  },
+  {
+    "id": "R01",
+    "scenario": "Clinician reschedules doctor/date/time/duration; original/history and restart preserved",
+    "status": "PASS",
+    "evidence": [
+      "09-rescheduled-clinician.png",
+      "10-reschedule-history.png",
+      "12-manager-reschedule-after-restart.png"
+    ]
+  },
+  {
+    "id": "V01",
+    "scenario": "Outside weekly hours rejected",
+    "status": "PASS",
+    "evidence": [
+      "15-outside-hours-rejected.png"
+    ]
+  },
+  {
+    "id": "V02",
+    "scenario": "Existing appointment conflict rejected",
+    "status": "PASS",
+    "evidence": [
+      "16-conflict-rejected.png"
+    ]
+  },
+  {
+    "id": "V03",
+    "scenario": "Manager leave saved; booking during leave rejected",
+    "status": "PASS",
+    "evidence": [
+      "13-manager-leave-saved.png",
+      "17-leave-rejected.png"
+    ]
+  },
+  {
+    "id": "V04",
+    "scenario": "Date override saved; outside override rejected and inside override booked",
+    "status": "PASS",
+    "evidence": [
+      "14-manager-override-saved.png",
+      "18-override-hours-rejected.png",
+      "21b-unknown-result-persisted.png"
+    ]
+  },
+  {
+    "id": "P01",
+    "scenario": "Reception books/cancels; clinician reschedules with no cancellation control",
+    "status": "PASS",
+    "evidence": [
+      "01-cancelled.png",
+      "06-clinician-agenda.png"
+    ]
+  },
+  {
+    "id": "P02",
+    "scenario": "Manager explicit schedule rights; same title without grants denied",
+    "status": "PASS",
+    "evidence": [
+      "11-manager-without-grants.png",
+      "14-manager-override-saved.png"
+    ]
+  },
+  {
+    "id": "P03",
+    "scenario": "Reception has no schedule editing grant",
+    "status": "PASS",
+    "evidence": [
+      "30-reception-schedule-read-only.png"
+    ]
+  },
+  {
+    "id": "P04",
+    "scenario": "Branch switch and context loss clear prior protected data",
+    "status": "PASS",
+    "evidence": [
+      "26-branch-b-no-leak.png",
+      "27-context-lost.png"
+    ]
+  },
+  {
+    "id": "P05",
+    "scenario": "Revocation clears agenda and denies reload",
+    "status": "PASS",
+    "evidence": [
+      "28-authorization-revoked.png",
+      "29-revocation-denies-reload.png"
+    ]
+  },
+  {
+    "id": "O01",
+    "scenario": "Proven post-commit interruption recovers exact durable result",
+    "status": "PASS",
+    "evidence": [
+      "20-paused-after-commit.png",
+      "21b-unknown-result-persisted.png"
+    ]
+  },
+  {
+    "id": "O02",
+    "scenario": "Repeated intent and double tap return identical original booking ID",
+    "status": "PASS",
+    "evidence": [
+      "22-repeated-intent-same-result.png"
+    ]
+  },
+  {
+    "id": "O03",
+    "scenario": "Proven pre-commit process death leaves no partial appointment",
+    "status": "PASS",
+    "evidence": [
+      "24-paused-before-commit.png",
+      "25-precommit-rolled-back.png"
+    ]
+  },
+  {
+    "id": "O04",
+    "scenario": "Live ACK-loss injection: unknown screen blocks save/back and reconciles without duplicate",
+    "status": "PASS",
+    "evidence": [
+      "35-test-only-probe-launch.png",
+      "36-live-unknown-result.png",
+      "37-unknown-blocks-blind-navigation.png",
+      "38-live-unknown-reconciled.png"
+    ]
+  },
+  {
+    "id": "L01",
+    "scenario": "Saved booking portrait/landscape",
+    "status": "PASS",
+    "evidence": [
+      "05-saved-booking-rotation-0.png",
+      "05-saved-booking-rotation-1.png"
+    ]
+  },
+  {
+    "id": "L02",
+    "scenario": "Draft reschedule fields retained across orientation changes",
+    "status": "PASS",
+    "evidence": [
+      "08-reschedule-draft-rotation-0.png",
+      "08-reschedule-draft-rotation-1.png"
+    ]
+  },
+  {
+    "id": "L03",
+    "scenario": "Agenda portrait/landscape; original rotation settings restored",
+    "status": "PASS",
+    "evidence": [
+      "32-final-agenda-rotation-0.png",
+      "32-final-agenda-rotation-1.png"
+    ]
+  },
+  {
+    "id": "N01",
+    "scenario": "Restore normal lib/main.dart APK and recheck original/changed/fault-test appointments",
+    "status": "PASS",
+    "evidence": [
+      "40-normal-application-restored.png",
+      "41b-normal-app-same-ack-operation.png",
+      "42-original-cancelled-final-check.png",
+      "43-reschedule-final-check.png",
+      "44-final-normal-agenda.png"
+    ]
+  },
+  {
+    "id": "AUX01",
+    "scenario": "Optional full database copy / whole database byte comparison",
+    "status": "BLOCKED",
+    "reason": "Automatic review rejected full database export because all stored contents were not independently proven synthetic. Not retried; UI/audit evidence used. No database copied."
+  }
+]

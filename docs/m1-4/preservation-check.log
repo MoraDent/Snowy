@@ -1,0 +1,14 @@
+MODIFIED lib\app.dart
+MODIFIED lib\features\administrative_profile\administrative_profile_screen.dart
+MODIFIED lib\features\administrative_profile\cubit\administrative_profile_cubit.dart
+MODIFIED lib\features\registration\registration_screen.dart
+MODIFIED lib\features\registration\cubit\registration_cubit.dart
+MODIFIED lib\features\registration\data\sqlite_registration_repository.dart
+MODIFIED lib\features\training\training_workspace.dart
+MODIFIED lib\features\training\cubit\training_cubit.dart
+MODIFIED android\app\build.gradle.kts
+MODIFIED android\app\src\main\AndroidManifest.xml
+PASS: every snapshotted pre-existing source/test/tool/android-app file still exists.
+PASS: LocalDatabase source byte-identical to pre-M1.4 snapshot; SQLite stays v4.
+PASS: git diff --check.
+PASS: unrelated tracked diff sections unchanged against pre-M1.4 baseline.

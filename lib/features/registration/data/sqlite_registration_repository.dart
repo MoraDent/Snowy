@@ -1,3 +1,4 @@
+import '../../training/data/synthetic_identity.dart';
 import 'dart:convert';
 import 'package:uuid/uuid.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -93,6 +94,7 @@ class SqliteRegistrationRepository
     );
     final allowed = switch (action) {
       'create' => canRegister,
+      'appointment' => canBookAppointments,
       'review' => canReview,
       'administrative_read' => canReadAdministrativeProfile,
       _ => _canSearch,
@@ -698,61 +700,9 @@ class SqliteRegistrationRepository
         return const AdministrativeReadResult.notFound();
       }
       final patientId = rows.single['id'];
-      final operations = await txn.query(
-        'registration_operations',
-        where:
-            "patient_id = ? AND status = 'committed' AND organization_id = ? AND branch_id = ?",
-        whereArgs: [patientId, organization, branch],
-      );
-      var resolved = false;
-      String? operationId;
-      if (operations.length == 1) {
-        final operation = operations.single;
-        operationId = operation['id'] as String;
-        final input = decodeRegistration(operation['input_json'] as String);
-        final fixture = TrainingEvidenceFixture.resolve(
-          operation['evidence_case'] as String,
-          input,
-        );
-        final origin = await txn.query(
-          'patient_context',
-          columns: ['patient_id'],
-          where:
-              "patient_id = ? AND organization_id = ? AND origin_branch_id = ? AND provenance = 'TRAINING_ORIGIN'",
-          whereArgs: [patientId, organization, branch],
-        );
-        // Identity edits must not silently inherit a previous fixture decision.
-        final bound = await txn.rawQuery(
-          '''SELECT id FROM patients WHERE id = ?
-          AND full_name = ? AND phone IS ? AND date_of_birth IS ? AND gender IS ? AND address IS ? AND is_archived = ?''',
-          [
-            patientId,
-            input.fullName.trim(),
-            input.phone,
-            input.dateOfBirth?.toIso8601String().substring(0, 10),
-            input.gender?.name,
-            input.address,
-            input.isArchived ? 1 : 0,
-          ],
-        );
-        final reviews = await txn.query(
-          'identity_reviews',
-          columns: ['state', 'decision_code'],
-          where: 'operation_id = ?',
-          whereArgs: [operationId],
-        );
-        resolved =
-            operation['policy_version'] == trainingEvidencePolicyVersion &&
-            fixture != null &&
-            fixture.sufficient &&
-            !fixture.highRisk &&
-            origin.isNotEmpty &&
-            bound.isNotEmpty &&
-            (reviews.isEmpty ||
-                (reviews.single['state'] == 'reviewed' &&
-                    reviews.single['decision_code'] ==
-                        ReviewReason.distinctSynthetic.name));
-      }
+      final identity = await resolvedSyntheticIdentity(txn, patientId);
+      final resolved = identity.resolved;
+      final operationId = identity.operationId;
       if (!resolved) {
         await _audit(
           txn,
@@ -792,6 +742,31 @@ class SqliteRegistrationRepository
           : const AdministrativeReadResult.contextUnavailable();
     }
     return result;
+  }
+
+  bool get canBookAppointments =>
+      actorId == 'reception' &&
+      trainingSession.actorId == actorId &&
+      trainingSession.valid &&
+      trainingSession.contextValid;
+  Future<void> authorizeBooking(DatabaseExecutor txn, int epoch) async {
+    await _validate(txn, 'appointment');
+    _sameSession(epoch);
+  }
+
+  Future<String> resolveBookingIdentity(
+    DatabaseExecutor txn,
+    String reference,
+  ) async {
+    await _validate(txn, 'appointment');
+    final rows = await txn.rawQuery(
+      'SELECT p.id FROM patients p JOIN synthetic_patients s ON s.patient_id = p.id WHERE p.file_number = ? AND p.is_archived = 0',
+      [reference],
+    );
+    if (rows.length != 1 ||
+        !(await resolvedSyntheticIdentity(txn, rows.single['id'])).resolved)
+      throw const RegistrationFailure('identity_unresolved');
+    return rows.single['id'] as String;
   }
 
   void _sameSession(int epoch) {

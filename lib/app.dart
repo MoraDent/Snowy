@@ -58,7 +58,7 @@ class SnowyApp extends StatelessWidget {
           ),
         ],
         child: MaterialApp(
-          title: 'Snowy TRAINING ONLY M1.4',
+          title: 'Snowy TRAINING ONLY M2.2',
           debugShowCheckedModeBanner: false,
           theme: buildSnowyTheme(),
           locale: const Locale('ar'),

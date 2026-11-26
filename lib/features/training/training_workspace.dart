@@ -1,3 +1,7 @@
+import '../scheduling/scheduling_repository.dart';
+import '../scheduling/scheduling_screen.dart';
+import '../appointments/appointment_repository.dart';
+import '../appointments/appointment_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/common_widgets.dart';
@@ -13,9 +17,13 @@ class TrainingWorkspace extends StatelessWidget {
     required this.repository,
     required this.legacyWorkspace,
     this.allowLegacyAccess = false,
+    this.appointments,
+    this.scheduling,
     super.key,
   });
   final TrainingRepository repository;
+  final AppointmentRepository? appointments;
+  final DoctorSchedulingRepository? scheduling;
   final Widget legacyWorkspace;
   final bool allowLegacyAccess;
   @override
@@ -28,6 +36,8 @@ class TrainingWorkspace extends StatelessWidget {
             create: (_) => CandidateSearchCubit(repository)..search(''),
             child: _LocalSearch(
               branch: state.selected!,
+              appointments: appointments,
+              scheduling: scheduling,
               legacyWorkspace: legacyWorkspace,
               allowLegacyAccess: allowLegacyAccess,
               administrativeProfiles:
@@ -108,8 +118,12 @@ class _LocalSearch extends StatefulWidget {
     required this.allowLegacyAccess,
     this.registration,
     this.administrativeProfiles,
+    this.appointments,
+    this.scheduling,
   });
   final TrainingBranch branch;
+  final AppointmentRepository? appointments;
+  final DoctorSchedulingRepository? scheduling;
   final RegistrationRepository? registration;
   final AdministrativeProfileRepository? administrativeProfiles;
   final Widget legacyWorkspace;
@@ -207,6 +221,22 @@ class _LocalSearchState extends State<_LocalSearch> {
               const Text(
                 'يشمل ملفات محلية ذات منشأ غير معروف. عدم ظهور نتيجة لا يعني أن المريض غير موجود في فرع آخر. لا يوجد اتصال مركزي أو مزامنة.',
               ),
+              if (widget.scheduling?.grants.agenda == true ||
+                  widget.scheduling?.grants.manage == true)
+                OutlinedButton(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => SchedulingScreen(
+                        repository: widget.scheduling!,
+                        canStartBooking: () =>
+                            widget.appointments?.canBook == true,
+                      ),
+                    ),
+                  ),
+                  child: const Text(
+                    'أجندة الأطباء وجداول العمل — صلاحيات مستقلة',
+                  ),
+                ),
               if (widget.registration != null)
                 RegistrationActions(widget.registration!),
               const SizedBox(height: 16),
@@ -273,6 +303,22 @@ class _LocalSearchState extends State<_LocalSearch> {
                               const Text(
                                 'الاختيار لا يؤكد الهوية ولا يفتح ملفًا. تأكيد الهوية غير منفّذ لحين اعتماد معايير الأدلة والصلاحيات. لا دمج أو ربط أو تسجيل مركزي.',
                               ),
+                              if (widget.appointments?.canBook == true)
+                                OutlinedButton(
+                                  onPressed: () =>
+                                      Navigator.of(context).push<void>(
+                                        MaterialPageRoute(
+                                          builder: (_) => AppointmentScreen(
+                                            repository: widget.appointments!,
+                                            reference:
+                                                state.selected!.reference,
+                                          ),
+                                        ),
+                                      ),
+                                  child: const Text(
+                                    'طلب حجز موعد — فحص أهلية مستقل',
+                                  ),
+                                ),
                               if (widget.administrativeProfiles != null)
                                 OutlinedButton(
                                   onPressed: () =>

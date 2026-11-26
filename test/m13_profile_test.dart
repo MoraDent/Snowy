@@ -89,7 +89,7 @@ void main() {
       expect(result.profile!.birthYear, 1991);
       expect(result.profile!.phoneLastFour, '0001');
       final db = await store.database;
-      expect(await db.getVersion(), 4);
+      expect(await db.getVersion(), LocalDatabase.version);
       expect(
         (await db.query(
           'registration_audit',

@@ -55,16 +55,15 @@ class SqliteTrainingRepository implements TrainingRepository {
     });
   }
 
-  String _digits(String sql) {
-    for (var i = 0; i < 10; i++) {
+  String _digits(String sql, int start, int end) {
+    for (var i = start; i < end; i++) {
       sql =
           "replace(replace($sql, '${String.fromCharCode(0x660 + i)}', '$i'), '${String.fromCharCode(0x6f0 + i)}', '$i')";
     }
     return sql;
   }
 
-  String _phone() {
-    var sql = _digits("coalesce(phone, '')");
+  String _phone(String sql) {
     for (final char in [
       "' '",
       "'('",
@@ -78,6 +77,16 @@ class SqliteTrainingRepository implements TrainingRepository {
     }
     return sql;
   }
+
+  // Bound syntactic nesting for older Android SQLite parsers. Intermediate
+  // values remain inside SQLite; the final projection is still allowlisted.
+  String _digitStage(String source, int start, int end) =>
+      '''
+    SELECT full_name, file_number, date_of_birth, created_at,
+      ${_digits('search_name', start, end)} AS search_name,
+      ${_digits('search_reference', start, end)} AS search_reference,
+      ${_digits('search_phone', start, end)} AS search_phone
+    FROM $source''';
 
   @override
   Future<List<IdentityCandidate>> searchLocal(String query) async {
@@ -93,16 +102,29 @@ class SqliteTrainingRepository implements TrainingRepository {
   }) async {
     final term = normalizeDigits(query.trim()).toLowerCase();
     final phoneTerm = normalizePhone(query.trim());
-    final phone = _phone();
+    const phone = 'search_phone';
     // Only allowlisted columns cross the SQLite/repository boundary. Full phone
     // is used in the WHERE expression, never selected or materialized in Dart.
     final rows = await db.rawQuery(
       '''
+      WITH source AS (
+        SELECT full_name, file_number, date_of_birth, created_at,
+          full_name AS search_name, file_number AS search_reference,
+          coalesce(phone, '') AS search_phone
+        FROM patients WHERE ${syntheticOnly ? 'id IN (SELECT patient_id FROM synthetic_patients)' : '1 = 1'}
+      ), digits_a AS (${_digitStage('source', 0, 4)}),
+      digits_b AS (${_digitStage('digits_a', 4, 8)}),
+      digits_c AS (${_digitStage('digits_b', 8, 10)}),
+      searchable AS (
+        SELECT full_name, file_number, date_of_birth, created_at,
+          search_name, search_reference, ${_phone('search_phone')} AS search_phone
+        FROM digits_c
+      )
       SELECT full_name AS name, file_number AS reference,
         CAST(substr(date_of_birth, 1, 4) AS INTEGER) AS birth_year,
         CASE WHEN length($phone) >= 4 THEN substr($phone, -4) ELSE NULL END AS phone_last_four
-      FROM patients WHERE (${syntheticOnly ? 'id IN (SELECT patient_id FROM synthetic_patients)' : '1 = 1'}) AND (instr(lower(${_digits('full_name')}), ?) > 0
-        OR instr(lower(${_digits('file_number')}), ?) > 0
+      FROM searchable WHERE (instr(lower(search_name), ?) > 0
+        OR instr(lower(search_reference), ?) > 0
         OR (? <> '' AND instr($phone, ?) > 0))
       ORDER BY created_at DESC, file_number DESC''',
       [term, term, phoneTerm, phoneTerm],

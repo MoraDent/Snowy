@@ -135,7 +135,10 @@ void main() {
         } else {
           throw StateError('Use write or read phase');
         }
-        expect(await (await store.database).getVersion(), 4);
+        expect(
+          await (await store.database).getVersion(),
+          LocalDatabase.version,
+        );
         expect(
           await (await store.database).rawQuery('PRAGMA foreign_key_check'),
           isEmpty,

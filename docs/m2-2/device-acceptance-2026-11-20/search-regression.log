@@ -1,0 +1,20 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m1_search_test.dart
+00:00 +0: restricted candidate contract has exactly the four permitted data fields
+00:00 +1: SQL projection searches normalized private phone without returning full Patient data
+00:01 +2: staged restricted SQL preserves all digit sets, phone masking and scope
+00:01 +3: candidate Cubit discards stale requests, clears selections and supports retry
+00:01 +4: branch bootstrap and selection errors do not claim a saved context
+00:01 +5: restricted search RTL width=390.0 scale=1.0 never preloads full objects or opens profile
+00:02 +6: restricted search RTL width=390.0 scale=2.0 never preloads full objects or opens profile
+00:03 +7: restricted search RTL width=699.0 scale=1.0 never preloads full objects or opens profile
+00:03 +8: restricted search RTL width=699.0 scale=2.0 never preloads full objects or opens profile
+00:03 +9: restricted search RTL width=700.0 scale=1.0 never preloads full objects or opens profile
+00:03 +10: restricted search RTL width=700.0 scale=2.0 never preloads full objects or opens profile
+00:03 +11: restricted search RTL width=849.0 scale=1.0 never preloads full objects or opens profile
+00:03 +12: restricted search RTL width=849.0 scale=2.0 never preloads full objects or opens profile
+00:03 +13: restricted search RTL width=850.0 scale=1.0 never preloads full objects or opens profile
+00:03 +14: restricted search RTL width=850.0 scale=2.0 never preloads full objects or opens profile
+00:03 +15: restricted search RTL width=1100.0 scale=1.0 never preloads full objects or opens profile
+00:03 +16: restricted search RTL width=1100.0 scale=2.0 never preloads full objects or opens profile
+00:04 +17: branch selection and explicit training-management boundary preserve old workflows
+00:04 +18: All tests passed!

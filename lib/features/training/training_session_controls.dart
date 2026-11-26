@@ -5,8 +5,9 @@ TrainingSession? trainingSessionOf(Object source) =>
     source is TrainingSessionSource ? source.trainingSession : null;
 
 class TrainingSessionControls extends StatelessWidget {
-  const TrainingSessionControls(this.source, {super.key});
+  const TrainingSessionControls(this.source, {this.english = false, super.key});
   final Object source;
+  final bool english;
   @override
   Widget build(BuildContext context) {
     final session = trainingSessionOf(source);
@@ -16,11 +17,15 @@ class TrainingSessionControls extends StatelessWidget {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'TRAINING ONLY — التحكم ده لمحاكاة الصلاحيات والسياق؛ مش تسجيل دخول إنتاجي.',
+          Text(
+            english
+                ? 'Training controls simulate permissions and branch context.'
+                : 'التحكم ده لمحاكاة صلاحيات وسياق التدريب؛ مش تسجيل دخول إنتاجي.',
           ),
           Text(
-            'السياق الحالي: ${session.organizationId} / ${session.branchId} — الجلسة ${session.valid ? 'متاحة' : 'غير صالحة'}',
+            english
+                ? 'Session: ${session.valid ? 'active' : 'invalid'} · Context: ${session.contextValid ? 'available' : 'unavailable'}'
+                : 'السياق الحالي: ${session.organizationId} / ${session.branchId} — الجلسة ${session.valid ? 'متاحة' : 'غير صالحة'}',
           ),
           Wrap(
             spacing: 8,
@@ -31,7 +36,11 @@ class TrainingSessionControls extends StatelessWidget {
                   onPressed: session.administrativeRead
                       ? session.revokeAdministrativeRead
                       : null,
-                  child: const Text('سحب صلاحية القراءة الإدارية الآن'),
+                  child: Text(
+                    english
+                        ? 'Revoke administrative read'
+                        : 'سحب صلاحية القراءة الإدارية الآن',
+                  ),
                 ),
               OutlinedButton(
                 onPressed: !session.valid
@@ -40,7 +49,11 @@ class TrainingSessionControls extends StatelessWidget {
                     ? session.loseContext
                     : session.restoreOriginalContext,
                 child: Text(
-                  session.contextValid
+                  english
+                      ? (session.contextValid
+                            ? 'Simulate branch context loss'
+                            : 'Restore training branch context')
+                      : session.contextValid
                       ? 'محاكاة تغيير/فقد سياق الفرع'
                       : 'استعادة سياق فرع التدريب الأصلي',
                 ),
@@ -49,7 +62,11 @@ class TrainingSessionControls extends StatelessWidget {
                 onPressed: session.valid
                     ? session.invalidateAuthorization
                     : null,
-                child: const Text('إبطال جلسة التدريب'),
+                child: Text(
+                  english
+                      ? 'Invalidate training session'
+                      : 'إبطال جلسة التدريب',
+                ),
               ),
             ],
           ),

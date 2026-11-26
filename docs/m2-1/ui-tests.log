@@ -1,0 +1,18 @@
+00:00 +0: loading D:/Development/Codex_Software_Studio/03-apps/Snowy/test/m21_booking_ui_test.dart
+00:00 +0: training booking layout 390.0 scale 1.0
+00:01 +1: training booking layout 390.0 scale 2.0
+00:01 +2: training booking layout 699.0 scale 1.0
+00:01 +3: training booking layout 699.0 scale 2.0
+00:01 +4: training booking layout 700.0 scale 1.0
+00:01 +5: training booking layout 700.0 scale 2.0
+00:01 +6: training booking layout 849.0 scale 1.0
+00:01 +7: training booking layout 849.0 scale 2.0
+00:01 +8: training booking layout 850.0 scale 1.0
+00:01 +9: training booking layout 850.0 scale 2.0
+00:01 +10: training booking layout 1100.0 scale 1.0
+00:02 +11: training booking layout 1100.0 scale 2.0
+00:02 +12: direct denied route has no patient reference/form/details
+00:02 +13: complete booking form validates selection and saves normalized Arabic duration
+00:03 +14: late eligibility reply cannot restore data after context loss
+00:03 +15: unknown outcome blocks navigation and repeat submission until reconciliation
+00:03 +16: All tests passed!

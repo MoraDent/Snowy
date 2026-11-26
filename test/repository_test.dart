@@ -126,6 +126,16 @@ void main() {
         const PatientInput(fullName: 'تعديل محفوظ'),
       );
       final db = await store.database;
+      await db.execute('DROP TABLE scheduling_aliases');
+      await db.execute('DROP TABLE booking_changes');
+      await db.execute('DROP TABLE booking_doctors');
+      await db.execute('DROP TABLE scheduling_operations');
+      await db.execute('DROP TABLE doctor_exceptions');
+      await db.execute('DROP TABLE doctor_weekly');
+      await db.execute('DROP TABLE doctor_branches');
+      await db.execute('DROP TABLE training_doctors');
+      await db.execute('DROP TABLE booking_audit');
+      await db.execute('DROP TABLE training_bookings');
       await db.execute('DROP TABLE registration_audit');
       await db.execute('DROP TABLE identity_reviews');
       await db.execute('DROP TABLE registration_operations');

@@ -1,0 +1,5 @@
+DTD discovery: no running debug processes or DTD process found.
+Hot reload/restart unavailable: no attached running Flutter app; no successful runtime claim.
+ADB devices -l: no connected Android device/emulator. Native Android acceptance UNVERIFIED.
+Windows desktop runtime UNVERIFIED; no OS/toolchain setting changes.
+Existing cached dependencies used (--no-pub); clean dependency recreation not verified. Prior Windows plugin symlink limitation remains.
