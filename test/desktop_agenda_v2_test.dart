@@ -83,6 +83,8 @@ void main() {
       await tester.tap(find.text('العربية'));
       await tester.pumpAndSettle();
       expect(find.text('الجدول الأسبوعي'), findsOneWidget);
+      tester.view.physicalSize = const Size(1920, 1080);
+      await tester.pumpAndSettle();
       final arabicCardTime = find.descendant(
         of: entry,
         matching: find.text('09:40–10:25'),

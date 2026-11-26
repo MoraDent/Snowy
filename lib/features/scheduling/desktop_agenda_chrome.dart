@@ -55,7 +55,7 @@ class DesktopAgendaHeader extends StatelessWidget {
             Wrap(spacing: 8, runSpacing: 6, children: filters),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -300,7 +300,9 @@ class DesktopAgendaViews extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
     return DesktopAgendaControl(
       child: SegmentedButton<int>(
         key: const Key('agenda-view-segments'),
@@ -321,19 +323,36 @@ class DesktopAgendaViews extends StatelessWidget {
           ),
         ],
         style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(62, 34)),
+          minimumSize: const WidgetStatePropertyAll(Size(62, 36)),
+          textStyle: WidgetStatePropertyAll(theme.textTheme.labelMedium),
           padding: const WidgetStatePropertyAll(
             EdgeInsets.symmetric(horizontal: 9),
           ),
           visualDensity: VisualDensity.compact,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          side: const WidgetStatePropertyAll(BorderSide.none),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: colors.outlineVariant),
+          ),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           ),
           backgroundColor: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.selected)
-                ? colors.primaryContainer
+                ? (dark ? const Color(0xff0a664f) : colors.primaryContainer)
+                : Colors.transparent,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => switch (states) {
+              _ when states.contains(WidgetState.disabled) =>
+                colors.onSurfaceVariant.withValues(alpha: .62),
+              _ when states.contains(WidgetState.selected) =>
+                dark ? Colors.white : colors.onPrimaryContainer,
+              _ => colors.onSurface,
+            },
+          ),
+          overlayColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.focused)
+                ? colors.primary.withValues(alpha: .28)
                 : null,
           ),
         ),

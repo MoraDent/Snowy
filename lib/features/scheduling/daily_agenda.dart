@@ -47,6 +47,14 @@ class _DailyAgendaState extends State<DailyAgenda> {
   bool _showList = false;
 
   @override
+  void didUpdateWidget(covariant DailyAgenda oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if ((oldWidget.weekStart == null) != (widget.weekStart == null)) {
+      _showList = false;
+    }
+  }
+
+  @override
   void dispose() {
     _horizontal.dispose();
     super.dispose();
@@ -76,23 +84,22 @@ class _DailyAgendaState extends State<DailyAgenda> {
         ? entries
         : [for (final items in byDate.values) ...items];
 
-    _TimelineGroup group(List<_Entry> items, {DateTime? date}) {
+    _TimelineGroup dailyGroup() {
       final labels = <String?, String>{
         for (final doctor in widget.doctors)
-          if (date == null && widget.doctorFilter == null ||
-              doctor.id == widget.doctorFilter)
+          if (widget.doctorFilter == null || doctor.id == widget.doctorFilter)
             doctor.id: strings.doctorName(doctor.name),
-        for (final entry in items)
+        for (final entry in entries)
           entry.item.doctorId: strings.doctorName(
             entry.item.doctorName ?? strings.unassigned,
           ),
       };
       final byDoctor = <String?, List<_Entry>>{};
-      for (final entry in items) {
+      for (final entry in entries) {
         (byDoctor[entry.item.doctorId] ??= []).add(entry);
       }
       return _TimelineGroup(
-        date,
+        null,
         labels.isEmpty
             ? [_TimelineColumn('—', const [])]
             : [
@@ -101,6 +108,19 @@ class _DailyAgendaState extends State<DailyAgenda> {
               ],
       );
     }
+
+    final groups = dates.isEmpty
+        ? [dailyGroup()]
+        : [
+            for (final date in dates)
+              _TimelineGroup(date, [
+                _TimelineColumn(
+                  '',
+                  byDate[dayKey(date)] ?? const [],
+                  separateClusters: true,
+                ),
+              ]),
+          ];
 
     Widget tile(_Entry entry, {double? height}) => _AppointmentTile(
       entry: entry,
@@ -118,6 +138,25 @@ class _DailyAgendaState extends State<DailyAgenda> {
             constraints.maxWidth >=
             (widget.desktopV2 ? 650 : dailyTimelineWidth);
         final timeline = wide && !_showList;
+        final dayWidth =
+            (constraints.maxWidth - _weekGutter(widget.desktopV2)) / 7;
+        final crowded =
+            dates.isNotEmpty &&
+            groups.any(
+              (group) => dayWidth < group.columns.single.maxLanes * 46,
+            );
+        final toggle = TextButton.icon(
+          key: const Key('agenda-toggle-timeline'),
+          onPressed: () => setState(() => _showList = !_showList),
+          style: widget.desktopV2
+              ? TextButton.styleFrom(minimumSize: const Size(0, 34))
+              : null,
+          icon: Icon(
+            timeline ? Icons.view_list_outlined : Icons.view_column_outlined,
+            size: widget.desktopV2 ? 16 : null,
+          ),
+          label: Text(timeline ? strings.showList : strings.showTimeline),
+        );
         final visible = dates.isEmpty || timeline
             ? gridEntries
             : byDate[dayKey(dates[widget.weekDay])] ?? const <_Entry>[];
@@ -135,39 +174,21 @@ class _DailyAgendaState extends State<DailyAgenda> {
                       strings.blankCells,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-                  TextButton.icon(
-                    key: const Key('agenda-toggle-timeline'),
-                    onPressed: () => setState(() => _showList = !_showList),
-                    icon: Icon(
-                      timeline
-                          ? Icons.view_list_outlined
-                          : Icons.view_column_outlined,
-                    ),
-                    label: Text(
-                      timeline ? strings.showList : strings.showTimeline,
-                    ),
-                  ),
+                  toggle,
                 ],
               ),
+            if (wide && widget.desktopV2 && crowded)
+              Align(alignment: AlignmentDirectional.centerEnd, child: toggle),
             if (timeline)
               _Timeline(
                 strings: strings,
-                groups: dates.isEmpty
-                    ? [group(entries)]
-                    : [
-                        for (final date in dates)
-                          group(byDate[dayKey(date)] ?? const [], date: date),
-                      ],
+                groups: groups,
                 entries: gridEntries,
                 controller: _horizontal,
                 appointment: (entry, height) => tile(entry, height: height),
                 selectedDate: dates.isEmpty ? null : dates[widget.weekDay],
                 onDaySelected: widget.onWeekDay,
                 desktopV2: widget.desktopV2,
-                hideDoctorRow:
-                    widget.desktopV2 &&
-                    dates.isNotEmpty &&
-                    widget.doctorFilter != null,
                 closedDays: widget.closedDays,
                 emptyLabel: widget.searchActive
                     ? strings.noMatches
@@ -238,19 +259,7 @@ class _DailyAgendaState extends State<DailyAgenda> {
                     strings: strings,
                     showClosed: widget.closedDays.isNotEmpty,
                   ),
-                  TextButton.icon(
-                    key: const Key('agenda-toggle-timeline'),
-                    onPressed: () => setState(() => _showList = !_showList),
-                    icon: Icon(
-                      timeline
-                          ? Icons.view_list_outlined
-                          : Icons.view_column_outlined,
-                      size: 16,
-                    ),
-                    label: Text(
-                      timeline ? strings.showList : strings.showTimeline,
-                    ),
-                  ),
+                  if (!crowded) toggle,
                 ],
               ),
           ],
@@ -259,6 +268,8 @@ class _DailyAgendaState extends State<DailyAgenda> {
     );
   }
 }
+
+double _weekGutter(bool desktopV2) => desktopV2 ? 53 : 58;
 
 class _Entry {
   factory _Entry(AgendaItem item) {
@@ -309,21 +320,40 @@ class _TimelineGroup {
 }
 
 class _TimelineColumn {
-  _TimelineColumn(this.label, List<_Entry> entries) {
+  _TimelineColumn(
+    this.label,
+    List<_Entry> entries, {
+    bool separateClusters = false,
+  }) {
+    var end = 0;
     for (final entry in entries) {
-      final lane = lanes.indexWhere(
-        (items) => items.last.gridEnd <= entry.start,
-      );
-      if (lane == -1) {
-        lanes.add([entry]);
-      } else {
-        lanes[lane].add(entry);
+      if (blocks.isEmpty || (separateClusters && entry.start >= end)) {
+        blocks.add(_TimelineBlock());
+        end = 0;
       }
+      final block = blocks.last;
+      block.add(entry);
+      end = math.max(end, entry.gridEnd);
+      maxLanes = math.max(maxLanes, block.lanes.length);
     }
   }
 
   final String label;
+  final blocks = <_TimelineBlock>[];
+  int maxLanes = 0;
+}
+
+class _TimelineBlock {
   final lanes = <List<_Entry>>[];
+
+  void add(_Entry entry) {
+    final lane = lanes.indexWhere((items) => items.last.gridEnd <= entry.start);
+    if (lane == -1) {
+      lanes.add([entry]);
+    } else {
+      lanes[lane].add(entry);
+    }
+  }
 }
 
 class _Timeline extends StatelessWidget {
@@ -336,7 +366,6 @@ class _Timeline extends StatelessWidget {
     required this.selectedDate,
     required this.onDaySelected,
     required this.desktopV2,
-    required this.hideDoctorRow,
     required this.closedDays,
     required this.emptyLabel,
   });
@@ -348,7 +377,7 @@ class _Timeline extends StatelessWidget {
   final Widget Function(_Entry, double) appointment;
   final DateTime? selectedDate;
   final ValueChanged<int>? onDaySelected;
-  final bool desktopV2, hideDoctorRow;
+  final bool desktopV2;
   final Set<String> closedDays;
   final String emptyLabel;
 
@@ -358,7 +387,7 @@ class _Timeline extends StatelessWidget {
     final colors = theme.colorScheme;
     final weekly = groups.first.date != null;
     final darkWeek = weekly && theme.brightness == Brightness.dark;
-    final axisWidth = weekly ? (desktopV2 ? 53.0 : 58.0) : 70.0;
+    final axisWidth = weekly ? _weekGutter(desktopV2) : 70.0;
     var first = weekly ? 8 * 60 : 1440;
     var last = weekly ? 18 * 60 : 0;
     for (final entry in entries) {
@@ -384,23 +413,160 @@ class _Timeline extends StatelessWidget {
         if (group.date != null && closedDays.contains(dayKey(group.date!)))
           ...group.columns,
     };
-    final minimum = weekly ? (desktopV2 ? 84.0 : 106.0) : 202.0;
     final minWidths = {
       for (final column in columns)
-        column: math.max(
-          minimum,
-          (weekly && desktopV2 ? 76.0 : 116.0) * column.lanes.length,
-        ),
+        column: math.max(202.0, 116.0 * column.maxLanes),
     };
     final total = minWidths.values.fold(axisWidth, (sum, width) => sum + width);
 
     return LayoutBuilder(
       key: Key(weekly ? 'agenda-week-timeline' : 'agenda-daily-timeline'),
       builder: (context, constraints) {
-        final width = math.max(total, constraints.maxWidth);
+        final width = weekly
+            ? constraints.maxWidth
+            : math.max(total, constraints.maxWidth);
         final extra = (width - total) / columns.length;
-        double widthOf(_TimelineColumn column) => minWidths[column]! + extra;
+        double widthOf(_TimelineColumn column) => weekly
+            ? (width - axisWidth) / columns.length
+            : minWidths[column]! + extra;
 
+        final grid = SizedBox(
+          width: width,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: darkWeek ? SnowyDesktop.grid : colors.surface,
+              border: Border.all(color: colors.outlineVariant),
+              borderRadius: BorderRadius.circular(weekly ? 12 : 0),
+            ),
+            child: Column(
+              children: [
+                if (weekly)
+                  Row(
+                    children: [
+                      SizedBox(width: axisWidth),
+                      for (final (index, group) in groups.indexed)
+                        SizedBox(
+                          width: widthOf(group.columns.single),
+                          child: _WeekHeading(
+                            date: group.date!,
+                            strings: strings,
+                            selected: group.date == selectedDate,
+                            onSelected: onDaySelected == null
+                                ? null
+                                : () => onDaySelected?.call(index),
+                          ),
+                        ),
+                    ],
+                  ),
+                if (!weekly)
+                  ColoredBox(
+                    color: colors.surfaceContainerHigh,
+                    child: Row(
+                      children: [
+                        _Header(width: axisWidth, title: strings.time),
+                        for (final column in columns)
+                          _Header(width: widthOf(column), title: column.label),
+                      ],
+                    ),
+                  ),
+                if (entries.isNotEmpty || weekly)
+                  SizedBox(
+                    height: (last - first) * scale,
+                    child: Stack(
+                      children: [
+                        for (var minute = first; minute < last; minute += 60)
+                          PositionedDirectional(
+                            start: 0,
+                            end: 0,
+                            top: (minute - first) * scale,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  top: BorderSide(color: colors.outlineVariant),
+                                ),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 8,
+                                  top: 4,
+                                ),
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: Text(
+                                    agendaClock(minute),
+                                    textDirection: TextDirection.ltr,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.labelMedium,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        Row(
+                          children: [
+                            SizedBox(width: axisWidth),
+                            for (final column in columns)
+                              _timelineColumn(
+                                width: widthOf(column),
+                                column: column,
+                                first: first,
+                                scale: scale,
+                                border: colors.outlineVariant,
+                                background: selectedColumns.contains(column)
+                                    ? colors.primary.withValues(alpha: .07)
+                                    : null,
+                                closed: closedColumns.contains(column),
+                                weekly: weekly,
+                              ),
+                          ],
+                        ),
+                        if (desktopV2 && weekly && entries.isEmpty)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: Align(
+                                alignment: const Alignment(0, -.25),
+                                child: Material(
+                                  color: colors.surfaceContainer,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
+                                    side: BorderSide(
+                                      color: colors.outlineVariant,
+                                    ),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(14),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const SnowyOutlineIcon(
+                                          SnowyGlyph.calendar,
+                                          size: 21,
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          emptyLabel,
+                                          key: const Key('agenda-week-empty'),
+                                        ),
+                                        Text(
+                                          strings.blankCells,
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+        if (weekly) return grid;
         return Scrollbar(
           controller: controller,
           thumbVisibility: width > constraints.maxWidth,
@@ -408,172 +574,35 @@ class _Timeline extends StatelessWidget {
             controller: controller,
             primary: false,
             scrollDirection: Axis.horizontal,
-            child: SizedBox(
-              width: width,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: darkWeek ? SnowyDesktop.grid : colors.surface,
-                  border: Border.all(color: colors.outlineVariant),
-                  borderRadius: BorderRadius.circular(weekly ? 12 : 0),
-                ),
-                child: Column(
-                  children: [
-                    if (weekly)
-                      Row(
-                        children: [
-                          SizedBox(width: axisWidth),
-                          for (final (index, group) in groups.indexed)
-                            SizedBox(
-                              width: group.columns.fold<double>(
-                                0.0,
-                                (sum, col) => sum + widthOf(col),
-                              ),
-                              child: _WeekHeading(
-                                date: group.date!,
-                                strings: strings,
-                                selected: group.date == selectedDate,
-                                onSelected: onDaySelected == null
-                                    ? null
-                                    : () => onDaySelected?.call(index),
-                              ),
-                            ),
-                        ],
-                      ),
-                    if (!hideDoctorRow)
-                      ColoredBox(
-                        color: colors.surfaceContainerHigh,
-                        child: Row(
-                          children: [
-                            _Header(width: axisWidth, title: strings.time),
-                            for (final column in columns)
-                              _Header(
-                                width: widthOf(column),
-                                title: column.label,
-                              ),
-                          ],
-                        ),
-                      ),
-                    if (entries.isNotEmpty || weekly)
-                      SizedBox(
-                        height: (last - first) * scale,
-                        child: Stack(
-                          children: [
-                            for (
-                              var minute = first;
-                              minute < last;
-                              minute += 60
-                            )
-                              PositionedDirectional(
-                                start: 0,
-                                end: 0,
-                                top: (minute - first) * scale,
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      top: BorderSide(
-                                        color: colors.outlineVariant,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsetsDirectional.only(
-                                      start: 8,
-                                      top: 4,
-                                    ),
-                                    child: Align(
-                                      alignment:
-                                          AlignmentDirectional.centerStart,
-                                      child: Text(
-                                        agendaClock(minute),
-                                        textDirection: TextDirection.ltr,
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.labelMedium,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            Row(
-                              children: [
-                                SizedBox(width: axisWidth),
-                                for (final column in columns)
-                                  _doctorColumn(
-                                    width: widthOf(column),
-                                    lanes: column.lanes,
-                                    first: first,
-                                    scale: scale,
-                                    border: colors.outlineVariant,
-                                    background: selectedColumns.contains(column)
-                                        ? colors.primary.withValues(alpha: .07)
-                                        : null,
-                                    closed: closedColumns.contains(column),
-                                  ),
-                              ],
-                            ),
-                            if (desktopV2 && weekly && entries.isEmpty)
-                              Positioned.fill(
-                                child: IgnorePointer(
-                                  child: Align(
-                                    alignment: const Alignment(0, -.25),
-                                    child: Material(
-                                      color: colors.surfaceContainer,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(11),
-                                        side: BorderSide(
-                                          color: colors.outlineVariant,
-                                        ),
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(14),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const SnowyOutlineIcon(
-                                              SnowyGlyph.calendar,
-                                              size: 21,
-                                            ),
-                                            const SizedBox(height: 6),
-                                            Text(
-                                              emptyLabel,
-                                              key: const Key(
-                                                'agenda-week-empty',
-                                              ),
-                                            ),
-                                            Text(
-                                              strings.blankCells,
-                                              style: theme.textTheme.bodySmall,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
+            child: grid,
           ),
         );
       },
     );
   }
 
-  Widget _doctorColumn({
+  Widget _timelineColumn({
     required double width,
-    required List<List<_Entry>> lanes,
+    required _TimelineColumn column,
     required int first,
     required double scale,
     required Color border,
     required Color? background,
     required bool closed,
+    required bool weekly,
   }) {
-    final laneWidth = width / math.max(1, lanes.length);
+    Widget place(_Entry entry, int lane, double laneWidth) {
+      final gutter = weekly ? math.min(3.0, laneWidth * .12) : 3.0;
+      final height = (entry.gridEnd - entry.start) * scale;
+      return PositionedDirectional(
+        start: lane * laneWidth + gutter,
+        top: (entry.start - first) * scale,
+        width: laneWidth - 2 * gutter,
+        height: height,
+        child: appointment(entry, height),
+      );
+    }
+
     return SizedBox(
       width: width,
       child: DecoratedBox(
@@ -587,22 +616,14 @@ class _Timeline extends StatelessWidget {
               Positioned.fill(
                 child: _ClosedDay(
                   strings: strings,
-                  showLabel: lanes.isEmpty,
+                  showLabel: column.blocks.isEmpty,
                   ink: border,
                 ),
               ),
-            for (final (index, lane) in lanes.indexed)
-              for (final entry in lane)
-                PositionedDirectional(
-                  start: index * laneWidth + 3,
-                  top: (entry.start - first) * scale,
-                  width: laneWidth - 6,
-                  height: (entry.gridEnd - entry.start) * scale,
-                  child: appointment(
-                    entry,
-                    (entry.gridEnd - entry.start) * scale,
-                  ),
-                ),
+            for (final block in column.blocks)
+              for (final (index, lane) in block.lanes.indexed)
+                for (final entry in lane)
+                  place(entry, index, width / block.lanes.length),
           ],
         ),
       ),
@@ -821,6 +842,189 @@ class _Header extends StatelessWidget {
   );
 }
 
+class _DesktopWeekCard extends StatefulWidget {
+  const _DesktopWeekCard({
+    required this.id,
+    required this.reference,
+    required this.status,
+    required this.booked,
+    required this.doctor,
+    required this.time,
+    required this.startTime,
+    required this.label,
+    required this.accent,
+    required this.fill,
+    required this.foreground,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String id, reference, status, doctor, time, startTime, label;
+  final Color accent, fill, foreground;
+  final bool booked, selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_DesktopWeekCard> createState() => _DesktopWeekCardState();
+}
+
+class _DesktopWeekCardState extends State<_DesktopWeekCard> {
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    const radius = BorderRadius.all(Radius.circular(7));
+    final highlighted = _focused || widget.selected;
+    final cardSide = BorderSide(
+      color: highlighted
+          ? colors.primary
+          : Color.alphaBlend(widget.accent.withValues(alpha: .19), widget.fill),
+      width: highlighted ? 2 : 1,
+    );
+    return Semantics(
+      button: true,
+      selected: widget.selected,
+      focusable: true,
+      focused: _focused,
+      label: widget.label,
+      excludeSemantics: true,
+      onTap: widget.onTap,
+      child: Tooltip(
+        message: widget.label,
+        excludeFromSemantics: true,
+        child: Material(
+          color: widget.fill,
+          shape: RoundedRectangleBorder(borderRadius: radius, side: cardSide),
+          clipBehavior: Clip.antiAlias,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.alphaBlend(
+                    widget.accent.withValues(alpha: .13),
+                    widget.fill,
+                  ),
+                  widget.fill,
+                  Color.alphaBlend(
+                    colors.surface.withValues(alpha: .35),
+                    widget.fill,
+                  ),
+                ],
+                stops: const [0, .44, 1],
+              ),
+            ),
+            child: InkWell(
+              key: ValueKey('agenda-open-${widget.id}'),
+              onTap: widget.onTap,
+              onFocusChange: (focused) => setState(() => _focused = focused),
+              hoverColor: widget.accent.withValues(alpha: .16),
+              focusColor: widget.accent.withValues(alpha: .16),
+              child: LayoutBuilder(
+                builder: (context, bounds) {
+                  const fontSize = 10.5;
+                  final line =
+                      MediaQuery.textScalerOf(context).scale(fontSize) * 1.1;
+                  final stripe = math.min(3.0, bounds.maxWidth * .3);
+                  final maxLines = ((bounds.maxHeight - 1) / line).floor();
+                  final fitsLabel = bounds.maxWidth >= 37 && maxLines > 0;
+                  final showIcon = bounds.maxWidth >= 88 && line <= 15;
+                  final canFitRange =
+                      bounds.maxWidth >= (showIcon ? 96 : 75) && maxLines >= 2;
+                  final narrow = bounds.maxWidth < 55;
+                  final showReference = widget.booked || maxLines >= 2;
+
+                  Widget text(
+                    String value, {
+                    bool bold = false,
+                    TextDirection? direction,
+                  }) => Text(
+                    value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: direction,
+                    style: TextStyle(
+                      color: widget.foreground,
+                      fontSize: fontSize,
+                      height: 1.1,
+                      fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
+                    ),
+                  );
+
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        width: stripe,
+                        child: ColoredBox(color: widget.accent),
+                      ),
+                      if (fitsLabel)
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: .5,
+                            ),
+                            child: Row(
+                              children: [
+                                if (showIcon) ...[
+                                  SnowyOutlineIcon(
+                                    SnowyGlyph.tooth,
+                                    size: 11,
+                                    color: widget.accent,
+                                  ),
+                                  const SizedBox(width: 4),
+                                ],
+                                Expanded(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      text(
+                                        narrow
+                                            ? widget.startTime
+                                            : showReference
+                                            ? widget.reference
+                                            : widget.status,
+                                        bold: true,
+                                        direction: narrow || showReference
+                                            ? TextDirection.ltr
+                                            : null,
+                                      ),
+                                      if (canFitRange)
+                                        widget.booked
+                                            ? text(
+                                                widget.time,
+                                                direction: TextDirection.ltr,
+                                              )
+                                            : text(widget.status),
+                                      if (canFitRange &&
+                                          maxLines >= 3 &&
+                                          bounds.maxWidth >= 98)
+                                        text(widget.doctor),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _AppointmentTile extends StatelessWidget {
   const _AppointmentTile({
     required this.entry,
@@ -863,7 +1067,7 @@ class _AppointmentTile extends StatelessWidget {
     );
     final compact = height != null;
     final availableHeight = height ?? double.infinity;
-    final denseSize = desktopV2 ? 11.0 : 12.0;
+    const denseSize = 12.0;
     final denseLine = MediaQuery.textScalerOf(context).scale(denseSize) * 1.15;
     final line = MediaQuery.textScalerOf(context).scale(14) * 1.4;
     final showTime = availableHeight >= line + 6;
@@ -872,6 +1076,28 @@ class _AppointmentTile extends StatelessWidget {
     final accent = selected ? colors.primary : tint;
     final label =
         '${AgendaStrings.fixedOrder(time)} · $status · $patient · $doctor';
+    if (desktopV2 && dense) {
+      return _DesktopWeekCard(
+        id: item.id,
+        reference: item.reference,
+        status: status,
+        booked: item.status == 'booked',
+        doctor: doctor,
+        time: time,
+        startTime: agendaClock(entry.originalStart),
+        label: label,
+        accent: tint,
+        fill: Color.alphaBlend(
+          (darkWeek ? tint : background).withValues(
+            alpha: darkWeek ? .18 : .72,
+          ),
+          colors.surface,
+        ),
+        foreground: darkWeek ? colors.onSurface : foreground,
+        selected: selected,
+        onTap: onTap,
+      );
+    }
     return Semantics(
       button: true,
       selected: selected,
@@ -911,7 +1137,7 @@ class _AppointmentTile extends StatelessWidget {
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: desktopV2 && dense ? 5 : 8,
+                  horizontal: 8,
                   vertical: dense
                       ? 2
                       : compact
@@ -927,62 +1153,43 @@ class _AppointmentTile extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             if (availableHeight >= denseLine + 4)
-                              LayoutBuilder(
-                                builder: (context, bounds) => Row(
-                                  children: [
-                                    if ((!desktopV2 || bounds.maxWidth >= 73) &&
-                                        MediaQuery.textScalerOf(
-                                              context,
-                                            ).scale(12) <=
-                                            15) ...[
-                                      SnowyOutlineIcon(
-                                        SnowyGlyph.tooth,
-                                        size: 12,
-                                        color: tint,
-                                      ),
-                                      const SizedBox(width: 4),
-                                    ],
-                                    Flexible(
-                                      child: Text(
-                                        desktopV2 &&
-                                                (item.status == 'booked' ||
-                                                    availableHeight >=
-                                                        2 * denseLine + 4)
-                                            ? AgendaStrings.fixedOrder(
-                                                item.reference,
-                                              )
-                                            : availableHeight <
-                                                      2 * denseLine + 4 &&
-                                                  item.status != 'booked'
-                                            ? status
-                                            : time,
-                                        textDirection: desktopV2
-                                            ? null
-                                            : TextDirection.ltr,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: denseSize,
-                                          height: 1.15,
-                                          fontWeight: FontWeight.w700,
-                                        ),
+                              Row(
+                                children: [
+                                  if (MediaQuery.textScalerOf(
+                                        context,
+                                      ).scale(12) <=
+                                      15) ...[
+                                    SnowyOutlineIcon(
+                                      SnowyGlyph.tooth,
+                                      size: 12,
+                                      color: tint,
+                                    ),
+                                    const SizedBox(width: 4),
+                                  ],
+                                  Flexible(
+                                    child: Text(
+                                      availableHeight < 2 * denseLine + 4 &&
+                                              item.status != 'booked'
+                                          ? status
+                                          : time,
+                                      textDirection: TextDirection.ltr,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: denseSize,
+                                        height: 1.15,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             if (availableHeight >= 2 * denseLine + 4)
                               Text(
-                                desktopV2
-                                    ? (item.status == 'booked' ? time : status)
-                                    : '$status · ${AgendaStrings.fixedOrder(item.reference)}',
-                                textDirection:
-                                    desktopV2 && item.status == 'booked'
-                                    ? TextDirection.ltr
-                                    : null,
+                                '$status · ${AgendaStrings.fixedOrder(item.reference)}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: denseSize,
                                   height: 1.15,
                                 ),
