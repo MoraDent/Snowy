@@ -1,4 +1,7 @@
-# Snowy verification workflow
+# Snowy Engineering & Quality Workflow
+
+Use this reference for verification under [Snowy's repository rules](../../../../AGENTS.md).
+The owner decision and current acceptance state are in the [engineering decision log](../../../../docs/engineering/decisions.md).
 
 ## Execution environment
 Run commands from the Snowy application root containing pubspec.yaml, whether
@@ -153,6 +156,20 @@ Use synthetic data in an isolated test installation.
 Do not install large toolchains, change system settings, or claim platform
 success when the environment prevents the check.
 Device integration-test infrastructure is a separate change when needed.
+
+## Security and performance gates
+
+- For changes that affect data, authorization, platform exposure, dependencies or
+  distribution, use the relevant [security readiness checks](../../../../SECURITY_RULES.md).
+  Record the evidence and any open or owner-approved exception with its scope.
+- For rendering, responsiveness or performance changes, use the current
+  [reference devices and performance budgets](../../../../docs/engineering/performance.md).
+  Keep development measurements and target-device acceptance distinct. Record
+  scoped exceptions and review triggers in the
+  [technical debt register](../../../../docs/engineering/technical-debt.md).
+- For an acceptance decision, use evidence from the checked revision and affected
+  scope. Preserve earlier verified results and identify their scope if a
+  documentation-only change does not warrant rerunning them.
 
 ## Completion report
 Include behavior changed, regression tests added, exact commands and results,
