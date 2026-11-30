@@ -1,0 +1,17 @@
+{
+  "commit": "702964cf46bd1bf33d0745d24bbaac33edf8b8af",
+  "files": {
+    "IBMPlexSansArabic-Regular.ttf": {
+      "bytes": 235924,
+      "sha256": "6f611412270a132bbac838da9259d4c68569b4175f3b3b8fa3fa36a30b56dab9"
+    },
+    "IBMPlexSansArabic-SemiBold.ttf": {
+      "bytes": 244616,
+      "sha256": "597bd5502e5997be4414e4c9c88834b30ff3784250c84f20bce2b20e53ebd467"
+    },
+    "OFL.txt": {
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    }
+  }
+}

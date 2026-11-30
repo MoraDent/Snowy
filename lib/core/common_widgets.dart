@@ -15,13 +15,14 @@ class SnowyDateField extends StatefulWidget {
     required this.lastDate,
     this.enabled = true,
     this.clearable = true,
+    this.english = false,
     this.validator,
   });
   final String label;
   final DateTime? value;
   final ValueChanged<DateTime?> onChanged;
   final DateTime firstDate, lastDate;
-  final bool enabled, clearable;
+  final bool enabled, clearable, english;
   final FormFieldValidator<DateTime>? validator;
   @override
   State<SnowyDateField> createState() => _SnowyDateFieldState();
@@ -40,15 +41,16 @@ class _SnowyDateFieldState extends State<SnowyDateField> {
       if (initial.isBefore(first)) initial = first;
       if (initial.isAfter(last)) initial = last;
       final result = await showDatePicker(
+        useRootNavigator: false,
         context: context,
         initialDate: initial,
         firstDate: first,
         lastDate: last,
         initialEntryMode: DatePickerEntryMode.calendarOnly,
-        locale: const Locale('ar'),
-        textDirection: TextDirection.rtl,
-        confirmText: 'تأكيد',
-        cancelText: 'إلغاء',
+        locale: Locale(widget.english ? 'en' : 'ar'),
+        textDirection: widget.english ? TextDirection.ltr : TextDirection.rtl,
+        confirmText: widget.english ? 'Confirm' : 'تأكيد',
+        cancelText: widget.english ? 'Cancel' : 'إلغاء',
       );
       if (mounted && widget.enabled && result != null)
         widget.onChanged(_day(result));
@@ -74,7 +76,7 @@ class _SnowyDateFieldState extends State<SnowyDateField> {
       suffixIcon: widget.clearable && date != null
           ? const Icon(Icons.clear)
           : null,
-      suffixTooltip: 'مسح التاريخ',
+      suffixTooltip: widget.english ? 'Clear date' : 'مسح التاريخ',
       onSuffixPressed: () {
         if (widget.enabled) widget.onChanged(null);
       },
@@ -82,7 +84,9 @@ class _SnowyDateFieldState extends State<SnowyDateField> {
         if (date != null &&
             (_day(date).isBefore(_day(widget.firstDate)) ||
                 _day(date).isAfter(_day(widget.lastDate))))
-          return 'التاريخ خارج النطاق المسموح';
+          return widget.english
+              ? 'Date outside the allowed range'
+              : 'التاريخ خارج النطاق المسموح';
         return widget.validator?.call(date);
       },
     );
@@ -97,6 +101,7 @@ class PatientForm extends StatefulWidget {
     required this.saving,
     this.blocked = false,
     this.newRegistration = false,
+    this.english = false,
     this.error,
     required this.onSubmit,
     required this.onCancel,
@@ -106,6 +111,7 @@ class PatientForm extends StatefulWidget {
   final bool saving;
   final bool blocked;
   final bool newRegistration;
+  final bool english;
   final String? error;
   final ValueChanged<PatientInput> onSubmit;
   final VoidCallback onCancel;
@@ -115,6 +121,10 @@ class PatientForm extends StatefulWidget {
 }
 
 class _PatientFormState extends State<PatientForm> {
+  String _t(String arabic, String english) => widget.english ? english : arabic;
+  String get _fileOnSave =>
+      _t('بيتحدد تلقائيًا عند الحفظ', 'Assigned automatically on save');
+
   bool get _locked => widget.saving || widget.blocked;
   final _key = GlobalKey<FormState>();
   late final TextEditingController _name, _phone, _birth, _address;
@@ -164,26 +174,33 @@ class _PatientFormState extends State<PatientForm> {
       children: [
         Text(
           widget.initial == null || widget.newRegistration
-              ? 'إضافة مريض'
-              : 'تعديل بيانات المريض',
+              ? _t('إضافة مريض', 'Add patient')
+              : _t('تعديل بيانات المريض', 'Edit patient details'),
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 12),
         Text(
-          'رقم الملف: ${widget.newRegistration ? 'بيتحدد تلقائيًا عند الحفظ' : widget.initial?.fileNumber ?? 'بيتحدد تلقائيًا عند الحفظ'}',
+          '${_t('رقم الملف', 'File number')}: ${widget.newRegistration ? _fileOnSave : widget.initial?.fileNumber ?? _fileOnSave}',
         ),
         const SizedBox(height: 12),
         SnowyTextField(
           controller: _name,
-          label: 'اسم المريض *',
-          validator: PatientInput.validateName,
+          label: _t('اسم المريض *', 'Patient name *'),
+          validator: (value) => PatientInput.validateName(value) == null
+              ? null
+              : _t(
+                  'اكتب اسمًا من حرفين إلى ١٢٠ حرفًا',
+                  'Enter a name from 2 to 120 characters',
+                ),
           enabled: !_locked,
         ),
         const SizedBox(height: 12),
         SnowyTextField(
           controller: _phone,
-          label: 'رقم التواصل (اختياري)',
-          validator: PatientInput.validatePhone,
+          label: _t('رقم التواصل (اختياري)', 'Contact number (optional)'),
+          validator: (value) => PatientInput.validatePhone(value) == null
+              ? null
+              : _t('اكتب رقم تواصل صحيحًا', 'Enter a valid contact number'),
           keyboardType: TextInputType.phone,
           enabled: !_locked,
         ),
@@ -195,17 +212,29 @@ class _PatientFormState extends State<PatientForm> {
           }),
           firstDate: DateTime(1900),
           lastDate: DateTime.now(),
-          label: 'تاريخ الميلاد (اختياري)',
+          label: _t('تاريخ الميلاد (اختياري)', 'Date of birth (optional)'),
+          english: widget.english,
           enabled: !_locked,
         ),
         const SizedBox(height: 12),
         DropdownButtonFormField<PatientGender>(
           initialValue: _gender,
-          decoration: const InputDecoration(labelText: 'النوع (اختياري)'),
-          items: const [
-            DropdownMenuItem(value: null, child: Text('غير محدد')),
-            DropdownMenuItem(value: PatientGender.male, child: Text('ذكر')),
-            DropdownMenuItem(value: PatientGender.female, child: Text('أنثى')),
+          decoration: InputDecoration(
+            labelText: _t('النوع (اختياري)', 'Gender (optional)'),
+          ),
+          items: [
+            DropdownMenuItem(
+              value: null,
+              child: Text(_t('غير محدد', 'Not specified')),
+            ),
+            DropdownMenuItem(
+              value: PatientGender.male,
+              child: Text(_t('ذكر', 'Male')),
+            ),
+            DropdownMenuItem(
+              value: PatientGender.female,
+              child: Text(_t('أنثى', 'Female')),
+            ),
           ],
           onChanged: _locked
               ? null
@@ -217,15 +246,16 @@ class _PatientFormState extends State<PatientForm> {
         const SizedBox(height: 12),
         SnowyTextField(
           controller: _address,
-          label: 'العنوان (اختياري)',
+          label: _t('العنوان (اختياري)', 'Address (optional)'),
           maxLines: 2,
           enabled: !_locked,
-          validator: (value) =>
-              (value?.length ?? 0) > 500 ? 'الحد الأقصى ٥٠٠ حرف' : null,
+          validator: (value) => (value?.length ?? 0) > 500
+              ? _t('الحد الأقصى ٥٠٠ حرف', 'Enter no more than 500 characters')
+              : null,
         ),
         if (widget.initial != null && !widget.newRegistration)
           SwitchListTile(
-            title: const Text('ملف مؤرشف'),
+            title: Text(_t('ملف مؤرشف', 'Archived record')),
             value: _archived,
             onChanged: _locked
                 ? null
@@ -245,7 +275,9 @@ class _PatientFormState extends State<PatientForm> {
           ),
         const SizedBox(height: 16),
         SnowyButton(
-          text: widget.error == null ? 'حفظ' : 'إعادة محاولة الحفظ',
+          text: widget.error == null
+              ? _t('حفظ', 'Save')
+              : _t('إعادة محاولة الحفظ', 'Retry saving'),
           isLoading: widget.saving,
           enabled: !_locked,
           onPressed: () {
@@ -265,7 +297,7 @@ class _PatientFormState extends State<PatientForm> {
           },
         ),
         SnowyButton(
-          text: 'إلغاء',
+          text: _t('إلغاء', 'Cancel'),
           enabled: !_locked,
           variant: SnowyButtonVariant.secondary,
           onPressed: widget.onCancel,

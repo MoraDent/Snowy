@@ -1,0 +1,8 @@
+{
+  "randomKeyBits": 256,
+  "cipherBytes": 262,
+  "separateProcess": true,
+  "roundTripByHmac": true,
+  "wrongEntropyRejected": true,
+  "modifiedCiphertextRejected": true
+}

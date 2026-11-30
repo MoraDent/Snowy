@@ -1,0 +1,452 @@
+[
+  {
+    "mode": "system",
+    "fontReadyUs": 3946,
+    "firstFrameUs": 153497,
+    "frames": 94,
+    "buildP95Us": 993,
+    "rasterP95Us": 5336,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 58,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 58,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 29,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 19,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 3,
+        "height": 57,
+        "oneLineWidth": 470
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 470
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 19,
+        "oneLineWidth": 470
+      }
+    ],
+    "privateKiB": 175276,
+    "workingSetKiB": 181416
+  },
+  {
+    "mode": "system",
+    "fontReadyUs": 1165,
+    "firstFrameUs": 9038,
+    "frames": 94,
+    "buildP95Us": 1067,
+    "rasterP95Us": 4722,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 58,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 58,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 29,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 19,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 3,
+        "height": 57,
+        "oneLineWidth": 470
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 470
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 19,
+        "oneLineWidth": 470
+      }
+    ],
+    "privateKiB": 175548,
+    "workingSetKiB": 182064
+  },
+  {
+    "mode": "system",
+    "fontReadyUs": 1247,
+    "firstFrameUs": 9906,
+    "frames": 94,
+    "buildP95Us": 985,
+    "rasterP95Us": 4537,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 58,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 58,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 29,
+        "oneLineWidth": 450
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 19,
+        "oneLineWidth": 407
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 3,
+        "height": 57,
+        "oneLineWidth": 470
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 38,
+        "oneLineWidth": 470
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 19,
+        "oneLineWidth": 470
+      }
+    ],
+    "privateKiB": 175832,
+    "workingSetKiB": 181932
+  },
+  {
+    "mode": "plex",
+    "fontReadyUs": 32211,
+    "firstFrameUs": 52723,
+    "frames": 94,
+    "buildP95Us": 1002,
+    "rasterP95Us": 4183,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 36,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 429
+      }
+    ],
+    "privateKiB": 175728,
+    "workingSetKiB": 181256
+  },
+  {
+    "mode": "plex",
+    "fontReadyUs": 2846,
+    "firstFrameUs": 23336,
+    "frames": 94,
+    "buildP95Us": 1535,
+    "rasterP95Us": 6392,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 36,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 429
+      }
+    ],
+    "privateKiB": 177164,
+    "workingSetKiB": 182444
+  },
+  {
+    "mode": "plex",
+    "fontReadyUs": 2785,
+    "firstFrameUs": 23567,
+    "frames": 94,
+    "buildP95Us": 1058,
+    "rasterP95Us": 4285,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 36,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 429
+      }
+    ],
+    "privateKiB": 176900,
+    "workingSetKiB": 182108
+  }
+]

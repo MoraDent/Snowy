@@ -1,0 +1,67 @@
+{
+  "profile": "rfc64",
+  "baselinePeakKiB": 2660,
+  "samples": [
+    {
+      "wallMs": 66.563,
+      "cpuMs": 203.125
+    },
+    {
+      "wallMs": 66.29,
+      "cpuMs": 203.125
+    },
+    {
+      "wallMs": 58.96,
+      "cpuMs": 250.0
+    },
+    {
+      "wallMs": 58.876,
+      "cpuMs": 203.125
+    },
+    {
+      "wallMs": 60.553,
+      "cpuMs": 187.5
+    },
+    {
+      "wallMs": 57.058,
+      "cpuMs": 203.125
+    },
+    {
+      "wallMs": 57.721,
+      "cpuMs": 187.5
+    },
+    {
+      "wallMs": 56.468,
+      "cpuMs": 265.625
+    },
+    {
+      "wallMs": 58.645,
+      "cpuMs": 187.5
+    },
+    {
+      "wallMs": 56.518,
+      "cpuMs": 187.5
+    },
+    {
+      "wallMs": 57.778,
+      "cpuMs": 203.125
+    },
+    {
+      "wallMs": 57.152,
+      "cpuMs": 250.0
+    },
+    {
+      "wallMs": 57.369,
+      "cpuMs": 203.125
+    },
+    {
+      "wallMs": 58.985,
+      "cpuMs": 187.5
+    },
+    {
+      "wallMs": 61.248,
+      "cpuMs": 156.25
+    }
+  ],
+  "peakKiB": 68736
+}

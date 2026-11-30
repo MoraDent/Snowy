@@ -9,19 +9,26 @@ class AppointmentScreen extends StatelessWidget {
   const AppointmentScreen({
     required this.repository,
     required this.reference,
+    this.dailyTraining = false,
     super.key,
   });
   final AppointmentRepository repository;
   final String reference;
+  final bool dailyTraining;
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => AppointmentCubit(repository, reference)..load(),
-    child: _BookingForm(repository, reference),
+    child: _BookingForm(repository, reference, dailyTraining: dailyTraining),
   );
 }
 
 class _BookingForm extends StatefulWidget {
-  const _BookingForm(this.repository, this.reference);
+  const _BookingForm(
+    this.repository,
+    this.reference, {
+    required this.dailyTraining,
+  });
+  final bool dailyTraining;
   final AppointmentRepository repository;
   final String reference;
   @override
@@ -42,6 +49,7 @@ class _BookingFormState extends State<_BookingForm> {
         !_dirty ||
         (phase != BookingPhase.ready && phase != BookingPhase.error) ||
         await showDialog<bool>(
+              useRootNavigator: false,
               context: context,
               builder: (context) => AlertDialog(
                 title: const Text('مدخلات موعد غير محفوظة'),
@@ -128,7 +136,8 @@ class _BookingFormState extends State<_BookingForm> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    TrainingSessionControls(widget.repository),
+                    if (!widget.dailyTraining)
+                      TrainingSessionControls(widget.repository),
                     const Text(
                       'تغطية محلية فقط. حجز الموعد لا يعني حضورًا أو زيارة أو جلسة علاج أو إجراءً منفذًا أو رسومًا أو قبولًا مركزيًا.',
                     ),
@@ -185,6 +194,7 @@ class _BookingFormState extends State<_BookingForm> {
                         key: const Key('booking-date'),
                         onPressed: () async {
                           final d = await showDatePicker(
+                            useRootNavigator: false,
                             context: context,
                             initialDate: _day ?? DateTime.now(),
                             firstDate: DateTime(2020),
@@ -206,6 +216,7 @@ class _BookingFormState extends State<_BookingForm> {
                         key: const Key('booking-time'),
                         onPressed: () async {
                           final t = await showTimePicker(
+                            useRootNavigator: false,
                             context: context,
                             initialTime:
                                 _time ?? const TimeOfDay(hour: 9, minute: 0),

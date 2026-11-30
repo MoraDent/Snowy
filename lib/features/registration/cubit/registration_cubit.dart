@@ -52,6 +52,9 @@ class RegistrationCubit extends Cubit<RegistrationState> {
     ReviewReason reason,
   })?
   _pendingReview;
+  bool get requiresReconciliation =>
+      state.phase == RegistrationPhase.restricted &&
+      (_busy || _operationId != null || _pendingReview != null);
   bool _current(int generation) => !isClosed && generation == _generation;
   void _authorizationChanged() {
     _generation++;

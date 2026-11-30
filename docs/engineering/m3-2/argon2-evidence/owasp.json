@@ -1,0 +1,67 @@
+{
+  "profile": "owasp",
+  "baselinePeakKiB": 2660,
+  "samples": [
+    {
+      "wallMs": 32.624,
+      "cpuMs": 46.875
+    },
+    {
+      "wallMs": 32.7,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.554,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.554,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.577,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 33.241,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 33.58,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.951,
+      "cpuMs": 46.875
+    },
+    {
+      "wallMs": 31.652,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 40.083,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.31,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.865,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.524,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 32.62,
+      "cpuMs": 31.25
+    },
+    {
+      "wallMs": 34.105,
+      "cpuMs": 46.875
+    }
+  ],
+  "peakKiB": 22192
+}

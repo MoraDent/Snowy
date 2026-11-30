@@ -1,0 +1,94 @@
+{
+  "platform": "Windows 10 Pro x64 22H2 (19045)",
+  "mode": "Flutter Profile",
+  "hardware": {
+    "processor": "Intel Core i3-10100",
+    "physicalMemoryBytes": 8410030080
+  },
+  "data": "Fresh synthetic training store and separate session store",
+  "nativeWindowExit": {
+    "reopen": 0,
+    "normal": 0,
+    "recovery": 0
+  },
+  "reopenPhase": "chooseBranch",
+  "afterForcedInterruptionPhase": "chooseBranch",
+  "rows": [
+    [
+      "contextConfirmed",
+      "context",
+      0,
+      0
+    ],
+    [
+      "started",
+      "active",
+      0,
+      1
+    ],
+    [
+      "shutdownRequested",
+      "suspended",
+      0,
+      1
+    ],
+    [
+      "applicationExit",
+      "ended",
+      1,
+      1
+    ],
+    [
+      "started",
+      "active",
+      0,
+      1
+    ],
+    [
+      "activityCheckpoint",
+      "active",
+      0,
+      1
+    ],
+    [
+      "interruptionDetected",
+      "interrupted",
+      0,
+      1
+    ]
+  ],
+  "rowFields": [
+    "eventType",
+    "status",
+    "hasEnd",
+    "hasLastActivity"
+  ],
+  "recoveredSameActivity": true,
+  "sqliteQuickCheck": "ok",
+  "performance": {
+    "baseline": {
+      "samples": 840,
+      "medianMs": 5.011,
+      "p95Ms": 8.017
+    },
+    "checkpointWindow": {
+      "samples": 483,
+      "medianMs": 5.39,
+      "p95Ms": 8.154
+    },
+    "rssBefore": 258146304,
+    "rssAfter": 257236992,
+    "sessionDbBytes": 28672,
+    "separateTransactionProbe": {
+      "samples": 30,
+      "medianMs": 100.027,
+      "p95Ms": 160.003
+    },
+    "phase": "active"
+  },
+  "transactionInterruption": {
+    "killedBeforeCommit": true,
+    "uncommittedRowsRecovered": 0,
+    "quickCheck": "ok"
+  }
+}

@@ -137,35 +137,10 @@ class DesktopAgendaTopBar extends StatelessWidget
                   alignment: AlignmentDirectional.centerStart,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 368),
-                    child: TextField(
-                      key: const Key('agenda-local-search'),
+                    child: DesktopAgendaSearch(
+                      strings: strings,
                       controller: search,
                       enabled: canSearch,
-                      style: theme.textTheme.bodySmall,
-                      decoration: InputDecoration(
-                        hintText: strings.searchReferences,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(11),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(11),
-                          borderSide: BorderSide(color: colors.outlineVariant),
-                        ),
-                        prefixIcon: const Padding(
-                          padding: EdgeInsets.all(12),
-                          child: SnowyOutlineIcon(SnowyGlyph.search),
-                        ),
-                        prefixIconConstraints: const BoxConstraints(
-                          minWidth: 38,
-                        ),
-                        filled: true,
-                        fillColor: colors.surfaceContainerHigh,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 9,
-                          horizontal: 10,
-                        ),
-                      ),
                     ),
                   ),
                 ),
@@ -360,6 +335,48 @@ class DesktopAgendaViews extends StatelessWidget {
         onSelectionChanged: onChange == null
             ? null
             : (value) => onChange?.call(value.single),
+      ),
+    );
+  }
+}
+
+class DesktopAgendaSearch extends StatelessWidget {
+  const DesktopAgendaSearch({
+    required this.strings,
+    required this.controller,
+    required this.enabled,
+    super.key,
+  });
+
+  final AgendaStrings strings;
+  final TextEditingController controller;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return TextField(
+      key: const Key('agenda-local-search'),
+      controller: controller,
+      enabled: enabled,
+      style: theme.textTheme.bodySmall,
+      decoration: InputDecoration(
+        hintText: strings.searchReferences,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(11)),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(11),
+          borderSide: BorderSide(color: colors.outlineVariant),
+        ),
+        prefixIcon: const Padding(
+          padding: EdgeInsets.all(12),
+          child: SnowyOutlineIcon(SnowyGlyph.search),
+        ),
+        prefixIconConstraints: const BoxConstraints(minWidth: 38),
+        filled: true,
+        fillColor: colors.surfaceContainerHigh,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
       ),
     );
   }

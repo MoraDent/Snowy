@@ -12,16 +12,18 @@ class SchedulingGrants {
     this.manage = false,
     this.cancel = false,
     this.reschedule = false,
+    this.readHistory = true,
   }) : branches = Set.unmodifiable(branches);
   final String actorId;
   final Set<String> branches;
-  final bool agenda, book, manage, cancel, reschedule;
+  final bool agenda, book, manage, cancel, reschedule, readHistory;
   bool allows(String action) => switch (action) {
     'book' => book,
     'weekly' || 'exception' => manage,
     'cancel' => cancel,
     'reschedule' => reschedule,
     'agenda' || 'schedule' => agenda || manage,
+    'history' => readHistory && (agenda || manage),
     _ => false,
   };
 }

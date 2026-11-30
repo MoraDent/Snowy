@@ -11,6 +11,7 @@ class SchedulingNavigation extends StatelessWidget {
     this.sidebar = false,
     this.branchName,
     this.desktopV2 = false,
+    this.showSchedules = true,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class SchedulingNavigation extends StatelessWidget {
   final bool sidebar;
   final String? branchName;
   final bool desktopV2;
+  final bool showSchedules;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class SchedulingNavigation extends StatelessWidget {
       child: sidebar
           ? _Sidebar(
               agenda: agenda,
-              schedules: schedules,
+              schedules: showSchedules ? schedules : null,
               selected: selected,
               onSelected: onSelected,
               english: english,
@@ -43,7 +45,10 @@ class SchedulingNavigation extends StatelessWidget {
               spacing: SnowyUi.spaceSmall,
               runSpacing: SnowyUi.spaceSmall,
               children: [
-                for (final (index, label) in [agenda, schedules].indexed)
+                for (final (index, label) in [
+                  agenda,
+                  if (showSchedules) schedules,
+                ].indexed)
                   ChoiceChip(
                     label: Text(label),
                     selected: selected == index,
@@ -70,7 +75,7 @@ class _Sidebar extends StatelessWidget {
   });
 
   final String agenda;
-  final String schedules;
+  final String? schedules;
   final int selected;
   final ValueChanged<int>? onSelected;
   final bool english;
@@ -113,7 +118,7 @@ class _Sidebar extends StatelessWidget {
                     ),
                   ),
                 if (!desktopV2) const SizedBox(height: SnowyUi.spaceMedium),
-                for (final (index, label) in [agenda, schedules].indexed)
+                for (final (index, label) in [agenda, ?schedules].indexed)
                   Padding(
                     padding: const EdgeInsets.only(bottom: SnowyUi.spaceSmall),
                     child: DecoratedBox(

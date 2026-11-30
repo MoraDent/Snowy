@@ -14,6 +14,20 @@ class SqliteTrainingRepository implements TrainingRepository {
     name: r['display_name'] as String,
   );
 
+  Future<List<TrainingBranch>> eligibleBranches() async {
+    if (!store.syntheticTraining) return const [];
+    final db = await store.database;
+    final eligible = await db.query(
+      'training_runtime',
+      columns: ['singleton'],
+      where: 'singleton = 1 AND synthetic_eligible = 1',
+    );
+    if (eligible.isEmpty) return const [];
+    return (await branches())
+        .where((branch) => branch.organizationId == 'training-org')
+        .toList(growable: false);
+  }
+
   @override
   Future<List<TrainingBranch>> branches() async =>
       (await (await store.database).rawQuery('''

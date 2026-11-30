@@ -4,18 +4,40 @@ import 'package:flutter/foundation.dart';
 /// grant; no credentials, production revocation or shared-device trust implied.
 class TrainingSession extends ChangeNotifier {
   TrainingSession(this.actorId, {bool valid = true})
-    : _valid = valid,
+    : dailyScope = null,
+      _valid = valid,
       _administrativeRead = actorId == 'admin-reader';
+
+  TrainingSession.daily(
+    this.actorId, {
+    required String organizationId,
+    required String branchId,
+    required Object installation,
+  }) : dailyScope = (
+         organizationId: organizationId,
+         branchId: branchId,
+         installation: installation,
+       ),
+       _valid = true,
+       _administrativeRead = false;
+
+  static const trainingOrganization = 'training-org';
+  static const primaryBranch = 'training-branch';
+
   final String actorId;
+  final ({String organizationId, String branchId, Object installation})?
+  dailyScope;
   bool _valid, _administrativeRead, _contextValid = true;
   int _revision = 0;
   int get revision => _revision;
   bool get valid => _valid;
   bool get contextValid => _contextValid;
   bool get administrativeRead => _valid && _contextValid && _administrativeRead;
-  String get organizationId => 'training-org';
-  String get branchId =>
-      _contextValid ? 'training-branch' : 'unavailable-training-context';
+  String get organizationId =>
+      dailyScope?.organizationId ?? trainingOrganization;
+  String get branchId => _contextValid
+      ? dailyScope?.branchId ?? primaryBranch
+      : 'unavailable-training-context';
   void _changed() {
     _revision++;
     notifyListeners();

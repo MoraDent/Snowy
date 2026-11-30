@@ -1,0 +1,112 @@
+{
+  "mode": "Flutter Profile",
+  "host": "Windows 10 Pro x64, Intel Core i3-10100, Intel UHD 630, 7.83 GiB visible RAM, 60 Hz",
+  "dataset": "Fresh synthetic training data",
+  "cleanNativeClose": 0,
+  "windows": {
+    "viewport": {
+      "width": 1264.0,
+      "height": 881.0,
+      "devicePixelRatio": 1.0
+    },
+    "profileSelectionToAgendaMs": 379.373,
+    "searchNavigation": {
+      "samples": 10,
+      "medianMs": 34.25,
+      "p95Ms": 35.497
+    },
+    "agendaNavigationIncludingReady": {
+      "samples": 10,
+      "medianMs": 48.559,
+      "p95Ms": 49.785
+    },
+    "navigationFrames": {
+      "samples": 73,
+      "medianMs": 6.927,
+      "p95Ms": 11.69
+    },
+    "resizeMetricsToPostFrame": {
+      "samples": 12,
+      "medianMs": 14.257,
+      "p95Ms": 52.004
+    },
+    "resizeFrames": {
+      "samples": 35,
+      "medianMs": 10.967,
+      "p95Ms": 46.462
+    },
+    "resizedViewports": [
+      {
+        "width": 1164.0,
+        "height": 781.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 1084.0,
+        "height": 771.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 1008.0,
+        "height": 729.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 944.0,
+        "height": 721.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 834.0,
+        "height": 721.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 764.0,
+        "height": 771.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 704.0,
+        "height": 771.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 924.0,
+        "height": 771.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 1034.0,
+        "height": 781.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 1164.0,
+        "height": 811.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 1244.0,
+        "height": 861.0,
+        "devicePixelRatio": 1.0
+      },
+      {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      }
+    ],
+    "memoryBytes": 482279424,
+    "sameEmployeeSession": true
+  },
+  "mobilePreview": {
+    "mode": "Windows Debug with TargetPlatform.android",
+    "nativeClose": 0,
+    "viewport": {
+      "width": 394.0,
+      "height": 807.0,
+      "devicePixelRatio": 1.0
+    }
+  }
+}

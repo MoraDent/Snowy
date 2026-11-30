@@ -9,6 +9,7 @@ import '../../training/data/sqlite_training_repository.dart';
 import '../domain/registration_repository.dart';
 import '../domain/operation_recovery_repository.dart';
 import '../../training/domain/training_session.dart';
+import '../../training/domain/training_authorization.dart';
 import '../../administrative_profile/domain/administrative_profile_repository.dart';
 
 class SqliteRegistrationRepository
@@ -21,13 +22,16 @@ class SqliteRegistrationRepository
     this.store, {
     this.actorId = 'reception',
     TrainingSession? session,
+    this.allowAuditRead = true,
   }) : trainingSession = session ?? TrainingSession(actorId);
   @override
   final TrainingSession trainingSession;
   final LocalDatabase store;
+  final bool allowAuditRead;
   @override
   final String actorId;
-  static const organization = 'training-org', branch = 'training-branch';
+  static const organization = TrainingSession.trainingOrganization,
+      branch = TrainingSession.primaryBranch;
   static const actors = [
     'reception',
     'reviewer',
@@ -84,23 +88,11 @@ class SqliteRegistrationRepository
     String action, {
     bool selection = true,
   }) async {
-    if (!trainingSession.valid || trainingSession.actorId != actorId)
+    final revision = trainingSession.revision;
+    _requireScope(action, revision);
+    if (!await _eligible(db)) {
       throw const RegistrationFailure('training_access_denied');
-    if (!trainingSession.contextValid)
-      throw const RegistrationFailure('training_context_unavailable');
-    final marker = await db.query(
-      'training_runtime',
-      where: 'singleton = 1 AND synthetic_eligible = 1',
-    );
-    final allowed = switch (action) {
-      'create' => canRegister,
-      'appointment' => canBookAppointments,
-      'review' => canReview,
-      'administrative_read' => canReadAdministrativeProfile,
-      _ => _canSearch,
-    };
-    if (marker.isEmpty || !allowed)
-      throw const RegistrationFailure('training_access_denied');
+    }
     if (selection) {
       final rows = await db.query(
         'local_branch_context',
@@ -108,17 +100,65 @@ class SqliteRegistrationRepository
             'singleton = 1 AND organization_id = ? AND branch_id = ? AND is_training = 1',
         whereArgs: [organization, branch],
       );
-      if (rows.isEmpty)
+      if (rows.isEmpty) {
         throw const RegistrationFailure('training_context_unavailable');
+      }
+    }
+    _requireScope(action, revision);
+  }
+
+  Future<bool> _eligible(DatabaseExecutor db) async => (await db.query(
+    'training_runtime',
+    columns: ['singleton'],
+    where: 'singleton = 1 AND synthetic_eligible = 1',
+  )).isNotEmpty;
+
+  void _requireScope(String action, int revision) {
+    final operation = TrainingOperation.identity(action);
+    final permitted = switch (operation) {
+      TrainingOperation.createIdentity => canRegister,
+      TrainingOperation.bookThroughIdentity => canBookAppointments,
+      TrainingOperation.reviewIdentity => canReview,
+      TrainingOperation.administrativeRead => canReadAdministrativeProfile,
+      TrainingOperation.searchIdentity => _canSearch,
+      TrainingOperation.registrationAudit =>
+        allowAuditRead && (canReview || canRegister),
+      _ => false,
+    };
+    final denial = TrainingAuthorization.evaluate(
+      session: trainingSession,
+      operation: operation,
+      actorId: actorId,
+      organizationId: organization,
+      branchId: branch,
+      installation: store,
+      trainingConfigured: store.syntheticTraining,
+      revision: revision,
+      permitted: permitted,
+    );
+    switch (denial) {
+      case null:
+        return;
+      case AuthorizationDenial.unavailableContext:
+        throw const RegistrationFailure('training_context_unavailable');
+      case AuthorizationDenial.staleSession:
+        throw const RegistrationFailure('training_context_changed');
+      default:
+        throw const RegistrationFailure('training_access_denied');
     }
   }
 
   Future<Database> _access(String action, {bool selection = true}) async {
+    final scope = trainingSession.dailyScope;
+    if (scope != null &&
+        (!identical(scope.installation, store) || !store.syntheticTraining)) {
+      throw const RegistrationFailure('training_access_denied');
+    }
     final db = await store.database;
     try {
       await _validate(db, action, selection: selection);
     } on RegistrationFailure {
-      await _audit(db, 'denied', action);
+      if (await _eligible(db)) await _audit(db, 'denied', action);
       rethrow;
     }
     return db;
@@ -634,7 +674,7 @@ class SqliteRegistrationRepository
   @override
   Future<List<RegistrationAudit>> audit(String operationId) async {
     final epoch = trainingSession.revision;
-    final db = await _access(canReview ? 'review' : 'create');
+    final db = await _access('audit');
     await _operation(db, operationId, owner: !canReview);
     final result =
         (await db.query(

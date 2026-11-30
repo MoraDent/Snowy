@@ -39,7 +39,9 @@ class SchedulingCubit extends Cubit<SchedulingState> {
     this.repository, {
     bool startInWeek = false,
     this.showWeekClosures = false,
-  }) : _days = startInWeek ? 7 : 1,
+    String? initialBranch,
+  }) : _branch = initialBranch,
+       _days = startInWeek ? 7 : 1,
        super(const SchedulingState(SchedulingPhase.loading)) {
     repository.trainingSession.addListener(_changed);
   }

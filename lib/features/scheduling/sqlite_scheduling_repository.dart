@@ -6,6 +6,7 @@ import '../appointments/booking_storage.dart';
 import '../registration/domain/registration_repository.dart';
 import '../training/data/synthetic_identity.dart';
 import '../training/domain/training_session.dart';
+import '../training/domain/training_authorization.dart';
 import 'scheduling_repository.dart';
 
 class SqliteSchedulingRepository implements DoctorSchedulingRepository {
@@ -25,13 +26,7 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     String action,
     int epoch,
   ) async {
-    if (!trainingSession.valid ||
-        !trainingSession.contextValid ||
-        trainingSession.actorId != grants.actorId ||
-        trainingSession.revision != epoch ||
-        !grants.branches.contains(branch) ||
-        !grants.allows(action))
-      throw const BookingFailure('scheduling_denied');
+    _requireScope(branch, action, epoch);
     if ((await db.query(
           'training_runtime',
           where: 'singleton = 1 AND synthetic_eligible = 1',
@@ -39,9 +34,26 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
         (await db.query(
           'branches',
           where: 'id = ? AND organization_id = ?',
-          whereArgs: [branch, 'training-org'],
-        )).isEmpty)
+          whereArgs: [branch, TrainingSession.trainingOrganization],
+        )).isEmpty) {
       throw const BookingFailure('scheduling_denied');
+    }
+    _requireScope(branch, action, epoch);
+  }
+
+  void _requireScope(String branch, String action, int epoch) {
+    final denial = TrainingAuthorization.evaluate(
+      session: trainingSession,
+      operation: TrainingOperation.scheduling(action),
+      actorId: grants.actorId,
+      organizationId: TrainingSession.trainingOrganization,
+      branchId: branch,
+      installation: store,
+      trainingConfigured: store.syntheticTraining,
+      revision: epoch,
+      permitted: grants.branches.contains(branch) && grants.allows(action),
+    );
+    if (denial != null) throw const BookingFailure('scheduling_denied');
   }
 
   T _current<T>(T value, int epoch, {bool written = false}) {
@@ -61,6 +73,7 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     Future<T> Function(DatabaseExecutor) body,
   ) async {
     final epoch = trainingSession.revision;
+    _requireScope(branch, action, epoch);
     final db = await store.database;
     final result = await db.transaction((tx) async {
       await _auth(tx, branch, action, epoch);
@@ -335,16 +348,25 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
   }
 
   @override
-  Future<SchedulingReceipt?> recover(SchedulingCommand c) =>
-      _read(c.branchId, c.action, (db) async {
-        final op = await _operation(db, c.id);
-        if (op == null) return null;
-        _payload(op, c);
-        return _receipt(op);
-      });
+  Future<SchedulingReceipt?> recover(SchedulingCommand c) async {
+    if (TrainingOperation.schedulingCommand(c.action) == null) {
+      throw const BookingFailure('scheduling_denied');
+    }
+    return _read(c.branchId, c.action, (db) async {
+      final op = await _operation(db, c.id);
+      if (op == null) return null;
+      _payload(op, c);
+      return _receipt(op);
+    });
+  }
+
   @override
   Future<SchedulingReceipt> execute(SchedulingCommand c) async {
+    if (TrainingOperation.schedulingCommand(c.action) == null) {
+      throw const BookingFailure('scheduling_denied');
+    }
     final epoch = trainingSession.revision;
+    _requireScope(c.branchId, c.action, epoch);
     final db = await store.database;
     final result = await db.transaction((tx) async {
       await _auth(tx, c.branchId, c.action, epoch);
@@ -591,7 +613,7 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
   Future<List<SchedulingHistory>> history(
     String branch,
     String booking,
-  ) => _read(branch, 'agenda', (db) async {
+  ) => _read(branch, 'history', (db) async {
     await _booking(db, branch, booking);
     final rows = await db.rawQuery(
       'SELECT * FROM scheduling_operations WHERE branch_id = ? AND (id = ? OR id IN (SELECT operation_id FROM booking_changes WHERE booking_id = ?)) ORDER BY created_at,id',

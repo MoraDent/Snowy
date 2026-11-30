@@ -1,0 +1,452 @@
+[
+  {
+    "mode": "system",
+    "fontReadyUs": 193628,
+    "firstFrameUs": 276438,
+    "frames": 91,
+    "buildP95Us": 5439,
+    "rasterP95Us": 21875,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 82,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 69,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 41,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 46,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 46,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 27,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 54,
+        "oneLineWidth": 415
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 54,
+        "oneLineWidth": 415
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 27,
+        "oneLineWidth": 415
+      }
+    ],
+    "pssKiB": 109732,
+    "apkBytes": 27087848
+  },
+  {
+    "mode": "system",
+    "fontReadyUs": 102689,
+    "firstFrameUs": 162108,
+    "frames": 93,
+    "buildP95Us": 5980,
+    "rasterP95Us": 12281,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 82,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 69,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 41,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 46,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 46,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 27,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 54,
+        "oneLineWidth": 415
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 54,
+        "oneLineWidth": 415
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 27,
+        "oneLineWidth": 415
+      }
+    ],
+    "pssKiB": 107637,
+    "apkBytes": 27087848
+  },
+  {
+    "mode": "system",
+    "fontReadyUs": 100749,
+    "firstFrameUs": 151909,
+    "frames": 92,
+    "buildP95Us": 5506,
+    "rasterP95Us": 16420,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 82,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 69,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 41,
+        "oneLineWidth": 362
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 46,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 46,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 27,
+        "oneLineWidth": 372
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 54,
+        "oneLineWidth": 415
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 54,
+        "oneLineWidth": 415
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 27,
+        "oneLineWidth": 415
+      }
+    ],
+    "pssKiB": 107039,
+    "apkBytes": 27087848
+  },
+  {
+    "mode": "plex",
+    "fontReadyUs": 139293,
+    "firstFrameUs": 186147,
+    "frames": 91,
+    "buildP95Us": 5669,
+    "rasterP95Us": 19306,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 36,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 429
+      }
+    ],
+    "pssKiB": 97851,
+    "apkBytes": 22660423
+  },
+  {
+    "mode": "plex",
+    "fontReadyUs": 128563,
+    "firstFrameUs": 175571,
+    "frames": 90,
+    "buildP95Us": 5453,
+    "rasterP95Us": 20158,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 36,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 429
+      }
+    ],
+    "pssKiB": 103483,
+    "apkBytes": 22660423
+  },
+  {
+    "mode": "plex",
+    "fontReadyUs": 104108,
+    "firstFrameUs": 144164,
+    "frames": 93,
+    "buildP95Us": 6127,
+    "rasterP95Us": 19908,
+    "text": [
+      {
+        "width": 240.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 340.0,
+        "size": 24.0,
+        "lines": 2,
+        "height": 72,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 680.0,
+        "size": 24.0,
+        "lines": 1,
+        "height": 36,
+        "oneLineWidth": 380
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 394
+      },
+      {
+        "width": 240.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 340.0,
+        "size": 16.0,
+        "lines": 2,
+        "height": 48,
+        "oneLineWidth": 429
+      },
+      {
+        "width": 680.0,
+        "size": 16.0,
+        "lines": 1,
+        "height": 24,
+        "oneLineWidth": 429
+      }
+    ],
+    "pssKiB": 103652,
+    "apkBytes": 22660423
+  }
+]

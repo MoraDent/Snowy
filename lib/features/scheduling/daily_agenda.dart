@@ -387,6 +387,10 @@ class _Timeline extends StatelessWidget {
     final colors = theme.colorScheme;
     final weekly = groups.first.date != null;
     final darkWeek = weekly && theme.brightness == Brightness.dark;
+    final lightWeek = weekly && !darkWeek;
+    final gridLine = lightWeek
+        ? colors.outlineVariant.withValues(alpha: .72)
+        : colors.outlineVariant;
     final axisWidth = weekly ? _weekGutter(desktopV2) : 70.0;
     var first = weekly ? 8 * 60 : 1440;
     var last = weekly ? 18 * 60 : 0;
@@ -482,7 +486,7 @@ class _Timeline extends StatelessWidget {
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 border: Border(
-                                  top: BorderSide(color: colors.outlineVariant),
+                                  top: BorderSide(color: gridLine),
                                 ),
                               ),
                               child: Padding(
@@ -512,7 +516,7 @@ class _Timeline extends StatelessWidget {
                                 column: column,
                                 first: first,
                                 scale: scale,
-                                border: colors.outlineVariant,
+                                border: gridLine,
                                 background: selectedColumns.contains(column)
                                     ? colors.primary.withValues(alpha: .07)
                                     : null,
@@ -521,44 +525,6 @@ class _Timeline extends StatelessWidget {
                               ),
                           ],
                         ),
-                        if (desktopV2 && weekly && entries.isEmpty)
-                          Positioned.fill(
-                            child: IgnorePointer(
-                              child: Align(
-                                alignment: const Alignment(0, -.25),
-                                child: Material(
-                                  color: colors.surfaceContainer,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(11),
-                                    side: BorderSide(
-                                      color: colors.outlineVariant,
-                                    ),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(14),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const SnowyOutlineIcon(
-                                          SnowyGlyph.calendar,
-                                          size: 21,
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Text(
-                                          emptyLabel,
-                                          key: const Key('agenda-week-empty'),
-                                        ),
-                                        Text(
-                                          strings.blankCells,
-                                          style: theme.textTheme.bodySmall,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
                       ],
                     ),
                   ),
@@ -566,7 +532,48 @@ class _Timeline extends StatelessWidget {
             ),
           ),
         );
-        if (weekly) return grid;
+        if (weekly) {
+          if (!desktopV2 || entries.isNotEmpty) return grid;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                liveRegion: true,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: darkWeek
+                        ? colors.surfaceContainer
+                        : colors.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        const SnowyOutlineIcon(SnowyGlyph.calendar, size: 16),
+                        Text(emptyLabel, key: const Key('agenda-week-empty')),
+                        Text(
+                          strings.blankCells,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              grid,
+            ],
+          );
+        }
         return Scrollbar(
           controller: controller,
           thumbVisibility: width > constraints.maxWidth,
@@ -658,7 +665,11 @@ class _WeekHeading extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: selected && dark ? SnowyDesktop.day : null,
-          color: selected && !dark ? colors.primaryContainer : null,
+          color: selected && !dark
+              ? colors.primaryContainer
+              : dark
+              ? null
+              : colors.surfaceContainerLow,
           borderRadius: radius,
           border: Border.all(color: colors.outlineVariant),
         ),

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/workspace_exit_scope.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import '../../core/snowy_desktop.dart';
@@ -19,11 +21,19 @@ class SchedulingScreen extends StatefulWidget {
   const SchedulingScreen({
     required this.repository,
     this.canStartBooking,
+    this.initialBranch,
+    this.initialEnglish,
+    this.dailyTraining = false,
+    this.inWorkspace = false,
     super.key,
   });
 
   final DoctorSchedulingRepository repository;
   final bool Function()? canStartBooking;
+  final String? initialBranch;
+  final bool? initialEnglish;
+  final bool dailyTraining;
+  final bool inWorkspace;
 
   @override
   State<SchedulingScreen> createState() => _SchedulingScreenState();
@@ -31,37 +41,51 @@ class SchedulingScreen extends StatefulWidget {
 
 class _SchedulingScreenState extends State<SchedulingScreen> {
   Brightness? _brightness;
-  late bool _english = defaultTargetPlatform == TargetPlatform.windows;
+  late bool _english =
+      widget.initialEnglish ??
+      (defaultTargetPlatform == TargetPlatform.windows);
 
   @override
   Widget build(BuildContext context) {
+    final english = widget.inWorkspace
+        ? widget.initialEnglish ?? _english
+        : _english;
     final windows = defaultTargetPlatform == TargetPlatform.windows;
     final wide = MediaQuery.sizeOf(context).width >= SnowyUi.wideNavigation;
     final brightness =
         _brightness ??
-        (windows ? Brightness.dark : MediaQuery.platformBrightnessOf(context));
+        (widget.dailyTraining
+            ? Theme.of(context).brightness
+            : windows
+            ? Brightness.dark
+            : MediaQuery.platformBrightnessOf(context));
+    final content = BlocProvider(
+      create: (_) => SchedulingCubit(
+        widget.repository,
+        startInWeek: windows && wide && widget.repository.grants.agenda,
+        showWeekClosures: windows,
+        initialBranch: widget.initialBranch,
+      )..load(),
+      child: _SchedulingContent(
+        widget.repository,
+        english: english,
+        canStartBooking: widget.canStartBooking,
+        dailyTraining: widget.dailyTraining,
+        inWorkspace: widget.inWorkspace,
+        onLanguage: () => setState(() => _english = !_english),
+        onAppearance: () => setState(() {
+          _brightness = brightness == Brightness.dark
+              ? Brightness.light
+              : Brightness.dark;
+        }),
+      ),
+    );
+    if (widget.inWorkspace) return content;
     return Theme(
       data: wide
-          ? SnowyDesktop.theme(brightness, arabic: windows && !_english)
+          ? SnowyDesktop.theme(brightness, arabic: windows && !english)
           : buildSnowyTheme(brightness: brightness),
-      child: BlocProvider(
-        create: (_) => SchedulingCubit(
-          widget.repository,
-          startInWeek: windows && wide && widget.repository.grants.agenda,
-          showWeekClosures: windows,
-        )..load(),
-        child: _SchedulingContent(
-          widget.repository,
-          english: _english,
-          canStartBooking: widget.canStartBooking,
-          onLanguage: () => setState(() => _english = !_english),
-          onAppearance: () => setState(() {
-            _brightness = brightness == Brightness.dark
-                ? Brightness.light
-                : Brightness.dark;
-          }),
-        ),
-      ),
+      child: content,
     );
   }
 }
@@ -71,6 +95,8 @@ class _SchedulingContent extends StatefulWidget {
     this.repository, {
     required this.english,
     required this.canStartBooking,
+    required this.dailyTraining,
+    required this.inWorkspace,
     required this.onLanguage,
     required this.onAppearance,
   });
@@ -78,6 +104,8 @@ class _SchedulingContent extends StatefulWidget {
   final DoctorSchedulingRepository repository;
   final bool english;
   final bool Function()? canStartBooking;
+  final bool dailyTraining;
+  final bool inWorkspace;
   final VoidCallback onLanguage;
   final VoidCallback onAppearance;
   @override
@@ -184,8 +212,8 @@ class _SchedulingContentState extends State<_SchedulingContent> {
         strings: strings,
         needsBranch: state.branch == null,
         scope: [
-          if (branchName != null) branchName,
-          if (doctorName != null) doctorName,
+          if (branchName != null) strings.branchName(branchName),
+          if (doctorName != null) strings.doctorName(doctorName),
         ].join(' · '),
         branch: DropdownButtonFormField<String>(
           key: const Key('agenda-branch'),
@@ -193,7 +221,8 @@ class _SchedulingContentState extends State<_SchedulingContent> {
           isExpanded: true,
           decoration: label(strings.branch),
           items: [
-            for (final branch in state.branches) option(branch.id, branch.name),
+            for (final branch in state.branches)
+              option(branch.id, strings.branchName(branch.name)),
           ],
           onChanged: locked
               ? null
@@ -211,7 +240,8 @@ class _SchedulingContentState extends State<_SchedulingContent> {
           decoration: label(strings.doctor),
           items: [
             option(null, strings.allDoctors),
-            for (final doctor in state.doctors) option(doctor.id, doctor.name),
+            for (final doctor in state.doctors)
+              option(doctor.id, strings.doctorName(doctor.name)),
           ],
           onChanged: enabled
               ? (doctor) => _filter(
@@ -245,6 +275,7 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                       ? lastDate
                       : selected;
                   final day = await showDatePicker(
+                    useRootNavigator: false,
                     context: context,
                     locale: english ? const Locale('en') : const Locale('ar'),
                     initialDate: initialDate,
@@ -392,23 +423,52 @@ class _SchedulingContentState extends State<_SchedulingContent> {
     ),
   );
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.inWorkspace) return;
+    final guard = WorkspaceExitScope.maybeOf(context);
+    guard?.isClear = () => !_editorDirty && !_asking && !_operationBlocksExit;
+    guard?.confirm = () async {
+      if (_operationBlocksExit || !await _discard() || !mounted) return false;
+      return !_operationBlocksExit;
+    };
+  }
+
+  bool get _operationBlocksExit {
+    final state = context.read<SchedulingCubit>().state;
+    return state.pending ||
+        state.phase == SchedulingPhase.saving ||
+        state.phase == SchedulingPhase.loading ||
+        state.phase == SchedulingPhase.unknown;
+  }
+
   Future<bool> _discard() async {
     if (!_editorDirty) return true;
     if (_asking) return false;
     _asking = true;
     final result = await showDialog<bool>(
+      useRootNavigator: false,
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('تعديلات جدول غير محفوظة'),
-        content: const Text('تجاهل المدخلات غير المرسلة وتغيير العرض؟'),
+        title: Text(
+          widget.english
+              ? 'Unsaved schedule changes'
+              : 'تعديلات جدول غير محفوظة',
+        ),
+        content: Text(
+          widget.english
+              ? 'Discard the unsent inputs and change views?'
+              : 'تجاهل المدخلات غير المرسلة وتغيير العرض؟',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('كمّل التعديل'),
+            child: Text(widget.english ? 'Keep editing' : 'كمّل التعديل'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('تجاهل المدخلات'),
+            child: Text(widget.english ? 'Discard inputs' : 'تجاهل المدخلات'),
           ),
         ],
       ),
@@ -433,7 +493,10 @@ class _SchedulingContentState extends State<_SchedulingContent> {
   }
 
   Future<void> _selectTab(int value) async {
-    if (value == tab || context.read<SchedulingCubit>().locked) return;
+    if (value == tab ||
+        widget.dailyTraining ||
+        context.read<SchedulingCubit>().locked)
+      return;
     if (await _discard() && mounted) setState(() => tab = value);
   }
 
@@ -582,16 +645,19 @@ class _SchedulingContentState extends State<_SchedulingContent> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                OutlinedButton(
-                  key: Key('history-${item.id}'),
-                  onPressed: context.read<SchedulingCubit>().locked
-                      ? null
-                      : () {
-                          _detailsHistoryBooking = item.id;
-                          context.read<SchedulingCubit>().showHistory(item.id);
-                        },
-                  child: Text(strings.audit),
-                ),
+                if (widget.repository.grants.readHistory)
+                  OutlinedButton(
+                    key: Key('history-${item.id}'),
+                    onPressed: context.read<SchedulingCubit>().locked
+                        ? null
+                        : () {
+                            _detailsHistoryBooking = item.id;
+                            context.read<SchedulingCubit>().showHistory(
+                              item.id,
+                            );
+                          },
+                    child: Text(strings.audit),
+                  ),
                 if (widget.repository.grants.cancel)
                   OutlinedButton(
                     key: Key('cancel-${item.id}'),
@@ -634,6 +700,7 @@ class _SchedulingContentState extends State<_SchedulingContent> {
     final last = DateTime(2100, 12, 31);
     final current = state.day ?? DateTime.now();
     final choice = await showDatePicker(
+      useRootNavigator: false,
       context: context,
       locale: Locale(widget.english ? 'en' : 'ar'),
       firstDate: first,
@@ -735,6 +802,7 @@ class _SchedulingContentState extends State<_SchedulingContent> {
 
   void _sessionSettings(AgendaStrings strings, bool dark) {
     showDialog<void>(
+      useRootNavigator: false,
       context: context,
       builder: (context) => Directionality(
         textDirection: strings.english ? TextDirection.ltr : TextDirection.rtl,
@@ -750,10 +818,11 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                       ? 'Scheduling is limited to training branches on this device.'
                       : 'الجدولة محصورة في فروع التدريب على الجهاز ده.',
                 ),
-                TrainingSessionControls(
-                  widget.repository,
-                  english: strings.english,
-                ),
+                if (!widget.dailyTraining)
+                  TrainingSessionControls(
+                    widget.repository,
+                    english: strings.english,
+                  ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   onPressed: () {
@@ -811,14 +880,18 @@ class _SchedulingContentState extends State<_SchedulingContent> {
         hasAgenda &&
         branch != null;
     return Scaffold(
-      appBar: DesktopAgendaTopBar(
-        strings: strings,
-        search: _referenceSearch,
-        canSearch: canRead,
-        onBack: locked ? null : (selected == null ? _exit : _closeDetails),
-        onSettings: () => _sessionSettings(strings, dark),
-        role: strings.role(widget.repository.trainingSession.actorId),
-      ),
+      appBar: widget.inWorkspace
+          ? null
+          : DesktopAgendaTopBar(
+              strings: strings,
+              search: _referenceSearch,
+              canSearch: canRead,
+              onBack: locked
+                  ? null
+                  : (selected == null ? _exit : _closeDetails),
+              onSettings: () => _sessionSettings(strings, dark),
+              role: strings.role(widget.repository.trainingSession.actorId),
+            ),
       bottomSheet: selected != null && !showPane
           ? _details(selected, state, side: false)
           : null,
@@ -826,16 +899,18 @@ class _SchedulingContentState extends State<_SchedulingContent> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SchedulingNavigation(
-              selected: tab,
-              english: strings.english,
-              sidebar: true,
-              desktopV2: true,
-              branchName: branch == null || denied
-                  ? null
-                  : strings.branchName(branch.name),
-              onSelected: canFilter && branch != null ? _selectTab : null,
-            ),
+            if (!widget.inWorkspace)
+              SchedulingNavigation(
+                showSchedules: !widget.dailyTraining,
+                selected: tab,
+                english: strings.english,
+                sidebar: true,
+                desktopV2: true,
+                branchName: branch == null || denied
+                    ? null
+                    : strings.branchName(branch.name),
+                onSelected: canFilter && branch != null ? _selectTab : null,
+              ),
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -857,6 +932,22 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                           12,
                         ),
                         children: [
+                          if (widget.inWorkspace) ...[
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 368,
+                                ),
+                                child: DesktopAgendaSearch(
+                                  strings: strings,
+                                  controller: _referenceSearch,
+                                  enabled: canRead,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                          ],
                           DesktopAgendaHeader(
                             title: state.days == 7
                                 ? (strings.english
@@ -1098,10 +1189,12 @@ class _SchedulingContentState extends State<_SchedulingContent> {
           ? state.items.where((item) => item.id == _selectedBooking).firstOrNull
           : null;
       final english = widget.english;
+      final strings = AgendaStrings(english);
       final direction = english ? TextDirection.ltr : TextDirection.rtl;
       final windowWidth = MediaQuery.sizeOf(context).width;
       final wide = windowWidth >= SnowyUi.wideNavigation;
-      final showSidebar = wide && !denied && state.branch != null;
+      final showSidebar =
+          !widget.inWorkspace && wide && !denied && state.branch != null;
       const paneWidth = 304.0;
       final showPane =
           selected != null &&
@@ -1111,7 +1204,7 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                   2 * SnowyUi.spaceLarge >=
               dailyTimelineWidth;
       final dark = Theme.of(context).brightness == Brightness.dark;
-      final desktopAgenda = showSidebar && tab == 0;
+      final desktopAgenda = wide && !denied && state.branch != null && tab == 0;
       final useV2 =
           wide && tab == 0 && defaultTargetPlatform == TargetPlatform.windows;
       final canStartBooking =
@@ -1138,64 +1231,68 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                   showPane: selected != null && windowWidth >= 1240,
                 )
               : Scaffold(
-                  appBar: AppBar(
-                    flexibleSpace: wide && dark
-                        ? const DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: SnowyDesktop.chrome,
+                  appBar: widget.inWorkspace
+                      ? null
+                      : AppBar(
+                          flexibleSpace: wide && dark
+                              ? const DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: SnowyDesktop.chrome,
+                                  ),
+                                )
+                              : null,
+                          title: Row(
+                            children: [
+                              if (wide) ...[
+                                const SizedBox(
+                                  width: 31,
+                                  height: 26,
+                                  child: CustomPaint(painter: SnowyMark()),
+                                ),
+                                const SizedBox(width: SnowyUi.spaceSmall),
+                              ],
+                              Flexible(
+                                child: Text(
+                                  english
+                                      ? 'Snowy · Training Only'
+                                      : 'Snowy · تدريب فقط',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: SnowyUi.titleSize,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          automaticallyImplyLeading: false,
+                          leading: locked
+                              ? null
+                              : BackButton(
+                                  onPressed: selected == null
+                                      ? _exit
+                                      : _closeDetails,
+                                ),
+                          actions: [
+                            IconButton(
+                              tooltip: english ? 'العربية' : 'English',
+                              onPressed: widget.onLanguage,
+                              icon: const Icon(Icons.language),
                             ),
-                          )
-                        : null,
-                    title: Row(
-                      children: [
-                        if (wide) ...[
-                          const SizedBox(
-                            width: 31,
-                            height: 26,
-                            child: CustomPaint(painter: SnowyMark()),
-                          ),
-                          const SizedBox(width: SnowyUi.spaceSmall),
-                        ],
-                        Flexible(
-                          child: Text(
-                            english
-                                ? 'Snowy · Training Only'
-                                : 'Snowy · تدريب فقط',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: SnowyUi.titleSize,
-                              fontWeight: FontWeight.w600,
+                            IconButton(
+                              tooltip: english
+                                  ? (dark ? 'Light mode' : 'Dark mode')
+                                  : (dark ? 'المظهر الفاتح' : 'المظهر الداكن'),
+                              onPressed: widget.onAppearance,
+                              icon: Icon(
+                                dark
+                                    ? Icons.light_mode_outlined
+                                    : Icons.dark_mode_outlined,
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                    automaticallyImplyLeading: false,
-                    leading: locked
-                        ? null
-                        : BackButton(
-                            onPressed: selected == null ? _exit : _closeDetails,
-                          ),
-                    actions: [
-                      IconButton(
-                        tooltip: english ? 'العربية' : 'English',
-                        onPressed: widget.onLanguage,
-                        icon: const Icon(Icons.language),
-                      ),
-                      IconButton(
-                        tooltip: english
-                            ? (dark ? 'Light mode' : 'Dark mode')
-                            : (dark ? 'المظهر الفاتح' : 'المظهر الداكن'),
-                        onPressed: widget.onAppearance,
-                        icon: Icon(
-                          dark
-                              ? Icons.light_mode_outlined
-                              : Icons.dark_mode_outlined,
-                        ),
-                      ),
-                    ],
-                  ),
                   bottomSheet: selected != null && !showPane
                       ? _details(selected, state, side: false)
                       : null,
@@ -1220,7 +1317,9 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                             ),
                           Expanded(
                             child: Directionality(
-                              textDirection: TextDirection.rtl,
+                              textDirection: widget.inWorkspace
+                                  ? direction
+                                  : TextDirection.rtl,
                               child: Center(
                                 child: ConstrainedBox(
                                   constraints: const BoxConstraints(
@@ -1276,7 +1375,8 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                       const SizedBox(
                                         height: SnowyUi.spaceMedium,
                                       ),
-                                      if (!desktopAgenda)
+                                      if (!desktopAgenda &&
+                                          !widget.dailyTraining)
                                         TrainingSessionControls(
                                           widget.repository,
                                         ),
@@ -1297,15 +1397,20 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                               12,
                                             ),
                                         children: [
-                                          if (desktopAgenda)
+                                          if (desktopAgenda &&
+                                              !widget.dailyTraining)
                                             TrainingSessionControls(
                                               widget.repository,
                                             ),
-                                          const Text(
-                                            'الفرع المختار يحدد نطاق الجدولة المحلية. سياق بحث الهوية يظل في فرعه الأصلي. لا قبول سحابي أو تغطية للفروع خارج الجهاز.',
+                                          Text(
+                                            english
+                                                ? 'Scheduling uses the selected local branch. Identity search keeps its original branch.'
+                                                : 'الفرع المختار يحدد نطاق الجدولة المحلية. سياق بحث الهوية يظل في فرعه الأصلي. لا قبول سحابي أو تغطية للفروع خارج الجهاز.',
                                           ),
-                                          const Text(
-                                            'مواعيد M2.1 محفوظة بلا اختراع طبيب. المواعيد الأقدم مجهولة الفرع خارج الأجندة. لا تجاوز، ولا غياب أو إلغاء تلقائي أو آثار علاجية ومالية.',
+                                          Text(
+                                            english
+                                                ? 'Earlier bookings without an assigned doctor are preserved. Bookings with an unknown branch stay outside the agenda. No absence or cancellation is recorded automatically.'
+                                                : 'مواعيد M2.1 محفوظة بلا اختراع طبيب. المواعيد الأقدم مجهولة الفرع خارج الأجندة. لا تجاوز، ولا غياب أو إلغاء تلقائي أو آثار علاجية ومالية.',
                                           ),
                                         ],
                                       ),
@@ -1318,7 +1423,9 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                         _feedback([
                                           if (state.message != null)
                                             Text(
-                                              state.message!,
+                                              strings.schedulingMessage(
+                                                state.message!,
+                                              ),
                                               key: const Key(
                                                 'scheduling-message',
                                               ),
@@ -1345,8 +1452,10 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                               denied)
                                             OutlinedButton(
                                               onPressed: cubit.load,
-                                              child: const Text(
-                                                'تحميل / استعلام آمن بدون إعادة إرسال',
+                                              child: Text(
+                                                english
+                                                    ? 'Reload or check status without resending'
+                                                    : 'تحميل / استعلام آمن بدون إعادة إرسال',
                                               ),
                                             ),
                                         ]),
@@ -1362,8 +1471,10 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                           const SizedBox(
                                             height: SnowyUi.spaceMedium,
                                           ),
-                                          if (!wide) ...[
+                                          if (!wide && !widget.inWorkspace) ...[
                                             SchedulingNavigation(
+                                              showSchedules:
+                                                  !widget.dailyTraining,
                                               selected: tab,
                                               english: english,
                                               onSelected: locked
@@ -1379,8 +1490,10 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                                 .repository
                                                 .grants
                                                 .agenda)
-                                              const Text(
-                                                'قراءة الأجندة غير ممنوحة لهذه الشخصية.',
+                                              Text(
+                                                english
+                                                    ? 'This profile does not have agenda access.'
+                                                    : 'قراءة الأجندة غير ممنوحة لهذه الشخصية.',
                                               ),
                                             if (widget
                                                     .repository
@@ -1510,8 +1623,10 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                                 ),
                                           ],
                                         ] else
-                                          const Text(
-                                            'اختار الفرع صراحة لعرض أجندته أو جدول أطبائه.',
+                                          Text(
+                                            english
+                                                ? 'Select a branch to view its agenda or doctor schedules.'
+                                                : 'اختار الفرع صراحة لعرض أجندته أو جدول أطبائه.',
                                           ),
                                       ],
                                     ],
@@ -1522,6 +1637,7 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                           ),
                           if (showSidebar)
                             SchedulingNavigation(
+                              showSchedules: !widget.dailyTraining,
                               selected: tab,
                               english: english,
                               onSelected: locked ? null : _selectTab,
