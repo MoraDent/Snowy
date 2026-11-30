@@ -107,9 +107,27 @@ class _DailySearchContentState extends State<_DailySearchContent> {
                       'No results on this device.',
                     ),
                   ),
-                for (final candidate in state.results)
+                if (state.selected != null)
+                  Row(
+                    children: [
+                      BackButton(onPressed: () => search.search(_query.text)),
+                      Expanded(
+                        child: Text(
+                          _t('بطاقة المريض المحدودة', 'Limited patient card'),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                    ],
+                  ),
+                for (final candidate
+                    in state.selected == null
+                        ? state.results
+                        : [state.selected!])
                   Card(
                     child: ListTile(
+                      onTap: state.selected == null
+                          ? () => search.choose(candidate)
+                          : null,
                       title: Text(candidate.name),
                       subtitle: Text(
                         [
