@@ -9,6 +9,7 @@ class SchedulingGrants {
     Set<String> branches = const {},
     this.agenda = false,
     this.book = false,
+    this.arrive = false,
     this.manage = false,
     this.cancel = false,
     this.reschedule = false,
@@ -16,9 +17,10 @@ class SchedulingGrants {
   }) : branches = Set.unmodifiable(branches);
   final String actorId;
   final Set<String> branches;
-  final bool agenda, book, manage, cancel, reschedule, readHistory;
+  final bool agenda, book, arrive, manage, cancel, reschedule, readHistory;
   bool allows(String action) => switch (action) {
     'book' => book,
+    'arrive' => arrive,
     'weekly' || 'exception' => manage,
     'cancel' => cancel,
     'reschedule' => reschedule,

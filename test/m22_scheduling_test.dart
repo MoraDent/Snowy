@@ -106,6 +106,74 @@ void main() {
   });
   DateTime when({int day = 2, int hour = 9, int minute = 0}) =>
       DateTime(2040, 1, day, hour, minute);
+  test('daily reception records same-branch arrival exactly once', () async {
+    const branch = TrainingSession.primaryBranch;
+    SqliteSchedulingRepository desk(String actor, String selectedBranch) =>
+        SqliteSchedulingRepository(
+          store,
+          TrainingSession.daily(
+            actor,
+            organizationId: TrainingSession.trainingOrganization,
+            branchId: selectedBranch,
+            installation: store,
+          ),
+          grants: SchedulingGrants(
+            actorId: actor,
+            branches: {branch, selectedBranch},
+            arrive: true,
+          ),
+        );
+    final reception = desk('reception', branch);
+    final command = SchedulingCommand(
+      id: 'arrival',
+      action: 'arrive',
+      branchId: branch,
+      bookingId: 'patient-appointment',
+    );
+    await repo.execute(
+      SchedulingCommand(
+        id: 'patient-appointment',
+        action: 'book',
+        branchId: branch,
+        reference: reference,
+        doctorId: 'doctor-a',
+        start: when(),
+        minutes: 30,
+      ),
+    );
+    for (final denied in [
+      desk('observer', branch),
+      desk('reception', 'training-branch-b'),
+      repo,
+    ]) {
+      await expectLater(
+        denied.execute(command),
+        throwsA(isA<BookingFailure>()),
+      );
+    }
+    await reception.execute(command);
+    await reception.execute(command);
+    final item = (await repo.agenda(branch, when(), 1)).single;
+    expect(item.status, 'arrived');
+    expect(item.revision, 1);
+    final history = await repo.history(branch, item.id);
+    final event = history.singleWhere((e) => e.action == 'arrive');
+    expect(event.before['status'], 'booked');
+    expect(event.after['status'], 'arrived');
+    expect(event.actor, 'reception');
+    await expectLater(
+      reception.execute(
+        SchedulingCommand(
+          id: 'again',
+          action: 'arrive',
+          branchId: branch,
+          bookingId: item.id,
+          expectedRevision: item.revision,
+        ),
+      ),
+      throwsA(isA<BookingFailure>()),
+    );
+  });
   SchedulingCommand book(
     String id, {
     String? ref,

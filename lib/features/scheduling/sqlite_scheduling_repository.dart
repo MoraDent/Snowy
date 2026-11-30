@@ -441,7 +441,9 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
         });
         bookingId = c.id;
         after.addAll(_item(await _booking(tx, c.branchId, c.id)).snapshot());
-      } else if (c.action == 'cancel' || c.action == 'reschedule') {
+      } else if (c.action == 'arrive' ||
+          c.action == 'cancel' ||
+          c.action == 'reschedule') {
         final row = await _booking(tx, c.branchId, c.bookingId ?? '');
         final current = _item(row);
         if (current.revision != c.expectedRevision)
@@ -489,7 +491,11 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
           'start_local': start,
           'start_tick': tick,
           'duration_minutes': minutes,
-          'status': c.action == 'cancel' ? 'cancelled' : 'booked',
+          'status': switch (c.action) {
+            'arrive' => 'arrived',
+            'cancel' => 'cancelled',
+            _ => 'booked',
+          },
         });
         after.addAll(
           _item(await _booking(tx, c.branchId, current.id)).snapshot(),

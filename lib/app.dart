@@ -188,6 +188,7 @@ Widget _dailyTrainingHome(LocalDatabase store) {
           branches: {use.branch.id},
           agenda: roster,
           book: reception && primary,
+          arrive: reception,
           readHistory: false,
         ),
       );

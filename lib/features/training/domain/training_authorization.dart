@@ -11,6 +11,7 @@ enum TrainingOperation {
   agenda('scheduling.agenda', ProtectionLevel.normalAccess),
   schedule('scheduling.schedule', ProtectionLevel.normalAccess),
   book('scheduling.book', ProtectionLevel.normalAccess),
+  arrive('scheduling.arrive', ProtectionLevel.normalAccess),
   cancel(
     'scheduling.cancel',
     ProtectionLevel.protectedOperation,
@@ -72,6 +73,7 @@ enum TrainingOperation {
   static TrainingOperation? schedulingCommand(String action) =>
       switch (action) {
         'book' => book,
+        'arrive' => arrive,
         'cancel' => cancel,
         'reschedule' => reschedule,
         'weekly' => weeklyHours,
@@ -139,6 +141,9 @@ abstract final class TrainingAuthorization {
             scope.branchId != branchId)) {
       return AuthorizationDenial.outsideScope;
     }
+    if (operation == TrainingOperation.arrive && scope == null) {
+      return AuthorizationDenial.missingPermission;
+    }
     if (operation.level != ProtectionLevel.normalAccess) {
       if (scope != null || !operation.fixtureOnly) {
         return AuthorizationDenial.protectedOperation;
@@ -162,6 +167,7 @@ abstract final class TrainingAuthorization {
     return switch (operation) {
       TrainingOperation.agenda ||
       TrainingOperation.schedule => reception || clinician,
+      TrainingOperation.arrive => reception,
       TrainingOperation.searchIdentity =>
         primary && (reception || actorId == 'observer'),
       TrainingOperation.createIdentity ||

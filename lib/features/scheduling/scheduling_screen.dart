@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/workspace_exit_scope.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:uuid/uuid.dart';
 import '../../core/snowy_desktop.dart';
 import '../../core/theme.dart';
 import '../training/training_session_controls.dart';
@@ -657,6 +658,25 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                             );
                           },
                     child: Text(strings.audit),
+                  ),
+                if (widget.repository.grants.arrive && item.status == 'booked')
+                  FilledButton.tonal(
+                    key: Key('arrive-${item.id}'),
+                    onPressed: context.read<SchedulingCubit>().locked
+                        ? null
+                        : () => context.read<SchedulingCubit>().execute(
+                            SchedulingCommand(
+                              id: const Uuid().v4(),
+                              action: 'arrive',
+                              branchId: item.branchId,
+                              bookingId: item.id,
+                              expectedRevision: item.revision,
+                              reason: 'reception_confirmed_arrival',
+                            ),
+                          ),
+                    child: Text(
+                      strings.english ? 'Record arrival' : 'تسجيل الوصول',
+                    ),
                   ),
                 if (widget.repository.grants.cancel)
                   OutlinedButton(
