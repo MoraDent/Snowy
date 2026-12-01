@@ -9,6 +9,8 @@ import 'package:snowy_clinic/features/training/domain/training_session.dart';
 import 'package:uuid/uuid.dart';
 
 import 'clinical_store.dart';
+import 'archive_controls.dart';
+import 'training_backup.dart';
 import 'money.dart';
 
 typedef LedgerView = Map<String, List<VisitRow>>;
@@ -296,6 +298,13 @@ class _LedgerFormState extends State<_LedgerForm> {
                   ),
                 ),
             ],
+          ),
+        if (context.read<FinanceCubit>().session.branchId ==
+            TrainingSession.primaryBranch)
+          ArchiveControls(
+            TrainingArchives(context.read<FinanceCubit>().store),
+            context.read<FinanceCubit>().session,
+            widget.en,
           ),
         DropdownButton<String>(
           value: currency,

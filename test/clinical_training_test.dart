@@ -10,6 +10,8 @@ import 'package:snowy_clinic/features/training/domain/training_session.dart';
 import 'package:snowy_clinic/features/training/domain/training_authorization.dart';
 import '../training/clinical_store.dart';
 import '../training/tooth_entry.dart';
+import '../training/training_backup.dart';
+import 'package:snowy_clinic/features/training/data/sqlite_employee_usage_store.dart';
 
 void main() {
   sqfliteFfiInit();
@@ -114,6 +116,125 @@ void main() {
       }, complete: true);
       expect((await clinical.activitySummary(doctor))['completed'], 1);
     },
+  );
+  test(
+    'Windows protected backup restores an isolated verified snapshot and rejects tampering',
+    () async {
+      const selected = TrainingBranch(
+        organizationId: TrainingSession.trainingOrganization,
+        id: branch,
+        organizationName: 'Training',
+        name: 'Training branch',
+      );
+      final usage = SqliteEmployeeUsageStore(
+        installation: patients,
+        resolvePath: () async => '${patients.path}.employee-usage.sqlite',
+        eligibleBranches: () async => [selected],
+        factory: databaseFactoryFfi,
+      );
+      addTearDown(usage.close);
+      await usage.initialize(DateTime.now());
+      await usage.confirmContext(selected, DateTime.now());
+      final row = await clinical.openVisit(grant(VisitAction.open));
+      final service = TrainingArchives(clinical);
+      final finance = session(TrainingLedger.manager);
+      for (final c in [
+        const TreatmentCommand(
+          'plan',
+          VisitAction.createPlan,
+          'plan',
+          label: 'Synthetic plan',
+        ),
+        const TreatmentCommand(
+          'add',
+          VisitAction.addItem,
+          'plan',
+          item: 'item',
+          label: 'Synthetic procedure',
+          estimate: 2000,
+        ),
+        const TreatmentCommand(
+          'done',
+          VisitAction.progressItem,
+          'plan',
+          item: 'item',
+          status: 'completed',
+        ),
+      ]) {
+        await clinical.applyTreatment(grant(c.action), c);
+      }
+      for (final c in [
+        const LedgerCommand(
+          LedgerAction.invoice,
+          id: 'bill',
+          item: 'item',
+          amount: 1500,
+        ),
+        const LedgerCommand(
+          LedgerAction.payment,
+          id: 'paid',
+          item: 'item',
+          amount: 500,
+        ),
+      ]) {
+        await clinical.ledger(clinical.ledgerGrant(finance, c));
+      }
+      expect(
+        () => service.confirm(doctor, ArchiveAction.backup),
+        throwsStateError,
+      );
+      final backup = service.confirm(finance, ArchiveAction.backup);
+      final id = await service.run(backup);
+      await expectLater(service.run(backup), throwsStateError);
+      await clinical.writeVisit(grant(VisitAction.save), 0, {
+        NoteField.notes: 'later synthetic note',
+      }, complete: false);
+      final restored = await service.run(
+        service.confirm(finance, ArchiveAction.restore, snapshot: id),
+      );
+      expect(restored, isNot(dir.path));
+      final recovered = await databaseFactoryFfi.openDatabase(
+        '$restored/${TrainingArchives.clinical}',
+        options: OpenDatabaseOptions(readOnly: true),
+      );
+      try {
+        expect((await recovered.query('ledger')).length, 2);
+        expect((await recovered.query('invoices')).single['amount'], 1500);
+        expect((await recovered.query('treatment_events')).length, 3);
+        expect(
+          (await recovered.query('encounters')).single['content'],
+          row['content'],
+        );
+      } finally {
+        await recovered.close();
+      }
+      expect(
+        (await clinical.openVisit(grant(VisitAction.open)))['content'],
+        contains('later synthetic note'),
+      );
+      final archive = Directory('${dir.path}/training-backups');
+      expect(await archive.list().length, 2);
+      final sealed = File(
+        '${archive.path}/$id/${TrainingArchives.clinical}.dpapi',
+      );
+      final bytes = await sealed.readAsBytes();
+      bytes[bytes.length ~/ 2] ^= 1;
+      await sealed.writeAsBytes(bytes, flush: true);
+      await expectLater(
+        service.run(
+          service.confirm(finance, ArchiveAction.restore, snapshot: id),
+        ),
+        throwsStateError,
+      );
+      expect(
+        await dir
+            .list()
+            .where((e) => e.path.contains('verified-restore-'))
+            .length,
+        1,
+      );
+    },
+    skip: !Platform.isWindows,
   );
   test('v1 encounter and audit survive the treatment-plan migration', () async {
     final db = await databaseFactoryFfi.openDatabase(

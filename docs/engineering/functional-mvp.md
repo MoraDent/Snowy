@@ -10,6 +10,12 @@ The clinical sidecar upgrades from version 1 to 2. The patient database schema s
 
 ## Windows clinical training edition
 
+### Windows training backups
+
+In the primary branch, select the financial manager, confirm finance access and expand **Training backup and restore**. Each backup and restore requires a separate confirmation. Save the returned backup ID. For restoration, enter the ID and confirm. Snowy first saves the current installation, checks the selected snapshot and publishes the restored data in a new verification directory beside the active database.
+
+The backup contains committed SQLite snapshots of the patient, clinical/financial and employee usage databases plus the training device identifier. Reserved write locks keep snapshots consistent. A versioned manifest records SHA-256 digests, the snapshot ID and the training application name. Windows DPAPI protects the manifest and members for the current Windows user. Restore checks the installation identifier, SQLite integrity, foreign keys and cross-store relationships. The active databases stay in place. The separately restored verification directory and transient staging files contain plaintext synthetic data. An interrupted process can leave unpublished staging directories behind. This local drill does not establish production recovery, off-device key custody or protection against rollback by the Windows account holder.
+
 ### Branch dashboard
 
 In the isolated training workspace, use the dashboard icon as Reception or the assigned clinician. Reception sees today's appointments and registrations and the arrived queue. The clinician sees assigned appointments, waiting patients, active encounters, today's completions and pending treatment items. Starting a visit removes it from the dashboard waiting count. The financial manager sees net collections for the current local day and outstanding amounts per currency inside confirmed finance access. Search-only employees receive no dashboard access.
