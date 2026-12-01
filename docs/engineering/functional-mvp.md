@@ -1,6 +1,27 @@
 # Functional MVP v0.1
 
-## Waiting patients and the clinical authorization gate
+## Windows clinical training edition
+
+Build the isolated application with `tool/build-clinical-training.ps1`. The script uses the local Flutter SDK, offline dependencies and the existing lockfile. It prints the packaged executable path under `build/clinical-training`. Launch `SnowyClinicalTraining.exe` from its bundle. The distinct Windows AppUserModelID is `Snowy.ClinicalTraining`; the application displays **TRAINING — NOT FOR REAL PATIENT DATA**. Its dedicated directory is `%LOCALAPPDATA%/SnowyClinicalTraining`.
+
+1. Confirm the primary branch and select Reception. Register the independent synthetic fixture, book it with **Dr. Salma (doctor-a)** in her working hours, then record arrival.
+2. Switch to the synthetic doctor profile in the same branch. Open the arrived appointment on its scheduled date and choose **Start / open training visit**.
+3. Enter medical and dental history, allergies, alerts, complaint, examination, diagnosis and notes. In the FDI chart, select a permanent tooth, surface, classification and description. Saving appends that chart entry and saves the draft. Additional saves can add more entries.
+4. Restart the training app, select the same branch and doctor, and reopen the appointment. Review the restored clinical data and complete the encounter. Completed visit history is limited to this synthetic patient, branch and assigned doctor. Completion leaves the appointment and finances independent.
+
+The training-only source lives outside `lib`. The normal Windows runner checks Dart source dependencies during its build. The ordinary app provides no clinical action or runtime provider selector. The simulation checks the employee session, revision, operation, branch, institution, installation, patient reference and booking against the persisted assigned-doctor arrival. Grants expire and are single use. The SQLite sidecar has its own v1 schema; the patient schema stays at v6. The booking key prevents duplicate encounters and revision checks prevent stale saves. Visit changes and their audit events commit in one transaction.
+
+The simulation does not establish a doctor's verified identity. The production PIN, authority, provider acceptance and production patient-data gates remain open. The waiting list still reflects appointment arrival; it does not represent clinical discharge. The chart records individual findings and procedures; patient-level treatment plans and financial settlement are separate future slices.
+
+### Verification on Windows x64
+
+The packaged Release executable launched with the Snowy Clinical Training window title. A separate instrumented Release run exercised the same application composition and persistent SQLite stores in three Windows processes. Reception registered, booked and recorded arrival; the doctor saved all eight clinical fields plus a performed procedure on FDI 16, surface O; a new process restored the draft, completed it and retrieved the procedure in history. The normal runner rejected the clinical entry point during a negative build and subsequently built successfully with its ordinary entry point. Flutter Analyze passed and the full suite passed 299 tests. No Android or Toshiba hardware validation was performed for this edition. Implementation checkpoint: `cb8bd13`.
+
+[Clinical examination](evidence/clinical-training/training-examination.png) · [FDI procedure](evidence/clinical-training/training-fdi.png) · [Completed history](evidence/clinical-training/training-history.png)
+
+OpenSSL's official downloads listed 3.5.9 during the review and the official 3.5.10 release tag returned 404. The November 24 advisory scheduled a release for December 1. The candidate still needs a published signed source package, verified cleanup, failure and memory tests and acceptance measurements. [Downloads](https://openssl-library.org/source/) · [Advisory](https://openssl-library.org/news/secadv/20261124.txt)
+
+## Normal application — waiting patients and the clinical authorization gate
 
 In daily training, Reception records arrival against the appointment. The doctor can expand **Waiting patients / المرضى في الانتظار** in Agenda and select an arrived appointment to review its scheduling details. The queue uses the authorized branch, date range and doctor filter. It shows the scheduled time and does not measure waiting time. Appointment, visit and financial state remain separate.
 
