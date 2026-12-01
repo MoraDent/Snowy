@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/common_widgets.dart';
 import '../../core/snowy_desktop.dart';
 import '../../core/theme.dart';
+import '../scheduling/appointment_actions.dart';
 import 'cubit/training_startup_cubit.dart';
 import 'domain/employee_usage_store.dart';
 import 'domain/training_repository.dart';
@@ -39,6 +40,7 @@ class TrainingStartup extends StatelessWidget {
       loadBranches: loadBranches,
       confirmBranch: confirmBranch,
       usageStore: usageStore,
+      financeEnabled: AppointmentActions.of(context)?.managerBuilder != null,
     )..initialize(),
     child: _StartupView(buildDailyRoute),
   );
@@ -106,18 +108,25 @@ class _StartupViewState extends State<_StartupView>
   String _t(String ar, String en) => _english ? en : ar;
 
   String _profile(DailyTrainingProfile profile) => switch (profile) {
+    DailyTrainingProfile.financeManager => _t(
+      'مدير مالي تدريبي',
+      'Training finance manager',
+    ),
     DailyTrainingProfile.reception => _t('موظف تسجيل', 'Reception'),
     DailyTrainingProfile.doctor => _t('طبيب تدريب', 'Training clinician'),
     DailyTrainingProfile.search => _t('بحث فقط', 'Search only'),
   };
 
   String _name(DailyTrainingProfile profile) => switch (profile) {
+    DailyTrainingProfile.financeManager => _t('سلمى عادل', 'Salma Adel'),
     DailyTrainingProfile.reception => _t('مريم سالم', 'Mariam Salem'),
     DailyTrainingProfile.doctor => _t('آدم فؤاد', 'Adam Fouad'),
     DailyTrainingProfile.search => _t('نور عادل', 'Nour Adel'),
   };
 
   IconData _avatar(DailyTrainingProfile profile) => switch (profile) {
+    DailyTrainingProfile.financeManager =>
+      Icons.account_balance_wallet_outlined,
     DailyTrainingProfile.reception => Icons.support_agent_outlined,
     DailyTrainingProfile.doctor => Icons.medical_services_outlined,
     DailyTrainingProfile.search => Icons.manage_search_outlined,
@@ -407,9 +416,11 @@ class _StartupViewState extends State<_StartupView>
         ),
         _cards(context, [
           for (final profile in DailyTrainingProfile.values)
-            if (profile != DailyTrainingProfile.search ||
-                branch.id == 'training-branch')
-              _employee(profile, onTap: () => _startup.start(profile)),
+            if (profile != DailyTrainingProfile.financeManager ||
+                _startup.financeEnabled)
+              if (profile != DailyTrainingProfile.search ||
+                  branch.id == 'training-branch')
+                _employee(profile, onTap: () => _startup.start(profile)),
         ]),
         TextButton(
           onPressed: () {

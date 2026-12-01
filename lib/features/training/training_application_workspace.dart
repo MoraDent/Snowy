@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/snowy_desktop.dart';
 import '../../core/theme.dart';
 import '../../core/workspace_exit_scope.dart';
+import '../scheduling/appointment_actions.dart';
 import 'cubit/training_startup_cubit.dart';
 import 'domain/training_authorization.dart';
 
@@ -262,14 +263,24 @@ class TrainingApplicationWorkspaceState
                       _sidebar(context, wide: wide, dark: dark),
                     Expanded(
                       child: selected == null
-                          ? Center(
-                              child: Text(
-                                _t(
-                                  'مفيش وجهة متاحة للملف والفرع.',
-                                  'No workspace destination is available for this profile and branch.',
-                                ),
-                              ),
-                            )
+                          ? ((!widget.suspended &&
+                                        widget.use.profile ==
+                                            DailyTrainingProfile.financeManager)
+                                    ? AppointmentActions.of(
+                                        context,
+                                      )?.managerBuilder?.call(
+                                        widget.use.scope,
+                                        widget.english,
+                                      )
+                                    : null) ??
+                                Center(
+                                  child: Text(
+                                    _t(
+                                      'مفيش وجهة متاحة للملف والفرع.',
+                                      'No workspace destination is available for this profile and branch.',
+                                    ),
+                                  ),
+                                )
                           : _content(selected),
                     ),
                   ],

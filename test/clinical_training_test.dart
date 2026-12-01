@@ -132,7 +132,7 @@ void main() {
       '${dir.path}/synthetic-visits.sqlite',
     );
     try {
-      expect(await migrated.getVersion(), 2);
+      expect(await migrated.getVersion(), 3);
       expect(
         await migrated.query('events', where: 'action=?', whereArgs: ['saved']),
         hasLength(1),
@@ -142,6 +142,169 @@ void main() {
       await migrated.close();
     }
   });
+  test(
+    'v2 plans and completion events survive the finance migration',
+    () async {
+      await clinical.openVisit(grant(VisitAction.open));
+      for (final c in [
+        const TreatmentCommand(
+          'plan',
+          VisitAction.createPlan,
+          'plan',
+          label: 'Prior plan',
+        ),
+        const TreatmentCommand(
+          'add',
+          VisitAction.addItem,
+          'plan',
+          item: 'item',
+          label: 'Prior procedure',
+        ),
+        const TreatmentCommand(
+          'done',
+          VisitAction.progressItem,
+          'plan',
+          item: 'item',
+          status: 'completed',
+        ),
+      ]) {
+        await clinical.applyTreatment(grant(c.action), c);
+      }
+      await clinical.close();
+      final prior = await databaseFactoryFfi.openDatabase(
+        '${dir.path}/synthetic-visits.sqlite',
+      );
+      // Reconstruct the previous sidecar schema only in this isolated fixture.
+      await prior.transaction((tx) async {
+        for (final table in [
+          'ledger',
+          'invoices',
+          'prices',
+          'finance_settings',
+        ]) {
+          await tx.execute('DROP TABLE $table');
+        }
+        await tx.execute('PRAGMA user_version=2');
+      });
+      await prior.close();
+      final data = await clinical.ledger(
+        clinical.ledgerGrant(
+          session(TrainingLedger.manager),
+          const LedgerCommand(LedgerAction.read),
+        ),
+      );
+      expect(data['ready']!.single['description'], 'Prior procedure');
+      expect(data['history'], isEmpty);
+      expect(
+        (await clinical.openVisit(grant(VisitAction.open)))['plans'],
+        hasLength(1),
+      );
+    },
+  );
+  test(
+    'manager ledger separates charges, collections and protected adjustments',
+    () async {
+      final manager = session(TrainingLedger.manager);
+      Future<Map<String, List<VisitRow>>> post(
+        LedgerCommand c, {
+        bool confirmed = false,
+      }) => clinical.ledger(
+        clinical.ledgerGrant(manager, c, confirmed: confirmed),
+      );
+      await clinical.openVisit(grant(VisitAction.open));
+      for (final c in [
+        const TreatmentCommand(
+          'p',
+          VisitAction.createPlan,
+          'p',
+          label: 'Training plan',
+        ),
+        const TreatmentCommand(
+          'i',
+          VisitAction.addItem,
+          'p',
+          item: 'i',
+          label: 'Training item',
+          estimate: 100,
+        ),
+        const TreatmentCommand(
+          'd',
+          VisitAction.progressItem,
+          'p',
+          item: 'i',
+          status: 'completed',
+        ),
+      ]) {
+        await clinical.applyTreatment(grant(c.action), c);
+      }
+      const invoice = LedgerCommand(
+        LedgerAction.invoice,
+        id: 'charge',
+        item: 'i',
+        amount: 12500,
+      );
+      const pay = LedgerCommand(
+        LedgerAction.payment,
+        id: 'partial',
+        item: 'i',
+        amount: 5000,
+      );
+      const read = LedgerCommand(LedgerAction.read);
+      expect(() => clinical.ledgerGrant(doctor, read), throwsStateError);
+      await expectLater(
+        clinical.ledger(
+          clinical.ledgerGrant(
+            session(TrainingLedger.manager, selected: 'training-branch-b'),
+            read,
+          ),
+        ),
+        throwsStateError,
+      );
+      await post(invoice);
+      await post(invoice);
+      await post(pay);
+      expect((await post(pay))['accounts']!.single['balance'], 7500);
+      const refund = LedgerCommand(
+        LedgerAction.refund,
+        id: 'refund',
+        item: 'i',
+        amount: 200,
+        reference: 'partial',
+        label: 'Synthetic refund',
+      );
+      expect(() => clinical.ledgerGrant(manager, refund), throwsStateError);
+      expect(
+        (await post(refund, confirmed: true))['accounts']!.single['balance'],
+        7700,
+      );
+      await expectLater(
+        post(
+          const LedgerCommand(
+            LedgerAction.payment,
+            id: 'excess',
+            item: 'i',
+            amount: 7701,
+          ),
+        ),
+        throwsStateError,
+      );
+      await post(
+        const LedgerCommand(
+          LedgerAction.payment,
+          id: 'final',
+          item: 'i',
+          amount: 7700,
+        ),
+      );
+      await clinical.close();
+      final snapshot = await post(read);
+      expect(snapshot['history'], hasLength(4));
+      expect(snapshot['accounts']!.single['balance'], 0);
+      final revoked = clinical.ledgerGrant(manager, read);
+      manager.loseContext();
+      await expectLater(clinical.ledger(revoked), throwsStateError);
+    },
+  );
   test(
     'patient plans survive reopen, estimates stay separate and retry records one performed tooth',
     () async {

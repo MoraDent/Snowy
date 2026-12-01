@@ -11,7 +11,8 @@ import '../domain/training_session.dart';
 enum DailyTrainingProfile {
   reception('reception'),
   doctor('training-clinician'),
-  search('observer');
+  search('observer'),
+  financeManager('training-finance-manager');
 
   const DailyTrainingProfile(this.actorId);
   final String actorId;
@@ -88,12 +89,14 @@ class TrainingStartupCubit extends Cubit<TrainingStartupState> {
     required this.confirmBranch,
     this.usageStore,
     DateTime Function()? now,
+    this.financeEnabled = false,
   }) : _now = now ?? DateTime.now,
        super(const TrainingStartupState(StartupPhase.loading));
 
   static const idleLimit = Duration(minutes: 10);
   static const checkpointInterval = Duration(seconds: 60);
   final Object installation;
+  final bool financeEnabled;
   final Future<List<TrainingBranch>> Function() loadBranches;
   final Future<void> Function(TrainingBranch) confirmBranch;
   final EmployeeUsageStore? usageStore;
@@ -176,6 +179,8 @@ class TrainingStartupCubit extends Cubit<TrainingStartupState> {
   }
 
   Future<void> start(DailyTrainingProfile profile) async {
+    if (profile == DailyTrainingProfile.financeManager && !financeEnabled)
+      return;
     final branch = state.branch;
     if (_closing || state.phase != StartupPhase.profiles || branch == null)
       return;

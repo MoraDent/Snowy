@@ -30,7 +30,12 @@ class SqliteEmployeeUsageStore implements EmployeeUsageStore {
   static final _uuidPattern = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
   );
-  static const _profiles = {'reception', 'training-clinician', 'observer'};
+  static const _profiles = {
+    'reception',
+    'training-clinician',
+    'observer',
+    'training-finance-manager',
+  };
 
   final Object installation;
   final Future<String> Function() resolvePath;

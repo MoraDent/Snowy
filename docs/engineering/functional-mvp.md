@@ -2,11 +2,19 @@
 
 ## Treatment plans in the Windows clinical training edition
 
+Treatment checkpoint `541e5c4`: Flutter Analyze found no issues, all 301 tests passed, and the packaged Release process created its SQLite database under an isolated temporary Windows profile.
+
 In an open visit, the assigned training clinician can create multiple patient plans, add a procedure with an optional tooth and surface, record an estimated cost, and mark the procedure ongoing, completed or cancelled. A completed tooth procedure also appends a performed entry to the encounter chart. Plans carry forward across visits for the same patient, doctor, organization and branch. Estimates use integer minor units and do not create invoices.
 
 The clinical sidecar upgrades from version 1 to 2. The patient database schema stays at its existing version. Six clinical repository and isolation checks passed, including a version 1 upgrade retaining a saved encounter and audit event, foreign-key verification, reopening multiple plans, and retrying a completion without duplicating the chart entry. The Windows x64 training Release built successfully. Interactive acceptance of this addition is pending.
 
 ## Windows clinical training edition
+
+### Financial manager in the isolated training runner
+
+Select the synthetic financial manager in the same branch and explicitly confirm training finance access. A completed treatment appears under procedures ready to invoice. Enter the actual price or select a saved procedure price before creating the invoice. Enter a payment and check the remaining amount. In the transaction history, select a payment to print its receipt or record a referenced refund. Discounts, downward charge corrections and refunds require a reason and a separate confirmation. Charge, payment and adjustment entries retain their original amounts. Branch currency settings apply to new entries. Ledger totals remain separated by currency.
+
+The training clinical sidecar advances to version 3. The primary patient database remains at version 6. Finance simulation is composed only by the isolated Windows training entry point. The financial manager has no clinical grant.
 
 Build the isolated application with `tool/build-clinical-training.ps1`. The script uses the local Flutter SDK, offline dependencies and the existing lockfile. It prints the packaged executable path under `build/clinical-training`. Launch `SnowyClinicalTraining.exe` from its bundle. The distinct Windows AppUserModelID is `Snowy.ClinicalTraining`; the application displays **TRAINING — NOT FOR REAL PATIENT DATA**. Its dedicated directory is `%LOCALAPPDATA%/SnowyClinicalTraining`.
 
