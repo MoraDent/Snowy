@@ -9,6 +9,7 @@ import '../../core/snowy_desktop.dart';
 import '../../core/theme.dart';
 import '../training/training_session_controls.dart';
 import 'agenda_strings.dart';
+import 'arrived_patient_queue.dart';
 import 'agenda_toolbar.dart';
 import 'daily_agenda.dart';
 import 'desktop_agenda_chrome.dart';
@@ -1095,6 +1096,12 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                     : 'قراءة الأجندة غير ممنوحة للشخصية دي.',
                               ),
                             ]),
+                          if (canRead && widget.dailyTraining)
+                            ArrivedPatientQueue(
+                              items: state.items,
+                              strings: strings,
+                              onOpen: _openDetails,
+                            ),
                           if (canRead)
                             ValueListenableBuilder<TextEditingValue>(
                               valueListenable: _referenceSearch,
@@ -1506,6 +1513,18 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                                             ),
                                           ],
                                           if (tab == 0) ...[
+                                            if (widget.dailyTraining &&
+                                                widget
+                                                    .repository
+                                                    .grants
+                                                    .agenda &&
+                                                state.phase ==
+                                                    SchedulingPhase.ready)
+                                              ArrivedPatientQueue(
+                                                items: state.items,
+                                                strings: strings,
+                                                onOpen: _openDetails,
+                                              ),
                                             if (!widget
                                                 .repository
                                                 .grants
