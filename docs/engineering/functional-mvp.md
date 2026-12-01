@@ -1,5 +1,11 @@
 # Functional MVP v0.1
 
+## Treatment plans in the Windows clinical training edition
+
+In an open visit, the assigned training clinician can create multiple patient plans, add a procedure with an optional tooth and surface, record an estimated cost, and mark the procedure ongoing, completed or cancelled. A completed tooth procedure also appends a performed entry to the encounter chart. Plans carry forward across visits for the same patient, doctor, organization and branch. Estimates use integer minor units and do not create invoices.
+
+The clinical sidecar upgrades from version 1 to 2. The patient database schema stays at its existing version. Six clinical repository and isolation checks passed, including a version 1 upgrade retaining a saved encounter and audit event, foreign-key verification, reopening multiple plans, and retrying a completion without duplicating the chart entry. The Windows x64 training Release built successfully. Interactive acceptance of this addition is pending.
+
 ## Windows clinical training edition
 
 Build the isolated application with `tool/build-clinical-training.ps1`. The script uses the local Flutter SDK, offline dependencies and the existing lockfile. It prints the packaged executable path under `build/clinical-training`. Launch `SnowyClinicalTraining.exe` from its bundle. The distinct Windows AppUserModelID is `Snowy.ClinicalTraining`; the application displays **TRAINING — NOT FOR REAL PATIENT DATA**. Its dedicated directory is `%LOCALAPPDATA%/SnowyClinicalTraining`.

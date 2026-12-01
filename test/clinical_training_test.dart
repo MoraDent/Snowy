@@ -80,6 +80,146 @@ void main() {
     await patients.close();
     await dir.delete(recursive: true);
   });
+  test('v1 encounter and audit survive the treatment-plan migration', () async {
+    final db = await databaseFactoryFfi.openDatabase(
+      '${dir.path}/synthetic-visits.sqlite',
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: (db, _) async {
+          await db.execute('''CREATE TABLE encounters(booking TEXT PRIMARY KEY,
+          patient TEXT NOT NULL,branch TEXT NOT NULL,doctor TEXT NOT NULL,
+          organization TEXT NOT NULL,started TEXT NOT NULL,completed TEXT,
+          revision INTEGER NOT NULL,content TEXT NOT NULL)''');
+          await db.execute(
+            '''CREATE TABLE events(id INTEGER PRIMARY KEY,
+          booking TEXT NOT NULL REFERENCES encounters(booking),action TEXT NOT NULL,
+          employee TEXT NOT NULL,revision INTEGER NOT NULL,at TEXT NOT NULL)''',
+          );
+        },
+      ),
+    );
+    final source = await patients.database;
+    final patient = (await source.query(
+      'training_bookings',
+      columns: ['patient_id'],
+      where: 'operation_id=?',
+      whereArgs: ['book'],
+    )).single;
+    await db.insert('encounters', {
+      'booking': 'book',
+      'patient': patient['patient_id'],
+      'branch': branch,
+      'doctor': ClinicalTrainingStore.doctor,
+      'organization': doctor.organizationId,
+      'started': '2040-01-02T09:00:00Z',
+      'revision': 7,
+      'content': '{"notes":"legacy synthetic note"}',
+    });
+    await db.insert('events', {
+      'booking': 'book',
+      'action': 'saved',
+      'employee': doctor.actorId,
+      'revision': 7,
+      'at': '2040-01-02T09:00:00Z',
+    });
+    await db.close();
+    final row = await clinical.openVisit(grant(VisitAction.open));
+    expect(row['revision'], 7);
+    expect(row['content'], contains('legacy synthetic note'));
+    expect(row['plans'], isEmpty);
+    await clinical.close();
+    final migrated = await databaseFactoryFfi.openDatabase(
+      '${dir.path}/synthetic-visits.sqlite',
+    );
+    try {
+      expect(await migrated.getVersion(), 2);
+      expect(
+        await migrated.query('events', where: 'action=?', whereArgs: ['saved']),
+        hasLength(1),
+      );
+      expect(await migrated.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+    } finally {
+      await migrated.close();
+    }
+  });
+  test(
+    'patient plans survive reopen, estimates stay separate and retry records one performed tooth',
+    () async {
+      await clinical.openVisit(grant(VisitAction.open));
+      Future<VisitRow> apply(TreatmentCommand c) =>
+          clinical.applyTreatment(grant(c.action), c);
+      for (final id in ['plan1', 'plan2']) {
+        await apply(
+          TreatmentCommand(
+            id,
+            VisitAction.createPlan,
+            id,
+            label: 'Synthetic plan',
+          ),
+        );
+      }
+      const add = TreatmentCommand(
+        'add',
+        VisitAction.addItem,
+        'plan1',
+        item: 'item',
+        label: 'Synthetic procedure',
+        tooth: 16,
+        surface: 'O',
+        estimate: 12550,
+      );
+      await apply(add);
+      await apply(add);
+      await apply(
+        const TreatmentCommand(
+          'start',
+          VisitAction.progressItem,
+          'plan1',
+          item: 'item',
+          status: 'ongoing',
+        ),
+      );
+      const done = TreatmentCommand(
+        'done',
+        VisitAction.progressItem,
+        'plan1',
+        item: 'item',
+        status: 'completed',
+      );
+      await apply(done);
+      await clinical.close();
+      final row = await apply(done);
+      expect((row['plans'] as List).length, 2);
+      expect(
+        RegExp('treatmentItem').allMatches(row['content'] as String).length,
+        1,
+      );
+      await expectLater(
+        apply(
+          const TreatmentCommand(
+            'again',
+            VisitAction.progressItem,
+            'plan1',
+            item: 'item',
+            status: 'completed',
+          ),
+        ),
+        throwsStateError,
+      );
+      await expectLater(
+        apply(
+          const TreatmentCommand(
+            'add',
+            VisitAction.addItem,
+            'plan2',
+            item: 'item',
+            label: 'changed',
+          ),
+        ),
+        throwsStateError,
+      );
+    },
+  );
   test(
     'one encounter per booking, revisioned draft, reopen, completion and immutable history',
     () async {

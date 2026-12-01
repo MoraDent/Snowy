@@ -6,7 +6,17 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:snowy_clinic/data/local_database.dart';
 import 'package:snowy_clinic/features/training/domain/training_session.dart';
 
-enum VisitAction { open, save, complete, history }
+part 'treatment_repository.dart';
+
+enum VisitAction {
+  open,
+  save,
+  complete,
+  history,
+  createPlan,
+  addItem,
+  progressItem,
+}
 
 enum NoteField {
   medical('Medical history', 'التاريخ المرضي'),
@@ -104,7 +114,10 @@ class ClinicalTrainingStore {
     return factory.openDatabase(
       p.join(p.dirname(installation.path!), 'synthetic-visits.sqlite'),
       options: OpenDatabaseOptions(
-        version: 1,
+        version: 2,
+        onUpgrade: (db, old, _) async {
+          if (old == 1) await _createPlanTables(db);
+        },
         onConfigure: (db) => db.execute('PRAGMA foreign_keys=ON'),
         onCreate: (db, _) async {
           await db.execute('''CREATE TABLE encounters(
@@ -118,6 +131,7 @@ class ClinicalTrainingStore {
             '''CREATE TABLE events(id INTEGER PRIMARY KEY, booking TEXT NOT NULL REFERENCES encounters(booking),
           action TEXT NOT NULL, employee TEXT NOT NULL, revision INTEGER NOT NULL, at TEXT NOT NULL)''',
           );
+          await _createPlanTables(db);
         },
       ),
     );
@@ -164,12 +178,28 @@ class ClinicalTrainingStore {
     Transaction tx,
     TrainingVisitGrant g,
     String patient,
-  ) async => (await tx.query(
-    'encounters',
-    where:
-        'booking=? AND patient=? AND branch=? AND doctor=? AND organization=?',
-    whereArgs: [g.booking, patient, g.branch, doctor, g.session.organizationId],
-  )).single;
+  ) async {
+    final encounter = (await tx.query(
+      'encounters',
+      where:
+          'booking=? AND patient=? AND branch=? AND doctor=? AND organization=?',
+      whereArgs: [
+        g.booking,
+        patient,
+        g.branch,
+        doctor,
+        g.session.organizationId,
+      ],
+    )).single;
+    final items = await tx.rawQuery(
+      '''SELECT p.id AS plan_id,p.title,i.id AS item_id,i.description,i.tooth,i.surface,
+      i.estimate,i.currency,i.status FROM plans p JOIN encounters e ON e.booking=p.origin
+      LEFT JOIN plan_items i ON i.plan_id=p.id WHERE e.patient=? AND e.branch=? AND e.doctor=? AND e.organization=?
+      ORDER BY p.rowid,i.rowid''',
+      [patient, g.branch, doctor, g.session.organizationId],
+    );
+    return {...encounter, 'plans': items};
+  }
 
   Future<void> _event(
     Transaction tx,

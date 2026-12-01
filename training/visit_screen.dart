@@ -8,6 +8,7 @@ import 'package:snowy_clinic/features/training/domain/training_session.dart';
 import 'clinical_store.dart';
 import 'tooth_chart.dart';
 import 'tooth_entry.dart';
+import 'treatment_panel.dart';
 
 typedef VisitState = ({
   VisitRow? row,
@@ -38,6 +39,7 @@ class TrainingVisitCubit extends Cubit<VisitState> {
     VisitAction action, [
     Map<NoteField, String> notes = const {},
     ToothEntry? finding,
+    TreatmentCommand? treatment,
   ]) async {
     if (state.denied || state.busy || isClosed) return;
     if (session.revision != epoch) {
@@ -56,6 +58,10 @@ class TrainingVisitCubit extends Cubit<VisitState> {
         action,
       );
       switch (action) {
+        case VisitAction.createPlan:
+        case VisitAction.addItem:
+        case VisitAction.progressItem:
+          row = await store.applyTreatment(grant, treatment!);
         case VisitAction.open:
           row = await store.openVisit(grant);
         case VisitAction.history:
@@ -258,6 +264,17 @@ class _VisitFormState extends State<_VisitForm> {
                     dirty = true;
                   });
                 },
+              ),
+              TreatmentPanel(
+                rows: row['plans'] as List<VisitRow>,
+                english: widget.english,
+                enabled: !dirty && !closed && !busy,
+                send: (command) => context.read<TrainingVisitCubit>().act(
+                  command.action,
+                  {},
+                  null,
+                  command,
+                ),
               ),
               if (widget.state.error != null)
                 Text(
