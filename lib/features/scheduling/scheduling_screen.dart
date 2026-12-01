@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../training/training_session_controls.dart';
 import 'agenda_strings.dart';
 import 'arrived_patient_queue.dart';
+import 'appointment_actions.dart';
 import 'agenda_toolbar.dart';
 import 'daily_agenda.dart';
 import 'desktop_agenda_chrome.dart';
@@ -701,6 +702,13 @@ class _SchedulingContentState extends State<_SchedulingContent> {
                   ),
               ],
             ),
+            if (item.status == 'arrived')
+              if (AppointmentActions.of(context) case final actions?)
+                actions.buildAction(
+                  widget.repository.trainingSession,
+                  item,
+                  strings.english,
+                ),
             if (item.status == 'arrived')
               Text(
                 strings.english

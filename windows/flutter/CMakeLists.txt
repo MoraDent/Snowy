@@ -89,6 +89,19 @@ add_dependencies(flutter_wrapper_app flutter_assemble)
 # flutter tool.
 set(PHONY_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/_phony_")
 set_source_files_properties("${PHONY_OUTPUT}" PROPERTIES SYMBOLIC TRUE)
+if(NOT BINARY_NAME STREQUAL "SnowyClinicalTraining")
+  set(check_entry "lib/main.dart")
+  foreach(setting IN LISTS FLUTTER_TOOL_ENVIRONMENT)
+    if(setting MATCHES "^FLUTTER_TARGET=(.*)$")
+      set(check_entry "${CMAKE_MATCH_1}")
+    endif()
+  endforeach()
+  add_custom_target(check_clinical_boundary
+    COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File
+      "${CMAKE_CURRENT_SOURCE_DIR}/../check_training_boundary.ps1"
+      -Root "${CMAKE_CURRENT_SOURCE_DIR}/../.." -Entry "${check_entry}"
+    VERBATIM)
+endif()
 add_custom_command(
   OUTPUT ${FLUTTER_LIBRARY} ${FLUTTER_LIBRARY_HEADERS}
     ${CPP_WRAPPER_SOURCES_CORE} ${CPP_WRAPPER_SOURCES_PLUGIN}
@@ -107,3 +120,6 @@ add_custom_target(flutter_assemble DEPENDS
   ${CPP_WRAPPER_SOURCES_PLUGIN}
   ${CPP_WRAPPER_SOURCES_APP}
 )
+if(TARGET check_clinical_boundary)
+  add_dependencies(flutter_assemble check_clinical_boundary)
+endif()
