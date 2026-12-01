@@ -122,7 +122,7 @@ class DashboardScreen extends StatelessWidget {
                           children: [
                             SizedBox(
                               width: width,
-                              child: _StatCard(
+                              child: DashboardStatCard(
                                 title: 'المواعيد المحفوظة',
                                 value:
                                     dashboard.status == LoadStatus.success ||
@@ -136,7 +136,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             SizedBox(
                               width: width,
-                              child: _StatCard(
+                              child: DashboardStatCard(
                                 title: 'إجمالي المرضى',
                                 value: '${patients.patients.length}',
                                 note: 'ملفات على الجهاز الحالي',
@@ -146,7 +146,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             SizedBox(
                               width: width,
-                              child: const _StatCard(
+                              child: const DashboardStatCard(
                                 title: 'تحصيلات اليوم',
                                 value: '—',
                                 note: 'عرض تجريبي — غير مفعّل',
@@ -156,7 +156,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             SizedBox(
                               width: width,
-                              child: const _StatCard(
+                              child: const DashboardStatCard(
                                 title: 'تنبيه مخزون',
                                 value: '—',
                                 note: 'عرض تجريبي — غير مفعّل',
@@ -208,8 +208,8 @@ class DashboardScreen extends StatelessWidget {
   );
 }
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({
+class DashboardStatCard extends StatelessWidget {
+  const DashboardStatCard({
     required this.title,
     required this.value,
     required this.note,

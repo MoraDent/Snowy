@@ -6,6 +6,7 @@ import 'package:snowy_clinic/data/local_database.dart';
 import 'package:snowy_clinic/features/scheduling/appointment_actions.dart';
 import 'clinical_store.dart';
 import 'finance_screen.dart';
+import 'dashboard.dart';
 import 'visit_screen.dart';
 
 Future<void> main() async {
@@ -53,6 +54,8 @@ Widget clinicalTrainingApp(LocalDatabase installation) {
         ),
         Expanded(
           child: AppointmentActions(
+            dashboardBuilder: (session, english) =>
+                TrainingDashboard(store, session, english),
             managerBuilder: (session, english) =>
                 TrainingFinanceScreen(store, session, english),
             buildAction: (session, item, english) {

@@ -8,6 +8,7 @@ import 'package:snowy_clinic/features/training/domain/training_session.dart';
 
 part 'treatment_repository.dart';
 part 'finance_repository.dart';
+part 'dashboard_repository.dart';
 
 enum VisitAction {
   open,

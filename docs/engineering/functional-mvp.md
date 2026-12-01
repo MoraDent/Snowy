@@ -10,6 +10,10 @@ The clinical sidecar upgrades from version 1 to 2. The patient database schema s
 
 ## Windows clinical training edition
 
+### Branch dashboard
+
+In the isolated training workspace, use the dashboard icon as Reception or the assigned clinician. Reception sees today's appointments and registrations and the arrived queue. The clinician sees assigned appointments, waiting patients, active encounters, today's completions and pending treatment items. Starting a visit removes it from the dashboard waiting count. The financial manager sees net collections for the current local day and outstanding amounts per currency inside confirmed finance access. Search-only employees receive no dashboard access.
+
 ### Financial manager in the isolated training runner
 
 Select the synthetic financial manager in the same branch and explicitly confirm training finance access. A completed treatment appears under procedures ready to invoice. Enter the actual price or select a saved procedure price before creating the invoice. Enter a payment and check the remaining amount. In the transaction history, select a payment to print its receipt or record a referenced refund. Discounts, downward charge corrections and refunds require a reason and a separate confirmation. Charge, payment and adjustment entries retain their original amounts. Branch currency settings apply to new entries. Ledger totals remain separated by currency.

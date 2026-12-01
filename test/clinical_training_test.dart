@@ -80,6 +80,41 @@ void main() {
     await patients.close();
     await dir.delete(recursive: true);
   });
+  test(
+    'branch dashboard uses actual arrivals and encounters with role-specific counts',
+    () async {
+      final desk = session('reception');
+      final scheduled = DateTime(2040, 1, 2);
+      final before = await clinical.activitySummary(desk, day: scheduled);
+      expect(before, {'appointments': 1, 'waiting': 1, 'registered': 0});
+      expect((await clinical.activitySummary(desk))['registered'], 1);
+      await clinical.openVisit(grant(VisitAction.open));
+      final active = await clinical.activitySummary(doctor, day: scheduled);
+      expect(active, {
+        'appointments': 1,
+        'waiting': 0,
+        'active': 1,
+        'completed': 0,
+        'pending': 0,
+      });
+      await expectLater(
+        clinical.activitySummary(session('observer')),
+        throwsStateError,
+      );
+      await expectLater(
+        clinical.activitySummary(
+          session('reception', selected: 'training-branch-b'),
+        ),
+        throwsStateError,
+      );
+      await clinical.writeVisit(grant(VisitAction.complete), 0, {
+        NoteField.complaint: 'synthetic',
+        NoteField.exam: 'synthetic',
+        NoteField.diagnosis: 'synthetic',
+      }, complete: true);
+      expect((await clinical.activitySummary(doctor))['completed'], 1);
+    },
+  );
   test('v1 encounter and audit survive the treatment-plan migration', () async {
     final db = await databaseFactoryFfi.openDatabase(
       '${dir.path}/synthetic-visits.sqlite',

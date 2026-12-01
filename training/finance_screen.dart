@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snowy_clinic/features/dashboard/dashboard_screen.dart';
 import 'package:snowy_clinic/features/training/domain/training_session.dart';
 import 'package:uuid/uuid.dart';
 
@@ -271,8 +272,30 @@ class _LedgerFormState extends State<_LedgerForm> {
           child: Text(t('إغلاق المالية', 'Lock finance')),
         ),
         for (final key in {currency, ...totals.keys, ...outstanding.keys})
-          Text(
-            '${t("صافي التحصيل اليوم", "Net collections today")} ${amountText(totals[key] ?? 0)} · ${t("الرصيد المستحق", "Outstanding")} ${amountText(outstanding[key] ?? 0)} $key',
+          Wrap(
+            spacing: 12,
+            children: [
+              for (final stat in [
+                (
+                  t('صافي التحصيل اليوم', 'Net collections today'),
+                  totals[key] ?? 0,
+                ),
+                (
+                  t('الرصيد المستحق', 'Outstanding balance'),
+                  outstanding[key] ?? 0,
+                ),
+              ])
+                SizedBox(
+                  width: 220,
+                  child: DashboardStatCard(
+                    title: stat.$1,
+                    value: '${amountText(stat.$2)} $key',
+                    note: t('الفرع الحالي', 'Current branch'),
+                    icon: Icons.account_balance_wallet_outlined,
+                    color: Theme.of(context).colorScheme.secondaryContainer,
+                  ),
+                ),
+            ],
           ),
         DropdownButton<String>(
           value: currency,

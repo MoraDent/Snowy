@@ -8,11 +8,13 @@ class AppointmentActions extends InheritedWidget {
   const AppointmentActions({
     required this.buildAction,
     this.managerBuilder,
+    this.dashboardBuilder,
     required super.child,
     super.key,
   });
   final Widget Function(TrainingSession, AgendaItem, bool english) buildAction;
   final Widget Function(TrainingSession, bool english)? managerBuilder;
+  final Widget Function(TrainingSession, bool english)? dashboardBuilder;
 
   static AppointmentActions? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppointmentActions>();
@@ -20,5 +22,6 @@ class AppointmentActions extends InheritedWidget {
   @override
   bool updateShouldNotify(AppointmentActions oldWidget) =>
       buildAction != oldWidget.buildAction ||
-      managerBuilder != oldWidget.managerBuilder;
+      managerBuilder != oldWidget.managerBuilder ||
+      dashboardBuilder != oldWidget.dashboardBuilder;
 }

@@ -462,6 +462,30 @@ class TrainingApplicationWorkspaceState
                   onPressed: widget.onLanguage,
                   icon: const Icon(Icons.language_outlined),
                 ),
+                if (!widget.suspended &&
+                    _selected != null &&
+                    widget.use.profile != DailyTrainingProfile.search &&
+                    AppointmentActions.of(context)?.dashboardBuilder != null)
+                  IconButton(
+                    icon: const Icon(Icons.dashboard_outlined),
+                    tooltip: _t('لوحة المتابعة', 'Dashboard'),
+                    onPressed: () async {
+                      final buildDashboard = AppointmentActions.of(
+                        context,
+                      )?.dashboardBuilder;
+                      if (buildDashboard == null ||
+                          !await confirmExit() ||
+                          !mounted ||
+                          widget.suspended)
+                        return;
+                      await _navigator.currentState?.push<void>(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              buildDashboard(widget.use.scope, widget.english),
+                        ),
+                      );
+                    },
+                  ),
                 IconButton(
                   key: const Key('workspace-theme'),
                   tooltip: dark
