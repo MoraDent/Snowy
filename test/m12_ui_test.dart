@@ -44,6 +44,23 @@ void viewport(WidgetTester tester, double width, double scale) {
 }
 
 void main() {
+  testWidgets('a recovered held request permits a separate new registration', (
+    tester,
+  ) async {
+    viewport(tester, 1100, 1);
+    final repo = RegistrationFake();
+    repo.saved.add(repo.value(id: 'held-original'));
+    await tester.pumpWidget(host(repo));
+    await tester.pumpAndSettle();
+    expect(find.byType(PatientForm), findsNothing);
+    expect(find.text('بدء تسجيل مريض آخر'), findsOneWidget);
+    await tapText(tester, 'بدء تسجيل مريض آخر');
+    await tapText(tester, 'أدلة مستقلة صناعية — سجل جديد');
+    await tapText(tester, 'حفظ');
+    expect(repo.saved.first.status, 'held');
+    expect(repo.saved.last.status, 'committed');
+    expect(repo.saved.last.id, isNot(repo.saved.first.id));
+  });
   for (final width in [390.0, 699.0, 700.0, 849.0, 850.0, 1100.0]) {
     for (final scale in [1.0, 2.0]) {
       testWidgets(

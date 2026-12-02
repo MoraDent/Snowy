@@ -1,5 +1,19 @@
 # Functional MVP v0.1
 
+## Manual acceptance failure — Windows v0.1
+
+The owner rejected acceptance of registration, saving and booking in the delivered `mvp-v01-closure` bundle. The tested original Dart payload SHA-256 was `01703FC4BE93CB0799113F6E50238D8210F9DCA9C5802F4AFEFD27ED29CC8077`. Its program files and the user's training databases were preserved.
+
+Using the original executable and an empty isolated training directory, Reception entered a synthetic name in the normal form and selected Save. SQLite retained a held registration request with reason `evidence_unavailable`. The patient had no file number and could not be selected for booking. On reopening Registration, recovery selected the held request and the form offered no way to begin an independent registration. In a compatible existing synthetic installation, Reception selected an existing patient through search and successfully saved a new doctor appointment through the rendered date, time and booking controls. The original missing-doctor validation incorrectly asked only for branch, date and time. The existing authorization matrix denies rescheduling in daily employee sessions.
+
+The earlier 306 tests and seven-process verification exercised evidence-bound inputs and submitted some actions through feature Cubits. Those checks did not establish acceptance of manually entered patient identities or daily rescheduling. User acceptance remains open.
+
+The corrective Windows bundle is `build/clinical-training/ct-da8efe9e/SnowyClinicalTraining.exe`, Dart payload SHA-256 `6BD8E7B3CCBB219823433576FD3866E9A4C98A89293F391B21C6247B8C142068`. A held or committed registration now permits an explicit separate registration with a new operation ID. Uncertain submissions still require reconciliation. A missing booking field now identifies the actual required selection. Flutter Analyze reported no issues and all 308 tests passed.
+
+On both a fresh installation and a compatible training database carrying the original held request, the packaged app's mouse and keyboard controls were used to select the independent synthetic scenario, save file SN-1005, search, open the card, book the doctor, open the appointment in Agenda and record arrival. After the process exited, the new doctor session displayed the same patient in the waiting queue. Read-only checks found one committed registration and the arrived booking on both installations, with the original held request preserved on the existing database. The installed user's training database was inspected read-only for aggregate status and schema only. Free-entry registration and reception rescheduling remain open acceptance conditions.
+
+[Original held request](evidence/uat-registration-booking/after-save.png) · [Recovered request](evidence/uat-registration-booking/held-recovery.png) · [Registration saved](evidence/uat-registration-booking/registered.png) · [Booking validation](evidence/uat-registration-booking/doctor-validation.png) · [Booking saved](evidence/uat-registration-booking/booked.png) · [Doctor queue after restart](evidence/uat-registration-booking/restarted-doctor.png)
+
 ## Integrated Windows training release
 
 The local review bundle is `build/clinical-training/mvp-v01-closure/SnowyClinicalTraining.exe`. Keep the executable with its DLLs and data directory. The packaged application was launched with a synthetic Windows profile. Using its rendered controls, the reviewer selected the primary branch and financial manager, opened the financial workspace, created a backup and restored it to a fresh verification directory.

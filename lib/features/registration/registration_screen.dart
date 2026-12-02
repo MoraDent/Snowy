@@ -533,6 +533,34 @@ class _RegistrationContentState extends State<_RegistrationContent> {
                                 'Operation saved. Patient creation is on hold pending review and evidence.',
                               ),
                       ),
+                      if (state.current!.reason == 'evidence_unavailable')
+                        Text(
+                          _t(
+                            'مفيش رقم ملف للمريض، فالحجز مش متاح. لتجربة التسجيل المعتمد، ابدأ تسجيل مريض آخر واختار «أدلة مستقلة صناعية» وسيب بيانات السيناريو زي ما هي.',
+                            'No patient file was created, so booking is unavailable. Start another registration and select the independent synthetic evidence scenario with its supplied details.',
+                          ),
+                        ),
+                      if (widget.repository.canRegister &&
+                          state.phase == RegistrationPhase.ready &&
+                          const {
+                            'committed',
+                            'held',
+                          }.contains(state.current!.status))
+                        OutlinedButton(
+                          onPressed: () {
+                            setState(() {
+                              _dirty = false;
+                              _fixture = null;
+                            });
+                            context.read<RegistrationCubit>().startAnother();
+                          },
+                          child: Text(
+                            _t(
+                              'بدء تسجيل مريض آخر',
+                              'Start another patient registration',
+                            ),
+                          ),
+                        ),
                     ],
                     const SizedBox(height: 20),
                     Text(

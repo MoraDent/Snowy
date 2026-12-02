@@ -166,6 +166,23 @@ class RegistrationCubit extends Cubit<RegistrationState> {
     }
   }
 
+  void startAnother() {
+    if (_busy ||
+        !repository.canRegister ||
+        state.phase != RegistrationPhase.ready ||
+        !const {'committed', 'held'}.contains(state.current?.status))
+      return;
+    _operationId = null;
+    _pendingInput = null;
+    _evidence = null;
+    emit(
+      RegistrationState(
+        phase: RegistrationPhase.ready,
+        operations: state.operations,
+      ),
+    );
+  }
+
   Future<void> submit(PatientInput input, String evidence) async {
     if (_busy ||
         state.phase == RegistrationPhase.unknown ||

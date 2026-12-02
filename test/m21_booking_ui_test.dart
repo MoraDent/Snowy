@@ -55,6 +55,13 @@ class BookingFake implements AppointmentRepository {
       rows.firstOrNull;
 }
 
+class DoctorBookingFake extends BookingFake implements DoctorSelectionSource {
+  @override
+  Future<List<BookingDoctor>> doctorsForBooking() async => [
+    const BookingDoctor('doctor-a', 'طبيب التدريب'),
+  ];
+}
+
 Widget bookingHost(BookingFake repo, {double scale = 1}) => MaterialApp(
   theme: buildSnowyTheme(),
   locale: const Locale('ar'),
@@ -67,6 +74,21 @@ Widget bookingHost(BookingFake repo, {double scale = 1}) => MaterialApp(
   home: AppointmentScreen(repository: repo, reference: 'SN-1005'),
 );
 void main() {
+  testWidgets('booking validation names the unselected doctor', (tester) async {
+    final repo = DoctorBookingFake();
+    await tester.pumpWidget(bookingHost(repo));
+    await tester.pumpAndSettle();
+    final save = find.byKey(const Key('booking-save'));
+    await tester.scrollUntilVisible(
+      save,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('اختار طبيب الموعد'), findsOneWidget);
+    expect(repo.writes, 0);
+  });
   for (final width in [390.0, 699.0, 700.0, 849.0, 850.0, 1100.0]) {
     for (final scale in [1.0, 2.0]) {
       testWidgets('training booking layout $width scale $scale', (

@@ -250,13 +250,27 @@ class _BookingFormState extends State<_BookingForm> {
                               _time == null ||
                               widget.repository is DoctorSelectionSource &&
                                   _doctor == null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'اختار الفرع والتاريخ ووقت البداية',
-                                ),
-                              ),
-                            );
+                            final english =
+                                Localizations.localeOf(context).languageCode ==
+                                'en';
+                            final missing = [
+                              if (widget.repository is DoctorSelectionSource &&
+                                  _doctor == null)
+                                english
+                                    ? 'the appointment doctor'
+                                    : 'طبيب الموعد',
+                              if (!_branch) english ? 'the branch' : 'الفرع',
+                              if (_day == null)
+                                english ? 'the date' : 'التاريخ',
+                              if (_time == null)
+                                english ? 'the start time' : 'وقت البداية',
+                            ];
+                            final message = english
+                                ? 'Select ${missing.join(', ')}.'
+                                : 'اختار ${missing.join(' و')}';
+                            ScaffoldMessenger.of(
+                              context,
+                            ).showSnackBar(SnackBar(content: Text(message)));
                             return;
                           }
                           context.read<AppointmentCubit>().submit(
