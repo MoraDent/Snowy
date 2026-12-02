@@ -9,6 +9,7 @@ import 'package:snowy_clinic/features/training/domain/training_session.dart';
 part 'treatment_repository.dart';
 part 'finance_repository.dart';
 part 'dashboard_repository.dart';
+part 'administrative_closure.dart';
 
 enum VisitAction {
   open,
@@ -116,10 +117,11 @@ class ClinicalTrainingStore {
     return factory.openDatabase(
       p.join(p.dirname(installation.path!), 'synthetic-visits.sqlite'),
       options: OpenDatabaseOptions(
-        version: 3,
+        version: 4,
         onUpgrade: (db, old, _) async {
           if (old == 1) await _createPlanTables(db);
           if (old < 3) await _createFinanceTables(db);
+          if (old < 4) await _createClosureTable(db);
         },
         onConfigure: (db) => db.execute('PRAGMA foreign_keys=ON'),
         onCreate: (db, _) async {
@@ -136,6 +138,7 @@ class ClinicalTrainingStore {
           );
           await _createPlanTables(db);
           await _createFinanceTables(db);
+          await _createClosureTable(db);
         },
       ),
     );

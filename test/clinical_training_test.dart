@@ -236,6 +236,106 @@ void main() {
     },
     skip: !Platform.isWindows,
   );
+  test(
+    'reception closes a completed visit once while a balance is outstanding',
+    () async {
+      final desk = session('reception'),
+          manager = session(TrainingLedger.manager);
+      Future<AdministrativeState> close(TrainingSession s) =>
+          clinical.closeAdministratively(s, branch, 'book', ref);
+      await clinical.openVisit(grant(VisitAction.open));
+      await expectLater(close(desk), throwsStateError);
+      for (final c in [
+        const TreatmentCommand(
+          'plan',
+          VisitAction.createPlan,
+          'plan',
+          label: 'Training',
+        ),
+        const TreatmentCommand(
+          'add',
+          VisitAction.addItem,
+          'plan',
+          item: 'item',
+          label: 'Training procedure',
+        ),
+        const TreatmentCommand(
+          'done',
+          VisitAction.progressItem,
+          'plan',
+          item: 'item',
+          status: 'completed',
+        ),
+      ]) {
+        await clinical.applyTreatment(grant(c.action), c);
+      }
+      await clinical.ledger(
+        clinical.ledgerGrant(
+          manager,
+          const LedgerCommand(
+            LedgerAction.invoice,
+            id: 'bill',
+            item: 'item',
+            amount: 7500,
+          ),
+        ),
+      );
+      // Reopen the previous synthetic sidecar with an outstanding invoice.
+      await clinical.close();
+      final legacy = await databaseFactoryFfi.openDatabase(
+        '${dir.path}/synthetic-visits.sqlite',
+      );
+      try {
+        await legacy.transaction((tx) async {
+          await tx.execute('DROP TABLE administrative_closures');
+          await tx.execute('PRAGMA user_version=3');
+        });
+      } finally {
+        await legacy.close();
+      }
+      await clinical.writeVisit(grant(VisitAction.complete), 0, {
+        NoteField.complaint: 'synthetic',
+        NoteField.exam: 'synthetic',
+        NoteField.diagnosis: 'synthetic',
+      }, complete: true);
+      await expectLater(close(doctor), throwsStateError);
+      await expectLater(close(manager), throwsStateError);
+      await expectLater(
+        close(session('reception', selected: 'training-branch-b')),
+        throwsStateError,
+      );
+      expect(
+        await clinical.administrativeState(desk, branch, 'book', ref),
+        AdministrativeState.ready,
+      );
+      expect(await Future.wait([close(desk), close(desk)]), [
+        AdministrativeState.closed,
+        AdministrativeState.closed,
+      ]);
+      await clinical.close();
+      expect(
+        await clinical.administrativeState(desk, branch, 'book', ref),
+        AdministrativeState.closed,
+      );
+      final balances = await clinical.ledger(
+        clinical.ledgerGrant(manager, const LedgerCommand(LedgerAction.read)),
+      );
+      expect(balances['accounts']!.single['balance'], 7500);
+      final db = await databaseFactoryFfi.openDatabase(
+        '${dir.path}/synthetic-visits.sqlite',
+      );
+      expect(
+        (await db.query('administrative_closures')).single['employee'],
+        'reception',
+      );
+      expect(
+        (await clinical.history(
+          grant(VisitAction.history),
+        )).single['completed'],
+        isNotNull,
+      );
+    },
+  );
   test('v1 encounter and audit survive the treatment-plan migration', () async {
     final db = await databaseFactoryFfi.openDatabase(
       '${dir.path}/synthetic-visits.sqlite',
@@ -288,7 +388,7 @@ void main() {
       '${dir.path}/synthetic-visits.sqlite',
     );
     try {
-      expect(await migrated.getVersion(), 3);
+      expect(await migrated.getVersion(), 4);
       expect(
         await migrated.query('events', where: 'action=?', whereArgs: ['saved']),
         hasLength(1),
@@ -333,6 +433,7 @@ void main() {
       // Reconstruct the previous sidecar schema only in this isolated fixture.
       await prior.transaction((tx) async {
         for (final table in [
+          'administrative_closures',
           'ledger',
           'invoices',
           'prices',

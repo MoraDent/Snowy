@@ -5,6 +5,7 @@ import 'package:snowy_clinic/app.dart';
 import 'package:snowy_clinic/data/local_database.dart';
 import 'package:snowy_clinic/features/scheduling/appointment_actions.dart';
 import 'clinical_store.dart';
+import 'closure_control.dart';
 import 'finance_screen.dart';
 import 'dashboard.dart';
 import 'visit_screen.dart';
@@ -59,6 +60,8 @@ Widget clinicalTrainingApp(LocalDatabase installation) {
             managerBuilder: (session, english) =>
                 TrainingFinanceScreen(store, session, english),
             buildAction: (session, item, english) {
+              if (session.actorId == 'reception' && item.status == 'arrived')
+                return ClosureControl(store, session, item, english);
               if (session.actorId != ClinicalTrainingStore.employee ||
                   item.doctorId != ClinicalTrainingStore.doctor ||
                   item.status != 'arrived')

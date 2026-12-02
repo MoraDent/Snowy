@@ -198,7 +198,16 @@ class TrainingArchives {
         p.join(dir.path, clinical),
       ]);
       await db.execute('ATTACH DATABASE ? AS usage', [p.join(dir.path, usage)]);
-      for (final (name, version) in [('main', 6), ('visit', 3), ('usage', 1)]) {
+      final clinicalVersion = (await db.rawQuery(
+        'PRAGMA visit.user_version',
+      )).single.values.single;
+      if (clinicalVersion != 3 && clinicalVersion != 4)
+        throw StateError('Unsupported clinical snapshot version');
+      for (final (name, version) in [
+        ('main', 6),
+        ('visit', clinicalVersion),
+        ('usage', 1),
+      ]) {
         if ((await db.rawQuery(
                   'PRAGMA $name.user_version',
                 )).single.values.single !=
@@ -230,6 +239,8 @@ class TrainingArchives {
            WHERE e.patient!=f.patient OR e.branch!=f.branch OR e.organization!=f.org OR i.status!='completed' OR (SELECT COUNT(*) FROM visit.ledger l WHERE l.item=f.item AND l.action='invoice' AND l.amount=f.amount)!=1''',
         '''SELECT l.id FROM visit.ledger l JOIN visit.invoices f ON f.item=l.item WHERE l.branch!=f.branch OR l.org!=f.org OR l.currency!=f.currency''',
         '''SELECT u.event_id FROM usage.training_usage_events u LEFT JOIN branches b ON b.id=u.branch_id AND b.organization_id=u.organization_id WHERE b.id IS NULL''',
+        if (clinicalVersion == 4)
+          """SELECT a.booking FROM visit.administrative_closures a JOIN visit.encounters e ON e.booking=a.booking WHERE e.completed IS NULL OR a.employee!='reception'""",
       ]) {
         if ((await db.rawQuery('$sql LIMIT 1')).isNotEmpty)
           throw StateError('Broken training snapshot relationship');

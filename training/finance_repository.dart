@@ -118,6 +118,14 @@ extension TrainingLedger on ClinicalTrainingStore {
     )).isEmpty) {
       throw StateError('Synthetic installation required');
     }
+    final references = {
+      for (final row in await source.rawQuery(
+        '''SELECT DISTINCT b.patient_id,b.patient_reference FROM training_bookings b
+      JOIN synthetic_patients p ON p.patient_id=b.patient_id WHERE b.organization_id=? AND b.branch_id=?''',
+        scope,
+      ))
+        row['patient_id']: row['patient_reference'],
+    };
     final db = await (_opening ??= _open());
     final result = await db.transaction((tx) async {
       _checkLedger(g);
@@ -266,6 +274,12 @@ extension TrainingLedger on ClinicalTrainingStore {
         ),
       };
       _checkLedger(g);
+      for (final key in ['ready', 'accounts']) {
+        snapshot[key] = [
+          for (final row in snapshot[key]!)
+            {...row, 'patient': references[row['patient']] as String},
+        ];
+      }
       return snapshot;
     });
     _checkLedger(g);

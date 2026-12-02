@@ -1,12 +1,28 @@
 # Functional MVP v0.1
 
+## Integrated Windows training release
+
+The local review bundle is `build/clinical-training/mvp-v01-closure/SnowyClinicalTraining.exe`. Keep the executable with its DLLs and data directory. The packaged application was launched with a synthetic Windows profile. Using its rendered controls, the reviewer selected the primary branch and financial manager, opened the financial workspace, created a backup and restored it to a fresh verification directory.
+
+Flutter Analyze reported no issues across lib, training and test. All 306 Flutter tests passed in the final full run with two concurrent workers. An earlier run during the Windows build timed out in the process-based normal-runner isolation test. The focused suite and the final full run passed without changing its timeout or assertions.
+
+Seven separate instrumented Windows Release processes using the same application composition verified registration, booking, arrival, clinical draft and FDI entry, treatment completion, invoicing, payment, clinical completion, reception closure, dashboard totals, restart and backup/restore. The probe used rendered controls and feature Cubits. The fixture for file SN-1005 estimated EGP 180, invoiced EGP 200 and collected EGP 75 followed by EGP 125. A read-only SQLite comparison found the same completed visit, administrative closure, completed procedure, EGP 200 invoiced and EGP 200 paid in the live fixture and the isolated restore. Both clinical databases passed integrity and foreign-key checks.
+
+[Employee selection](evidence/functional-mvp-v01/acceptance-profiles.png) · [Packaged finance workspace](evidence/functional-mvp-v01/acceptance-ledger.png) · [Backup confirmation](evidence/functional-mvp-v01/acceptance-confirm.png) · [Treatment plan](evidence/functional-mvp-v01/training-treatment-plan.png) · [Partial payment](evidence/functional-mvp-v01/training-partial-payment.png) · [Administrative closure](evidence/functional-mvp-v01/training-administrative-closure.png) · [Clinical dashboard](evidence/functional-mvp-v01/training-clinical-dashboard.png)
+
+## Reception administrative closure
+
+After the doctor completes an encounter, Reception can open the arrived appointment in the same training branch and select **Close visit administratively**. The receipt of this action is one immutable SQLite row keyed by appointment, with the employee and UTC timestamp. Repeated submissions return the existing closure. The operation does not read or change balances, change the appointment status or modify the clinical record. A balance can remain outstanding after closure.
+
+The isolated clinical sidecar migrates from version 3 to 4 by adding the closure table and its immutability triggers. The patient database stays at version 6. The restore verifier accepts clinical snapshots at versions 3 and 4 and checks that each version 4 closure refers to a completed encounter.
+
 ## Treatment plans in the Windows clinical training edition
 
 Treatment checkpoint `541e5c4`: Flutter Analyze found no issues, all 301 tests passed, and the packaged Release process created its SQLite database under an isolated temporary Windows profile.
 
 In an open visit, the assigned training clinician can create multiple patient plans, add a procedure with an optional tooth and surface, record an estimated cost, and mark the procedure ongoing, completed or cancelled. A completed tooth procedure also appends a performed entry to the encounter chart. Plans carry forward across visits for the same patient, doctor, organization and branch. Estimates use integer minor units and do not create invoices.
 
-The clinical sidecar upgrades from version 1 to 2. The patient database schema stays at its existing version. Six clinical repository and isolation checks passed, including a version 1 upgrade retaining a saved encounter and audit event, foreign-key verification, reopening multiple plans, and retrying a completion without duplicating the chart entry. The Windows x64 training Release built successfully. Interactive acceptance of this addition is pending.
+The treatment checkpoint upgraded the clinical sidecar from version 1 to 2. Six focused checks passed, covering preservation of the encounter and audit event, foreign keys, reopening multiple plans, and retrying a completion without duplicating the chart entry. The integrated release evidence above covers the subsequent clinical and financial workflow.
 
 ## Windows clinical training edition
 
@@ -35,7 +51,7 @@ Build the isolated application with `tool/build-clinical-training.ps1`. The scri
 
 The training-only source lives outside `lib`. The normal Windows runner checks Dart source dependencies during its build. The ordinary app provides no clinical action or runtime provider selector. The simulation checks the employee session, revision, operation, branch, institution, installation, patient reference and booking against the persisted assigned-doctor arrival. Grants expire and are single use. The SQLite sidecar has its own v1 schema; the patient schema stays at v6. The booking key prevents duplicate encounters and revision checks prevent stale saves. Visit changes and their audit events commit in one transaction.
 
-The simulation does not establish a doctor's verified identity. The production PIN, authority, provider acceptance and production patient-data gates remain open. The waiting list still reflects appointment arrival; it does not represent clinical discharge. The chart records individual findings and procedures; patient-level treatment plans and financial settlement are separate future slices.
+The simulation does not establish a doctor's verified identity. The production PIN, authority, provider acceptance and production patient-data gates remain open. The Agenda arrival list retains arrived appointments for re-entry. The dashboard waiting count excludes appointments with a started encounter. Physical receipt printing and Android and Toshiba hardware verification remain open for this release.
 
 ### Verification on Windows x64
 

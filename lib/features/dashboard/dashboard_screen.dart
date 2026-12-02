@@ -246,9 +246,9 @@ class DashboardStatCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF687A77),
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -257,16 +257,19 @@ class DashboardStatCard extends StatelessWidget {
             const SizedBox(height: 15),
             Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 23,
                 fontWeight: FontWeight.w800,
-                color: SnowyColors.ink,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 3),
             Text(
               note,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF7E8D8A)),
+              style: TextStyle(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
