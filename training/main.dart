@@ -83,7 +83,10 @@ Widget clinicalTrainingApp(LocalDatabase installation) {
                 ),
               );
             },
-            child: SnowyApp(trainingStore: installation),
+            child: SnowyApp(
+              trainingStore: installation,
+              isolatedReception: true,
+            ),
           ),
         ),
       ],

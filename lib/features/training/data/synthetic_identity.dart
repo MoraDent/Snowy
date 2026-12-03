@@ -51,10 +51,13 @@ Future<({bool resolved, String? operationId})> resolvedSyntheticIdentity(
       whereArgs: [operationId],
     );
     resolved =
-        operation['policy_version'] == trainingEvidencePolicyVersion &&
-        fixture != null &&
-        fixture.sufficient &&
-        !fixture.highRisk &&
+        ((operation['policy_version'] == manualSyntheticPolicy &&
+                operation['evidence_case'] == manualSyntheticCase &&
+                reviews.isEmpty) ||
+            (operation['policy_version'] == trainingEvidencePolicyVersion &&
+                fixture != null &&
+                fixture.sufficient &&
+                !fixture.highRisk)) &&
         origin.isNotEmpty &&
         bound.isNotEmpty &&
         (reviews.isEmpty ||

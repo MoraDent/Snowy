@@ -23,11 +23,23 @@ class SqliteRegistrationRepository
     this.actorId = 'reception',
     TrainingSession? session,
     this.allowAuditRead = true,
+    this.isolatedReception = false,
   }) : trainingSession = session ?? TrainingSession(actorId);
   @override
   final TrainingSession trainingSession;
   final LocalDatabase store;
   final bool allowAuditRead;
+  final bool isolatedReception;
+  bool get _manualAllowed =>
+      isolatedReception &&
+      canRegister &&
+      store.syntheticTraining &&
+      trainingSession.dailyScope != null;
+  bool _ordinaryInput(PatientInput input) => !TrainingEvidenceFixture.cases.any(
+    (f) =>
+        (!f.sufficient || f.highRisk) &&
+        f.input.fullName.trim() == input.fullName.trim(),
+  );
   @override
   final String actorId;
   static const organization = TrainingSession.trainingOrganization,
@@ -317,6 +329,8 @@ class SqliteRegistrationRepository
     final epoch = trainingSession.revision;
     final db = await _access('create');
     input.validate();
+    if (evidenceCase == manualSyntheticCase && !_manualAllowed)
+      throw const RegistrationFailure('training_access_denied');
     if (operationId.isEmpty ||
         operationId.length > 100 ||
         evidenceCase.length > 100)
@@ -365,8 +379,10 @@ class SqliteRegistrationRepository
       }
       final candidates = await _matches(txn, input);
       final evidence = TrainingEvidenceFixture.resolve(evidenceCase, input);
-      final eligible =
-          evidence != null && evidence.sufficient && !evidence.highRisk;
+      final manual = evidenceCase == manualSyntheticCase;
+      final eligible = manual
+          ? _ordinaryInput(input)
+          : evidence != null && evidence.sufficient && !evidence.highRisk;
       final held = candidates.isNotEmpty || !eligible;
       await txn.insert('registration_operations', {
         'id': operationId,
@@ -375,7 +391,9 @@ class SqliteRegistrationRepository
         'branch_id': branch,
         'input_json': encodeRegistration(input),
         'evidence_case': evidenceCase,
-        'policy_version': trainingEvidencePolicyVersion,
+        'policy_version': manual
+            ? manualSyntheticPolicy
+            : trainingEvidencePolicyVersion,
         'status': held ? 'held' : 'ready',
         'created_at': _now,
         'updated_at': _now,
@@ -398,7 +416,7 @@ class SqliteRegistrationRepository
       await _audit(
         txn,
         held ? 'registration_held' : 'registration_prepared',
-        'synthetic_only',
+        manual ? manualSyntheticCase : 'synthetic_only',
         operation: operationId,
       );
       await _validate(txn, canReview ? 'review' : 'create');
@@ -420,6 +438,9 @@ class SqliteRegistrationRepository
 
       await _validate(txn, 'create');
       final op = await _operation(txn, operationId, owner: true);
+      final manual = op['evidence_case'] == manualSyntheticCase;
+      if (manual && !_manualAllowed)
+        throw const RegistrationFailure('training_access_denied');
       if (op['status'] == 'committed') return checked(op);
       final input = decodeRegistration(op['input_json'] as String);
       final evidence = TrainingEvidenceFixture.resolve(
@@ -433,11 +454,14 @@ class SqliteRegistrationRepository
         whereArgs: [operationId],
       );
       final review = requests.firstOrNull;
-      final eligible =
-          evidence != null &&
-          evidence.sufficient &&
-          !evidence.highRisk &&
-          op['policy_version'] == trainingEvidencePolicyVersion;
+      final eligible = manual
+          ? op['policy_version'] == manualSyntheticPolicy &&
+                _ordinaryInput(input) &&
+                review == null
+          : evidence != null &&
+                evidence.sufficient &&
+                !evidence.highRisk &&
+                op['policy_version'] == trainingEvidencePolicyVersion;
       final sameCandidates =
           review != null &&
           review['candidate_refs_json'] == _references(candidates);

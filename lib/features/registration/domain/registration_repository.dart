@@ -6,6 +6,9 @@ export '../../training/domain/training_repository.dart';
 
 const trainingEvidencePolicyVersion = 'synthetic-fixtures-v1';
 
+const manualSyntheticCase = 'manual-synthetic-confirmed';
+const manualSyntheticPolicy = 'manual-synthetic-v1';
+
 enum ReviewDecision { reviewed, rejected, escalated }
 
 enum ReviewReason {

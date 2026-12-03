@@ -14,8 +14,10 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     this.store,
     this.trainingSession, {
     SchedulingGrants? grants,
+    this.isolatedReception = false,
   }) : grants = grants ?? SchedulingGrants();
   final LocalDatabase store;
+  final bool isolatedReception;
   @override
   final TrainingSession trainingSession;
   @override
@@ -44,7 +46,9 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
   void _requireScope(String branch, String action, int epoch) {
     final denial = TrainingAuthorization.evaluate(
       session: trainingSession,
-      operation: TrainingOperation.scheduling(action),
+      operation: isolatedReception && action == 'reschedule'
+          ? TrainingOperation.rescheduleBookedTraining
+          : TrainingOperation.scheduling(action),
       actorId: grants.actorId,
       organizationId: TrainingSession.trainingOrganization,
       branchId: branch,

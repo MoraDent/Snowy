@@ -187,11 +187,13 @@ class RegistrationActions extends StatelessWidget {
 class RegistrationScreen extends StatelessWidget {
   const RegistrationScreen({
     required this.repository,
+    this.manualSynthetic = false,
     this.dailyTraining = false,
     this.inWorkspace = false,
     super.key,
   });
   final RegistrationRepository repository;
+  final bool manualSynthetic;
   final bool dailyTraining;
   final bool inWorkspace;
   @override
@@ -199,6 +201,7 @@ class RegistrationScreen extends StatelessWidget {
     create: (_) => RegistrationCubit(repository)..load(),
     child: _RegistrationContent(
       repository,
+      manualSynthetic: manualSynthetic,
       dailyTraining: dailyTraining,
       inWorkspace: inWorkspace,
     ),
@@ -208,12 +211,14 @@ class RegistrationScreen extends StatelessWidget {
 class _RegistrationContent extends StatefulWidget {
   const _RegistrationContent(
     this.repository, {
+    required this.manualSynthetic,
     required this.dailyTraining,
     required this.inWorkspace,
   });
   final RegistrationRepository repository;
   final bool dailyTraining;
   final bool inWorkspace;
+  final bool manualSynthetic;
   @override
   State<_RegistrationContent> createState() => _RegistrationContentState();
 }
@@ -269,6 +274,7 @@ class _RegistrationContentState extends State<_RegistrationContent> {
     super.dispose();
   }
 
+  bool _confirmed = false;
   TrainingEvidenceFixture? _fixture;
   bool _dirty = false, _allowPop = false, _asking = false;
   WorkspaceExitGuard? _workspaceGuard;
@@ -487,25 +493,40 @@ class _RegistrationContentState extends State<_RegistrationContent> {
                     if (widget.repository.canRegister &&
                         state.current == null &&
                         state.phase != RegistrationPhase.restricted) ...[
-                      Text(
-                        _t(
-                          'الاسم مطلوب وفق التحقق المحلي الحالي؛ متطلبات حقول الإنتاج ما زالت مفتوحة. اختيار سيناريو لا يثبت هوية حقيقية. سيناريو الأدلة لا يعمل إلا مع مدخلاته الصناعية المحددة؛ تعديلها يوقف التسجيل للمراجعة.',
-                          'Local validation requires a name. Selecting a scenario does not verify identity. Evidence scenarios use their specified synthetic inputs. Changing them sends the registration for review.',
-                        ),
-                      ),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final fixture in TrainingEvidenceFixture.cases)
-                            OutlinedButton(
-                              onPressed: (_dirty || busy || uncertain)
-                                  ? null
-                                  : () => setState(() => _fixture = fixture),
-                              child: Text(_fixtureLabel(fixture)),
+                      if (widget.manualSynthetic)
+                        CheckboxListTile(
+                          value: _confirmed,
+                          onChanged: busy || uncertain
+                              ? null
+                              : (v) => setState(() => _confirmed = v == true),
+                          title: Text(
+                            _t(
+                              'أؤكد أن بيانات المريض صناعية ومخصصة للتدريب',
+                              'I confirm these patient details are synthetic training data',
                             ),
-                        ],
-                      ),
+                          ),
+                        )
+                      else ...[
+                        Text(
+                          _t(
+                            'الاسم مطلوب وفق التحقق المحلي الحالي؛ متطلبات حقول الإنتاج ما زالت مفتوحة. اختيار سيناريو لا يثبت هوية حقيقية. سيناريو الأدلة لا يعمل إلا مع مدخلاته الصناعية المحددة؛ تعديلها يوقف التسجيل للمراجعة.',
+                            'Local validation requires a name. Selecting a scenario does not verify identity. Evidence scenarios use their specified synthetic inputs. Changing them sends the registration for review.',
+                          ),
+                        ),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final fixture in TrainingEvidenceFixture.cases)
+                              OutlinedButton(
+                                onPressed: (_dirty || busy || uncertain)
+                                    ? null
+                                    : () => setState(() => _fixture = fixture),
+                                child: Text(_fixtureLabel(fixture)),
+                              ),
+                          ],
+                        ),
+                      ],
                       PatientForm(
                         key: ValueKey(_fixture?.id ?? 'empty'),
                         initial: _initial,
@@ -515,9 +536,27 @@ class _RegistrationContentState extends State<_RegistrationContent> {
                         english: _english,
                         onDirtyChanged: (dirty) => _dirty = dirty,
                         onCancel: _close,
-                        onSubmit: (input) => context
-                            .read<RegistrationCubit>()
-                            .submit(input, _fixture?.id ?? 'unconfigured'),
+                        onSubmit: (input) {
+                          if (widget.manualSynthetic && !_confirmed) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  _t(
+                                    'أكد أن البيانات صناعية قبل الحفظ',
+                                    'Confirm the details are synthetic before saving',
+                                  ),
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          context.read<RegistrationCubit>().submit(
+                            input,
+                            widget.manualSynthetic
+                                ? manualSyntheticCase
+                                : _fixture?.id ?? 'unconfigured',
+                          );
+                        },
                       ),
                     ],
                     if (state.current != null) ...[
@@ -533,7 +572,8 @@ class _RegistrationContentState extends State<_RegistrationContent> {
                                 'Operation saved. Patient creation is on hold pending review and evidence.',
                               ),
                       ),
-                      if (state.current!.reason == 'evidence_unavailable')
+                      if (!widget.manualSynthetic &&
+                          state.current!.reason == 'evidence_unavailable')
                         Text(
                           _t(
                             'مفيش رقم ملف للمريض، فالحجز مش متاح. لتجربة التسجيل المعتمد، ابدأ تسجيل مريض آخر واختار «أدلة مستقلة صناعية» وسيب بيانات السيناريو زي ما هي.',
@@ -551,6 +591,7 @@ class _RegistrationContentState extends State<_RegistrationContent> {
                             setState(() {
                               _dirty = false;
                               _fixture = null;
+                              _confirmed = false;
                             });
                             context.read<RegistrationCubit>().startAnother();
                           },

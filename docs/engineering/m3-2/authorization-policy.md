@@ -18,6 +18,7 @@
 | identity.administrative_read | إذن قراءة إدارية scoped | Protected Operation | مورد هوية صناعي محدد في الفرع | P | Admin محدود بالمورد والإجراء | الرفض/المنح وقراءة المورد |
 | identity.audit / scheduling.history | إذن قراءة سجل التدقيق | Restricted Module | أحداث الفرع والعمل المحدد | P | Admin scoped مع إذن مستقل للسجل | القراءة والرفض والتصدير إن اعتمد |
 | scheduling.cancel | إذن إلغاء + Admin للإجراء | Protected Operation | الموعد نفسه، الفرع، السبب والإصدار | P | Admin للعملية | قبل/بعد ونتيجة الإلغاء |
+| scheduling.rescheduleBookedTraining | استقبال التدريب المعزول بمنحة نقل داخل الفرع النشط | Normal Access | موعد محجوز فقط، مطابقة الإصدار والطبيب وساعات العمل والتعارضات | R | لا تجاوز ولا نقل بعد الوصول | سجل القيم السابقة والجديدة في نفس المعاملة |
 | scheduling.reschedule | إذن النقل وسياسة الفرع المعتمدة | Protected Operation | الموعد والفرع والإصدار ومدخلات النقل | P | سياسة الحماية تختلف حسب الفرع بعد اعتمادها | التعارض والنتيجة والتدقيق الحالي |
 | scheduling.weekly / scheduling.exception | إذن إدارة تقويم الطبيب + Admin | Protected Operation | طبيب في الفرع وساعات أو استثناء محدد | P | Admin للعملية | التغيير والسبب والإصدار |
 | finance.open | إذن Finance + Admin | Restricted Module | وحدة مالية داخل الفرع | P | جلسة Finance مستقلة، خمول 5 دقائق وإغلاق عند الخروج | فتح/رفض/انتهاء/إبطال |

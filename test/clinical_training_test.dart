@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:snowy_clinic/features/patients/domain/patient_input.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:snowy_clinic/data/local_database.dart';
@@ -77,6 +78,144 @@ void main() {
       ),
     );
   });
+  test(
+    'isolated reception enrolls ordinary synthetic input and moves only booked appointments',
+    () async {
+      final desk = session('reception');
+      const input = PatientInput(
+        fullName: 'New sample enrollment',
+        phone: '01077123456',
+      );
+      final ordinary = SqliteRegistrationRepository(patients, session: desk);
+      await expectLater(
+        ordinary.prepare('unapproved', input, manualSyntheticCase),
+        throwsA(isA<RegistrationFailure>()),
+      );
+      final reg = SqliteRegistrationRepository(
+        patients,
+        session: desk,
+        isolatedReception: true,
+      );
+      expect(
+        (await reg.prepare('old-hold', input, 'unconfigured')).status,
+        'held',
+      );
+      expect(
+        (await reg.prepare('manual', input, manualSyntheticCase)).status,
+        'ready',
+      );
+      final saved = await reg.complete('manual');
+      expect(saved.status, 'committed');
+      expect(
+        (await reg.complete('manual')).resultReference,
+        saved.resultReference,
+      );
+      expect((await reg.complete('old-hold')).status, 'held');
+      expect(
+        (await reg.prepare(
+          'duplicate',
+          const PatientInput(
+            fullName: 'Other synthetic record',
+            phone: '01077123456',
+          ),
+          manualSyntheticCase,
+        )).status,
+        'held',
+      );
+      SqliteSchedulingRepository scheduler(TrainingSession s) =>
+          SqliteSchedulingRepository(
+            patients,
+            s,
+            isolatedReception: true,
+            grants: SchedulingGrants(
+              actorId: s.actorId,
+              branches: {branch},
+              book: true,
+              reschedule: true,
+              cancel: true,
+              arrive: true,
+            ),
+          );
+      final repo = scheduler(desk);
+      await repo.execute(
+        SchedulingCommand(
+          id: 'new-book',
+          action: 'book',
+          branchId: branch,
+          doctorId: 'doctor-b',
+          reference: saved.resultReference,
+          start: DateTime(2040, 1, 2, 10),
+          minutes: 30,
+        ),
+      );
+      SchedulingCommand move(String id, int hour) => SchedulingCommand(
+        id: id,
+        action: 'reschedule',
+        branchId: branch,
+        bookingId: 'new-book',
+        doctorId: 'doctor-a',
+        start: DateTime(2040, 1, 2, hour),
+        minutes: 30,
+      );
+      await expectLater(
+        repo.execute(move('conflict', 9)),
+        throwsA(isA<BookingFailure>()),
+      );
+      await expectLater(
+        repo.execute(move('closed', 7)),
+        throwsA(isA<BookingFailure>()),
+      );
+      final next = move('valid', 11);
+      await expectLater(
+        scheduler(
+          session('reception', selected: 'training-branch-b'),
+        ).execute(next),
+        throwsA(isA<BookingFailure>()),
+      );
+      await expectLater(
+        scheduler(doctor).execute(next),
+        throwsA(isA<BookingFailure>()),
+      );
+      await repo.execute(next);
+      await repo.execute(next);
+      await expectLater(
+        repo.execute(
+          SchedulingCommand(
+            id: 'cancel-denied',
+            action: 'cancel',
+            branchId: branch,
+            bookingId: 'new-book',
+            expectedRevision: 1,
+          ),
+        ),
+        throwsA(isA<BookingFailure>()),
+      );
+      await repo.execute(
+        SchedulingCommand(
+          id: 'checked-in',
+          action: 'arrive',
+          branchId: branch,
+          bookingId: 'new-book',
+          expectedRevision: 1,
+        ),
+      );
+      await expectLater(
+        repo.execute(
+          SchedulingCommand(
+            id: 'late-change',
+            action: 'reschedule',
+            branchId: branch,
+            bookingId: 'new-book',
+            doctorId: 'doctor-b',
+            start: DateTime(2040, 1, 2, 10),
+            minutes: 30,
+            expectedRevision: 2,
+          ),
+        ),
+        throwsA(isA<BookingFailure>()),
+      );
+    },
+  );
   tearDown(() async {
     await clinical.close();
     await patients.close();

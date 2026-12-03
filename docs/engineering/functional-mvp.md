@@ -1,5 +1,9 @@
 # Functional MVP v0.1
 
+## Daily reception correction — 2 December 2026
+
+The owner authorized registration of manually entered synthetic patients after explicit confirmation in the isolated Windows training application. A candidate match holds registration. Legacy held requests retain their original policy and can be inspected without creating a patient. The patient file allocation, binding and audit commit together. Reception may move a booked appointment to another eligible doctor or time in its active branch. The scheduling transaction rechecks the revision, working hours, doctor and patient conflicts, records old and new values, and supports replay. Existing cancellation, arrival, clinical and finance boundaries still apply. Final personal acceptance remains open.
+
 ## Manual acceptance failure — Windows v0.1
 
 The owner rejected acceptance of registration, saving and booking in the delivered `mvp-v01-closure` bundle. The tested original Dart payload SHA-256 was `01703FC4BE93CB0799113F6E50238D8210F9DCA9C5802F4AFEFD27ED29CC8077`. Its program files and the user's training databases were preserved.
@@ -113,3 +117,8 @@ Flutter Analyze reported no issues. All 293 Flutter tests passed on Windows, inc
 The ordinary Windows x64 Release build from lib/main.dart succeeded and opened a native Snowy window. A separate Windows Debug verification executable mounted SnowyApp against a fresh, isolated training file. In two independent processes it selected the primary branch and Reception, used the mounted registration and booking Cubits, selected the actual patient search tile and booking control, and checked the loaded agenda. The second process recovered the same patient reference and appointment ID. Both processes verified a repository denial after session end. This runtime check invoked Cubits for form submission; the full widget suite separately exercised form interactions. The initial Profile probe timed out while switching away from the loading agenda. The corrected Debug probe waited for agenda readiness. These runs provide functional evidence only.
 
 Arrival verification: Flutter Analyze clean and 294 Flutter tests passed. The SQLite regression covered wrong branch, observer, missing grant, command replay, duplicate transition and before/after audit. A Windows Debug runtime check opened the appointment, activated Record arrival, checked the refreshed agenda, then restored the same arrived appointment in a second Windows process. Regular Windows Release and Debug builds succeeded. No migration was necessary. The subsequent owner decision on doctor authorization is recorded above.
+
+### 3 December 2026 — Windows release verification
+
+Bundle `ct-3f670dab` passed static analysis and the full suite of 309 tests. Native mouse and keyboard input in that release created SN-1005 in a fresh training installation and SN-1006 in an isolated copy with an earlier held request. Each file was retrieved after restart, booked with doctor-b, reassigned to doctor-a by Reception and marked arrived. Separate doctor sessions reopened the queue. SQLite showed the new appointments at revision 1 booked and revision 2 arrived. The existing installation retained its earlier held operation. [Windows UI evidence](evidence/uat-daily-reception/). Owner acceptance is pending.
+On both installations the UI rejected 08:00 outside working hours and 09:05 overlapping an arrived patient. A second name with the same phone produced a held review. Searching the secondary branch for the primary file returned no appointment. Read-only audit inspection confirmed the original booking ID, branch and 09:00 start were preserved across the doctor change.

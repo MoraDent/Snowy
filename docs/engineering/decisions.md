@@ -64,3 +64,7 @@
 ## قبول M3.3 داخل التدريب على Windows وبدء M3.4
 
 اعتمد المالك الحفظ الدائم والاستعادة لشريحة M3.3 داخل التدريب على Windows، مع استمرار بوابات Android وToshiba والقراءة والتقارير والتصدير المحمية والتحقق المستقل وقبول الإنتاج. سمح بالشرائح المستقلة من M3.4 تحت DESIGN-001 وDESIGN-002 وStandard Renderer. الأجندة وجهة البداية المؤقتة عند الصلاحية، والبحث المحدود هو البداية لملف البحث في فرعه المسموح. M3.2 تظل Blocked by External Dependency. [سجل القبول](m3-3/windows-training-acceptance.md) · [التنفيذ وأدلة M3.4](m3-4/application-workspace.md)
+
+## 3 December 2026 — Isolated Windows training reception
+
+Reception can confirm synthetic data and enroll a manually entered patient in its authorized registration branch. Candidate matches require review. A separate daily grant permits moving a booked appointment within the active branch, including reassignment to an available doctor. The existing transaction checks the appointment revision, working hours and conflicts and records old and new values. Cancellation retains its protected policy. This decision applies to the dedicated training runner. [Workflow and verification](functional-mvp.md)

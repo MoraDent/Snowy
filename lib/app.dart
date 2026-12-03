@@ -38,11 +38,13 @@ class SnowyApp extends StatelessWidget {
     this.trainingRepository,
     this.trainingStore,
     this.allowLegacyHarness = false,
+    this.isolatedReception = false,
   });
   final PatientRepository? repository;
   final TrainingRepository? trainingRepository;
   final LocalDatabase? trainingStore;
   final bool allowLegacyHarness;
+  final bool isolatedReception;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +90,7 @@ class SnowyApp extends StatelessWidget {
               if (repository == null &&
                   trainingRepository == null &&
                   patients is SqlitePatientRepository)
-                return _dailyTrainingHome(patients.store);
+                return _dailyTrainingHome(patients.store, isolatedReception);
               final training =
                   trainingRepository ??
                   (patients is SqlitePatientRepository
@@ -117,7 +119,7 @@ class SnowyApp extends StatelessWidget {
   }
 }
 
-Widget _dailyTrainingHome(LocalDatabase store) {
+Widget _dailyTrainingHome(LocalDatabase store, bool isolatedReception) {
   final branches = SqliteTrainingRepository(store);
   return TrainingStartup(
     installation: store,
@@ -179,16 +181,19 @@ Widget _dailyTrainingHome(LocalDatabase store) {
             actorId: use.profile.actorId,
             session: use.scope,
             allowAuditRead: false,
+            isolatedReception: isolatedReception,
           );
       SqliteSchedulingRepository scheduling() => SqliteSchedulingRepository(
         store,
         use.scope,
+        isolatedReception: isolatedReception,
         grants: SchedulingGrants(
           actorId: use.profile.actorId,
           branches: {use.branch.id},
           agenda: roster,
           book: reception && primary,
           arrive: reception,
+          reschedule: isolatedReception && reception,
           readHistory: false,
         ),
       );
@@ -209,6 +214,7 @@ Widget _dailyTrainingHome(LocalDatabase store) {
         ),
         TrainingDailyRoute.registration => RegistrationScreen(
           repository: registration(),
+          manualSynthetic: isolatedReception,
           dailyTraining: true,
           inWorkspace: true,
         ),
