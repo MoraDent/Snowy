@@ -1,0 +1,1185 @@
+{
+  "platform": "Windows x64 Flutter Profile",
+  "data": "Synthetic training",
+  "method": "12 native window resizes; Flutter metrics callback to post-frame",
+  "runs": {
+    "baseline-blank": {
+      "memorySamples": [
+        {
+          "stage": "blank settled",
+          "rssBytes": 115499008,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 12913264,
+            "heapCapacity": 14135296,
+            "externalUsage": 176,
+            "instances": {
+              "_SchedulingContentState": 0,
+              "SchedulingCubit": 0,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 0,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 0
+            }
+          }
+        },
+        {
+          "stage": "blank after resize",
+          "rssBytes": 238206976,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 12956624,
+            "heapCapacity": 40189952,
+            "externalUsage": 176,
+            "instances": {
+              "_SchedulingContentState": 0,
+              "SchedulingCubit": 0,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 0,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 0
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "resizeFrames": {
+        "samples": 12,
+        "medianMs": 23.297,
+        "p95Ms": 23.891
+      }
+    },
+    "baseline-no-capture": {
+      "memorySamples": [
+        {
+          "stage": "branch selection",
+          "rssBytes": 256929792,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 17230736,
+            "heapCapacity": 17727488,
+            "externalUsage": 3136
+          }
+        },
+        {
+          "stage": "first agenda ready",
+          "rssBytes": 352759808,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 15978480,
+            "heapCapacity": 21397504,
+            "externalUsage": 6000,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "after four theme samples",
+          "rssBytes": 402137088,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 43414880,
+            "heapCapacity": 44904448,
+            "externalUsage": 6048
+          }
+        },
+        {
+          "stage": "after 20 destination transitions",
+          "rssBytes": 376430592,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16103872,
+            "heapCapacity": 21999616,
+            "externalUsage": 5680,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "immediately after resize",
+          "rssBytes": 461656064,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 18271440,
+            "heapCapacity": 23572480,
+            "externalUsage": 7344
+          }
+        },
+        {
+          "stage": "settled after resize",
+          "rssBytes": 450895872,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16142032,
+            "heapCapacity": 19378176,
+            "externalUsage": 5648,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 2,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "profileSelectionToAgendaMs": 185.832,
+      "searchNavigation": {
+        "samples": 10,
+        "medianMs": 33.792,
+        "p95Ms": 36.861
+      },
+      "agendaNavigationIncludingReady": {
+        "samples": 10,
+        "medianMs": 49.209,
+        "p95Ms": 50.084
+      },
+      "navigationFrames": {
+        "samples": 63,
+        "medianMs": 6.682,
+        "p95Ms": 13.498
+      },
+      "resizeMetricsToPostFrame": {
+        "samples": 12,
+        "medianMs": 27.476,
+        "p95Ms": 58.765
+      },
+      "resizeRaster": {
+        "samples": 34,
+        "medianMs": 4.222,
+        "p95Ms": 40.865
+      },
+      "resizeFrames": {
+        "samples": 34,
+        "medianMs": 6.299,
+        "p95Ms": 58.197
+      },
+      "resizedViewports": [
+        {
+          "width": 1164.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1084.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1008.0,
+          "height": 729.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 944.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 834.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 764.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 704.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 924.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1034.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1164.0,
+          "height": 811.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1244.0,
+          "height": 861.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1264.0,
+          "height": 881.0,
+          "devicePixelRatio": 1.0
+        }
+      ],
+      "memoryBytes": 485638144,
+      "sameEmployeeSession": true
+    },
+    "baseline-no-capture-repeat": {
+      "memorySamples": [
+        {
+          "stage": "branch selection",
+          "rssBytes": 251801600,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 17245408,
+            "heapCapacity": 17727488,
+            "externalUsage": 2720
+          }
+        },
+        {
+          "stage": "first agenda ready",
+          "rssBytes": 357945344,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 15978656,
+            "heapCapacity": 21397504,
+            "externalUsage": 6000,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "after four theme samples",
+          "rssBytes": 406134784,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 45717024,
+            "heapCapacity": 47529984,
+            "externalUsage": 7872
+          }
+        },
+        {
+          "stage": "after 20 destination transitions",
+          "rssBytes": 386293760,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16104096,
+            "heapCapacity": 28291072,
+            "externalUsage": 5680,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "immediately after resize",
+          "rssBytes": 461635584,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 25266656,
+            "heapCapacity": 33009664,
+            "externalUsage": 13296
+          }
+        },
+        {
+          "stage": "settled after resize",
+          "rssBytes": 449286144,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16143872,
+            "heapCapacity": 25669632,
+            "externalUsage": 5648,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 2,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "profileSelectionToAgendaMs": 193.623,
+      "searchNavigation": {
+        "samples": 10,
+        "medianMs": 33.736,
+        "p95Ms": 34.751
+      },
+      "agendaNavigationIncludingReady": {
+        "samples": 10,
+        "medianMs": 49.061,
+        "p95Ms": 51.158
+      },
+      "navigationFrames": {
+        "samples": 63,
+        "medianMs": 6.779,
+        "p95Ms": 12.447
+      },
+      "resizeMetricsToPostFrame": {
+        "samples": 12,
+        "medianMs": 21.82,
+        "p95Ms": 35.723
+      },
+      "resizeRaster": {
+        "samples": 35,
+        "medianMs": 4.263,
+        "p95Ms": 38.926
+      },
+      "resizeFrames": {
+        "samples": 35,
+        "medianMs": 6.533,
+        "p95Ms": 45.21
+      },
+      "resizedViewports": [
+        {
+          "width": 1164.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1084.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1008.0,
+          "height": 729.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 944.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 834.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 764.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 704.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 924.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1034.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1164.0,
+          "height": 811.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1244.0,
+          "height": 861.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1264.0,
+          "height": 881.0,
+          "devicePixelRatio": 1.0
+        }
+      ],
+      "memoryBytes": 469860352,
+      "sameEmployeeSession": true
+    },
+    "baseline-with-capture": {
+      "memorySamples": [
+        {
+          "stage": "branch selection",
+          "rssBytes": 253579264,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 17498592,
+            "heapCapacity": 18251776,
+            "externalUsage": 3104
+          }
+        },
+        {
+          "stage": "first agenda ready",
+          "rssBytes": 354082816,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 15978480,
+            "heapCapacity": 21397504,
+            "externalUsage": 6000,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "after four theme samples",
+          "rssBytes": 433405952,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 28171168,
+            "heapCapacity": 34058240,
+            "externalUsage": 160032
+          }
+        },
+        {
+          "stage": "after 20 destination transitions",
+          "rssBytes": 422563840,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 14966384,
+            "heapCapacity": 16756736,
+            "externalUsage": 3344,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 0,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "immediately after resize",
+          "rssBytes": 980226048,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 24255968,
+            "heapCapacity": 29339648,
+            "externalUsage": 7792
+          }
+        },
+        {
+          "stage": "settled after resize",
+          "rssBytes": 931696640,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 14582688,
+            "heapCapacity": 25669632,
+            "externalUsage": 2384,
+            "instances": {
+              "_SchedulingContentState": 0,
+              "SchedulingCubit": 0,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 0,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 0
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "profileSelectionToAgendaMs": 140.83,
+      "searchNavigation": {
+        "samples": 10,
+        "medianMs": 34.05,
+        "p95Ms": 34.722
+      },
+      "agendaNavigationIncludingReady": {
+        "samples": 10,
+        "medianMs": 49.191,
+        "p95Ms": 51.224
+      },
+      "navigationFrames": {
+        "samples": 81,
+        "medianMs": 6.767,
+        "p95Ms": 12.528
+      },
+      "resizeMetricsToPostFrame": {
+        "samples": 12,
+        "medianMs": 13.888,
+        "p95Ms": 20.841
+      },
+      "resizeRaster": {
+        "samples": 35,
+        "medianMs": 6.378,
+        "p95Ms": 39.088
+      },
+      "resizeFrames": {
+        "samples": 35,
+        "medianMs": 10.681,
+        "p95Ms": 42.156
+      },
+      "resizedViewports": [
+        {
+          "width": 1164.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1084.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1008.0,
+          "height": 729.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 944.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 834.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 764.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 704.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 924.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1034.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1164.0,
+          "height": 811.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1244.0,
+          "height": 861.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1264.0,
+          "height": 881.0,
+          "devicePixelRatio": 1.0
+        }
+      ],
+      "memoryBytes": 955686912,
+      "sameEmployeeSession": true
+    },
+    "after-no-capture": {
+      "memorySamples": [
+        {
+          "stage": "branch selection",
+          "rssBytes": 252641280,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 17112400,
+            "heapCapacity": 17727488,
+            "externalUsage": 2912
+          }
+        },
+        {
+          "stage": "first agenda ready",
+          "rssBytes": 352538624,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16085408,
+            "heapCapacity": 21397504,
+            "externalUsage": 6128,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "after four theme samples",
+          "rssBytes": 405942272,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 39896720,
+            "heapCapacity": 41693184,
+            "externalUsage": 6176
+          }
+        },
+        {
+          "stage": "after 20 destination transitions",
+          "rssBytes": 383234048,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16134000,
+            "heapCapacity": 27766784,
+            "externalUsage": 5808,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "immediately after resize",
+          "rssBytes": 439672832,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 28586768,
+            "heapCapacity": 34058240,
+            "externalUsage": 25328
+          }
+        },
+        {
+          "stage": "settled after resize",
+          "rssBytes": 428642304,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16112224,
+            "heapCapacity": 28815360,
+            "externalUsage": 5776,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 2,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "profileSelectionToAgendaMs": 252.158,
+      "searchNavigation": {
+        "samples": 10,
+        "medianMs": 34.073,
+        "p95Ms": 40.305
+      },
+      "agendaNavigationIncludingReady": {
+        "samples": 10,
+        "medianMs": 49.047,
+        "p95Ms": 49.826
+      },
+      "navigationFrames": {
+        "samples": 63,
+        "medianMs": 6.671,
+        "p95Ms": 13.732
+      },
+      "resizeMetricsToPostFrame": {
+        "samples": 12,
+        "medianMs": 15.994,
+        "p95Ms": 50.048
+      },
+      "resizeRaster": {
+        "samples": 37,
+        "medianMs": 4.691,
+        "p95Ms": 39.484
+      },
+      "resizeFrames": {
+        "samples": 37,
+        "medianMs": 6.835,
+        "p95Ms": 60.476
+      },
+      "resizedViewports": [
+        {
+          "width": 1164.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1084.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1008.0,
+          "height": 729.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 944.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 834.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 764.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 704.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 924.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1034.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1164.0,
+          "height": 811.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1244.0,
+          "height": 861.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1264.0,
+          "height": 881.0,
+          "devicePixelRatio": 1.0
+        }
+      ],
+      "memoryBytes": 449712128,
+      "sameEmployeeSession": true
+    },
+    "after-no-capture-repeat": {
+      "memorySamples": [
+        {
+          "stage": "branch selection",
+          "rssBytes": 253239296,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 17644496,
+            "heapCapacity": 18251776,
+            "externalUsage": 3200
+          }
+        },
+        {
+          "stage": "first agenda ready",
+          "rssBytes": 352034816,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16085408,
+            "heapCapacity": 17805312,
+            "externalUsage": 6128,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "after four theme samples",
+          "rssBytes": 404295680,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 45917104,
+            "heapCapacity": 47529984,
+            "externalUsage": 7968
+          }
+        },
+        {
+          "stage": "after 20 destination transitions",
+          "rssBytes": 380231680,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16134768,
+            "heapCapacity": 25145344,
+            "externalUsage": 5808,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "immediately after resize",
+          "rssBytes": 480931840,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 28259600,
+            "heapCapacity": 34058240,
+            "externalUsage": 23312
+          }
+        },
+        {
+          "stage": "settled after resize",
+          "rssBytes": 470929408,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16110640,
+            "heapCapacity": 28815360,
+            "externalUsage": 5776,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 2,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "profileSelectionToAgendaMs": 174.874,
+      "searchNavigation": {
+        "samples": 10,
+        "medianMs": 34.107,
+        "p95Ms": 35.497
+      },
+      "agendaNavigationIncludingReady": {
+        "samples": 10,
+        "medianMs": 49.144,
+        "p95Ms": 50.755
+      },
+      "navigationFrames": {
+        "samples": 63,
+        "medianMs": 6.523,
+        "p95Ms": 13.29
+      },
+      "resizeMetricsToPostFrame": {
+        "samples": 12,
+        "medianMs": 16.986,
+        "p95Ms": 44.19
+      },
+      "resizeRaster": {
+        "samples": 37,
+        "medianMs": 4.811,
+        "p95Ms": 39.6
+      },
+      "resizeFrames": {
+        "samples": 37,
+        "medianMs": 13.625,
+        "p95Ms": 60.748
+      },
+      "resizedViewports": [
+        {
+          "width": 1164.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1084.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1008.0,
+          "height": 729.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 944.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 834.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 764.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 704.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 924.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1034.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1164.0,
+          "height": 811.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1244.0,
+          "height": 861.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1264.0,
+          "height": 881.0,
+          "devicePixelRatio": 1.0
+        }
+      ],
+      "memoryBytes": 492179456,
+      "sameEmployeeSession": true
+    },
+    "after-with-capture": {
+      "memorySamples": [
+        {
+          "stage": "branch selection",
+          "rssBytes": 254021632,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16968688,
+            "heapCapacity": 17727488,
+            "externalUsage": 2816
+          }
+        },
+        {
+          "stage": "first agenda ready",
+          "rssBytes": 352841728,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16085392,
+            "heapCapacity": 21397504,
+            "externalUsage": 6128,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "after four theme samples",
+          "rssBytes": 419946496,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 24328016,
+            "heapCapacity": 25669632,
+            "externalUsage": 86080
+          }
+        },
+        {
+          "stage": "after 20 destination transitions",
+          "rssBytes": 417259520,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16084208,
+            "heapCapacity": 20426752,
+            "externalUsage": 5808,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 1,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        },
+        {
+          "stage": "immediately after resize",
+          "rssBytes": 495263744,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 26658224,
+            "heapCapacity": 35106816,
+            "externalUsage": 16720
+          }
+        },
+        {
+          "stage": "settled after resize",
+          "rssBytes": 477208576,
+          "memory": {
+            "type": "MemoryUsage",
+            "heapUsage": 16125664,
+            "heapCapacity": 27766784,
+            "externalUsage": 5776,
+            "instances": {
+              "_SchedulingContentState": 1,
+              "SchedulingCubit": 1,
+              "DailyTrainingSearch": 0,
+              "SqliteSchedulingRepository": 2,
+              "SqliteRegistrationRepository": 0,
+              "TextEditingController": 1
+            }
+          }
+        }
+      ],
+      "viewport": {
+        "width": 1264.0,
+        "height": 881.0,
+        "devicePixelRatio": 1.0
+      },
+      "profileSelectionToAgendaMs": 197.161,
+      "searchNavigation": {
+        "samples": 10,
+        "medianMs": 33.771,
+        "p95Ms": 34.743
+      },
+      "agendaNavigationIncludingReady": {
+        "samples": 10,
+        "medianMs": 48.935,
+        "p95Ms": 50.215
+      },
+      "navigationFrames": {
+        "samples": 74,
+        "medianMs": 6.343,
+        "p95Ms": 9.333
+      },
+      "resizeMetricsToPostFrame": {
+        "samples": 12,
+        "medianMs": 21.747,
+        "p95Ms": 32.989
+      },
+      "resizeRaster": {
+        "samples": 37,
+        "medianMs": 4.393,
+        "p95Ms": 46.473
+      },
+      "resizeFrames": {
+        "samples": 37,
+        "medianMs": 6.434,
+        "p95Ms": 60.404
+      },
+      "resizedViewports": [
+        {
+          "width": 1164.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1084.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1008.0,
+          "height": 729.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 944.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 834.0,
+          "height": 721.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 764.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 704.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 924.0,
+          "height": 771.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1034.0,
+          "height": 781.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1164.0,
+          "height": 811.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1244.0,
+          "height": 861.0,
+          "devicePixelRatio": 1.0
+        },
+        {
+          "width": 1264.0,
+          "height": 881.0,
+          "devicePixelRatio": 1.0
+        }
+      ],
+      "memoryBytes": 497704960,
+      "sameEmployeeSession": true
+    }
+  }
+}

@@ -1,0 +1,3288 @@
+{
+  "mode": "Windows x64 Flutter Profile",
+  "fixture": "Original PERF-001 synthetic agenda",
+  "cycles": "1024x768, 1366x768, 1920x1080, 1366x768",
+  "intervalMs": 240,
+  "warmupSteps": 4,
+  "scenes": {
+    "empty": {
+      "resize": {
+        "samples": 64,
+        "medianMs": 58.84,
+        "p95Ms": 92.2,
+        "p99Ms": 1146.61
+      },
+      "raster": {
+        "samples": 127,
+        "medianMs": 41.2,
+        "p95Ms": 74.66,
+        "p99Ms": 91.36
+      },
+      "runs": [
+        {
+          "scenario": "empty",
+          "run": "1",
+          "trace": false,
+          "elapsed_us": 10527772,
+          "cpu_us": 1046875,
+          "rss_before": 879665152,
+          "rss_after": 997310464,
+          "dpr": 1.0,
+          "steps": [
+            {
+              "step": 0,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14453589722,
+              "ui_end_us": 14453645602
+            },
+            {
+              "step": 1,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14453886883,
+              "ui_end_us": 14453962738
+            },
+            {
+              "step": 2,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14454204010,
+              "ui_end_us": 14454311852
+            },
+            {
+              "step": 3,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14454553080,
+              "ui_end_us": 14454595056
+            },
+            {
+              "step": 4,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14454836339,
+              "ui_end_us": 14454895237
+            },
+            {
+              "step": 5,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14455136533,
+              "ui_end_us": 14455178499
+            },
+            {
+              "step": 6,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14455419766,
+              "ui_end_us": 14455478736
+            },
+            {
+              "step": 7,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14455719959,
+              "ui_end_us": 14455760929
+            },
+            {
+              "step": 8,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14456002228,
+              "ui_end_us": 14456044162
+            },
+            {
+              "step": 9,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14456285470,
+              "ui_end_us": 14456328408
+            },
+            {
+              "step": 10,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14456569690,
+              "ui_end_us": 14456628667
+            },
+            {
+              "step": 11,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14456869871,
+              "ui_end_us": 14456910865
+            },
+            {
+              "step": 12,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14457152135,
+              "ui_end_us": 14457195124
+            },
+            {
+              "step": 13,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14457436377,
+              "ui_end_us": 14457477370
+            },
+            {
+              "step": 14,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14457718642,
+              "ui_end_us": 14457777580
+            },
+            {
+              "step": 15,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14458018808,
+              "ui_end_us": 14458061774
+            },
+            {
+              "step": 16,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14458303041,
+              "ui_end_us": 14458344012
+            },
+            {
+              "step": 17,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14458585288,
+              "ui_end_us": 14458628238
+            },
+            {
+              "step": 18,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14458869528,
+              "ui_end_us": 14458927502
+            },
+            {
+              "step": 19,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14459168705,
+              "ui_end_us": 14459343293
+            },
+            {
+              "step": 20,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14459584617,
+              "ui_end_us": 14460731228
+            },
+            {
+              "step": 21,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14460973903,
+              "ui_end_us": 14461009929
+            },
+            {
+              "step": 22,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14461251132,
+              "ui_end_us": 14461293197
+            },
+            {
+              "step": 23,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14461534393,
+              "ui_end_us": 14461576382
+            },
+            {
+              "step": 24,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14461817618,
+              "ui_end_us": 14461860603
+            },
+            {
+              "step": 25,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14462101878,
+              "ui_end_us": 14462142867
+            },
+            {
+              "step": 26,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14462384126,
+              "ui_end_us": 14462443143
+            },
+            {
+              "step": 27,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14462684373,
+              "ui_end_us": 14462725306
+            },
+            {
+              "step": 28,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14462966578,
+              "ui_end_us": 14463009528
+            },
+            {
+              "step": 29,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14463250783,
+              "ui_end_us": 14463292790
+            },
+            {
+              "step": 30,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14463534034,
+              "ui_end_us": 14463591990
+            },
+            {
+              "step": 31,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14463832265,
+              "ui_end_us": 14463876243
+            }
+          ],
+          "frames": [
+            {
+              "build_start_us": 14453595645,
+              "vsync_us": 14453594648,
+              "raster_start_us": 14453599272,
+              "raster_end_us": 14453657723,
+              "build_us": 3573,
+              "raster_us": 58451,
+              "total_us": 63075
+            },
+            {
+              "build_start_us": 14453645487,
+              "vsync_us": 14453644632,
+              "raster_start_us": 14453657743,
+              "raster_end_us": 14453667194,
+              "build_us": 88,
+              "raster_us": 9451,
+              "total_us": 22562
+            },
+            {
+              "build_start_us": 14453895845,
+              "vsync_us": 14453894550,
+              "raster_start_us": 14453899679,
+              "raster_end_us": 14453957602,
+              "build_us": 3809,
+              "raster_us": 57923,
+              "total_us": 63052
+            },
+            {
+              "build_start_us": 14453962633,
+              "vsync_us": 14453961194,
+              "raster_start_us": 14453962724,
+              "raster_end_us": 14453973566,
+              "build_us": 76,
+              "raster_us": 10842,
+              "total_us": 12372
+            },
+            {
+              "build_start_us": 14454211984,
+              "vsync_us": 14454211112,
+              "raster_start_us": 14454217597,
+              "raster_end_us": 14454308952,
+              "build_us": 5587,
+              "raster_us": 91355,
+              "total_us": 97840
+            },
+            {
+              "build_start_us": 14454311715,
+              "vsync_us": 14454311079,
+              "raster_start_us": 14454311841,
+              "raster_end_us": 14454328563,
+              "build_us": 98,
+              "raster_us": 16722,
+              "total_us": 17484
+            },
+            {
+              "build_start_us": 14454562052,
+              "vsync_us": 14454560997,
+              "raster_start_us": 14454565964,
+              "raster_end_us": 14454607423,
+              "build_us": 3885,
+              "raster_us": 41459,
+              "total_us": 46426
+            },
+            {
+              "build_start_us": 14454594948,
+              "vsync_us": 14454594319,
+              "raster_start_us": 14454607452,
+              "raster_end_us": 14454635585,
+              "build_us": 77,
+              "raster_us": 28133,
+              "total_us": 41266
+            },
+            {
+              "build_start_us": 14454845291,
+              "vsync_us": 14454844237,
+              "raster_start_us": 14454848950,
+              "raster_end_us": 14454907554,
+              "build_us": 3637,
+              "raster_us": 58604,
+              "total_us": 63317
+            },
+            {
+              "build_start_us": 14454895133,
+              "vsync_us": 14454894221,
+              "raster_start_us": 14454907575,
+              "raster_end_us": 14454916797,
+              "build_us": 76,
+              "raster_us": 9222,
+              "total_us": 22576
+            },
+            {
+              "build_start_us": 14455145490,
+              "vsync_us": 14455144138,
+              "raster_start_us": 14455149202,
+              "raster_end_us": 14455190818,
+              "build_us": 3660,
+              "raster_us": 41616,
+              "total_us": 46680
+            },
+            {
+              "build_start_us": 14455178385,
+              "vsync_us": 14455177461,
+              "raster_start_us": 14455190842,
+              "raster_end_us": 14455214784,
+              "build_us": 84,
+              "raster_us": 23942,
+              "total_us": 37323
+            },
+            {
+              "build_start_us": 14455428740,
+              "vsync_us": 14455427379,
+              "raster_start_us": 14455432366,
+              "raster_end_us": 14455490825,
+              "build_us": 3602,
+              "raster_us": 58459,
+              "total_us": 63446
+            },
+            {
+              "build_start_us": 14455478615,
+              "vsync_us": 14455477362,
+              "raster_start_us": 14455490847,
+              "raster_end_us": 14455502485,
+              "build_us": 89,
+              "raster_us": 11638,
+              "total_us": 25123
+            },
+            {
+              "build_start_us": 14455728937,
+              "vsync_us": 14455727280,
+              "raster_start_us": 14455732649,
+              "raster_end_us": 14455773963,
+              "build_us": 3660,
+              "raster_us": 41314,
+              "total_us": 46683
+            },
+            {
+              "build_start_us": 14455760824,
+              "vsync_us": 14455760602,
+              "raster_start_us": 14455773982,
+              "raster_end_us": 14455786650,
+              "build_us": 76,
+              "raster_us": 12668,
+              "total_us": 26048
+            },
+            {
+              "build_start_us": 14456011192,
+              "vsync_us": 14456010520,
+              "raster_start_us": 14456014876,
+              "raster_end_us": 14456056927,
+              "build_us": 3661,
+              "raster_us": 42051,
+              "total_us": 46407
+            },
+            {
+              "build_start_us": 14456044059,
+              "vsync_us": 14456043842,
+              "raster_start_us": 14456056946,
+              "raster_end_us": 14456066171,
+              "build_us": 76,
+              "raster_us": 9225,
+              "total_us": 22329
+            },
+            {
+              "build_start_us": 14456294408,
+              "vsync_us": 14456293760,
+              "raster_start_us": 14456298038,
+              "raster_end_us": 14456340410,
+              "build_us": 3607,
+              "raster_us": 42372,
+              "total_us": 46650
+            },
+            {
+              "build_start_us": 14456328289,
+              "vsync_us": 14456327083,
+              "raster_start_us": 14456340429,
+              "raster_end_us": 14456359954,
+              "build_us": 90,
+              "raster_us": 19525,
+              "total_us": 32871
+            },
+            {
+              "build_start_us": 14456577664,
+              "vsync_us": 14456577000,
+              "raster_start_us": 14456581386,
+              "raster_end_us": 14456640314,
+              "build_us": 3672,
+              "raster_us": 58928,
+              "total_us": 63314
+            },
+            {
+              "build_start_us": 14456628527,
+              "vsync_us": 14456626984,
+              "raster_start_us": 14456640342,
+              "raster_end_us": 14456652983,
+              "build_us": 93,
+              "raster_us": 12641,
+              "total_us": 25999
+            },
+            {
+              "build_start_us": 14456877868,
+              "vsync_us": 14456876902,
+              "raster_start_us": 14456881701,
+              "raster_end_us": 14456923355,
+              "build_us": 3808,
+              "raster_us": 41654,
+              "total_us": 46453
+            },
+            {
+              "build_start_us": 14456910751,
+              "vsync_us": 14456910224,
+              "raster_start_us": 14456923387,
+              "raster_end_us": 14456937306,
+              "build_us": 79,
+              "raster_us": 13919,
+              "total_us": 27082
+            },
+            {
+              "build_start_us": 14457161098,
+              "vsync_us": 14457160142,
+              "raster_start_us": 14457164823,
+              "raster_end_us": 14457206812,
+              "build_us": 3673,
+              "raster_us": 41989,
+              "total_us": 46670
+            },
+            {
+              "build_start_us": 14457195014,
+              "vsync_us": 14457193464,
+              "raster_start_us": 14457206831,
+              "raster_end_us": 14457219683,
+              "build_us": 83,
+              "raster_us": 12852,
+              "total_us": 26219
+            },
+            {
+              "build_start_us": 14457444323,
+              "vsync_us": 14457443382,
+              "raster_start_us": 14457448318,
+              "raster_end_us": 14457489808,
+              "build_us": 3974,
+              "raster_us": 41490,
+              "total_us": 46426
+            },
+            {
+              "build_start_us": 14457477232,
+              "vsync_us": 14457476704,
+              "raster_start_us": 14457489827,
+              "raster_end_us": 14457512122,
+              "build_us": 106,
+              "raster_us": 22295,
+              "total_us": 35418
+            },
+            {
+              "build_start_us": 14457727581,
+              "vsync_us": 14457726622,
+              "raster_start_us": 14457731209,
+              "raster_end_us": 14457789678,
+              "build_us": 3576,
+              "raster_us": 58469,
+              "total_us": 63056
+            },
+            {
+              "build_start_us": 14457777463,
+              "vsync_us": 14457776606,
+              "raster_start_us": 14457789696,
+              "raster_end_us": 14457800853,
+              "build_us": 91,
+              "raster_us": 11157,
+              "total_us": 24247
+            },
+            {
+              "build_start_us": 14458027807,
+              "vsync_us": 14458026523,
+              "raster_start_us": 14458031346,
+              "raster_end_us": 14458073201,
+              "build_us": 3517,
+              "raster_us": 41855,
+              "total_us": 46678
+            },
+            {
+              "build_start_us": 14458061669,
+              "vsync_us": 14458059846,
+              "raster_start_us": 14458073220,
+              "raster_end_us": 14458085988,
+              "build_us": 76,
+              "raster_us": 12768,
+              "total_us": 26142
+            },
+            {
+              "build_start_us": 14458310992,
+              "vsync_us": 14458309764,
+              "raster_start_us": 14458314508,
+              "raster_end_us": 14458356157,
+              "build_us": 3493,
+              "raster_us": 41649,
+              "total_us": 46393
+            },
+            {
+              "build_start_us": 14458343912,
+              "vsync_us": 14458343086,
+              "raster_start_us": 14458356178,
+              "raster_end_us": 14458365597,
+              "build_us": 72,
+              "raster_us": 9419,
+              "total_us": 22511
+            },
+            {
+              "build_start_us": 14458594262,
+              "vsync_us": 14458593004,
+              "raster_start_us": 14458597902,
+              "raster_end_us": 14458639660,
+              "build_us": 3617,
+              "raster_us": 41758,
+              "total_us": 46656
+            },
+            {
+              "build_start_us": 14458628133,
+              "vsync_us": 14458626326,
+              "raster_start_us": 14458639677,
+              "raster_end_us": 14458662901,
+              "build_us": 77,
+              "raster_us": 23224,
+              "total_us": 36575
+            },
+            {
+              "build_start_us": 14458877518,
+              "vsync_us": 14458876244,
+              "raster_start_us": 14458881729,
+              "raster_end_us": 14458939643,
+              "build_us": 4154,
+              "raster_us": 57914,
+              "total_us": 63399
+            },
+            {
+              "build_start_us": 14458927360,
+              "vsync_us": 14458926227,
+              "raster_start_us": 14458939673,
+              "raster_end_us": 14458951432,
+              "build_us": 108,
+              "raster_us": 11759,
+              "total_us": 25205
+            },
+            {
+              "build_start_us": 14459177656,
+              "vsync_us": 14459176145,
+              "raster_start_us": 14459181440,
+              "raster_end_us": 14460717673,
+              "build_us": 3749,
+              "raster_us": 1536233,
+              "total_us": 1541528
+            },
+            {
+              "build_start_us": 14459343205,
+              "vsync_us": 14459342757,
+              "raster_start_us": 14460717699,
+              "raster_end_us": 14460717700,
+              "build_us": 62,
+              "raster_us": 1,
+              "total_us": 1374943
+            },
+            {
+              "build_start_us": 14460726561,
+              "vsync_us": 14460725635,
+              "raster_start_us": 14460731198,
+              "raster_end_us": 14460788677,
+              "build_us": 4606,
+              "raster_us": 57479,
+              "total_us": 63042
+            },
+            {
+              "build_start_us": 14460976862,
+              "vsync_us": 14460975553,
+              "raster_start_us": 14460980604,
+              "raster_end_us": 14461021949,
+              "build_us": 3691,
+              "raster_us": 41345,
+              "total_us": 46396
+            },
+            {
+              "build_start_us": 14461009822,
+              "vsync_us": 14461008876,
+              "raster_start_us": 14461021969,
+              "raster_end_us": 14461032200,
+              "build_us": 81,
+              "raster_us": 10231,
+              "total_us": 23324
+            },
+            {
+              "build_start_us": 14461260133,
+              "vsync_us": 14461258793,
+              "raster_start_us": 14461263821,
+              "raster_end_us": 14461305516,
+              "build_us": 3636,
+              "raster_us": 41695,
+              "total_us": 46723
+            },
+            {
+              "build_start_us": 14461293060,
+              "vsync_us": 14461292116,
+              "raster_start_us": 14461305538,
+              "raster_end_us": 14461317649,
+              "build_us": 104,
+              "raster_us": 12111,
+              "total_us": 25533
+            },
+            {
+              "build_start_us": 14461543359,
+              "vsync_us": 14461542033,
+              "raster_start_us": 14461547053,
+              "raster_end_us": 14461588463,
+              "build_us": 3670,
+              "raster_us": 41410,
+              "total_us": 46430
+            },
+            {
+              "build_start_us": 14461576277,
+              "vsync_us": 14461575356,
+              "raster_start_us": 14461588482,
+              "raster_end_us": 14461605411,
+              "build_us": 78,
+              "raster_us": 16929,
+              "total_us": 30055
+            },
+            {
+              "build_start_us": 14461826612,
+              "vsync_us": 14461825274,
+              "raster_start_us": 14461830344,
+              "raster_end_us": 14461871941,
+              "build_us": 3709,
+              "raster_us": 41597,
+              "total_us": 46667
+            },
+            {
+              "build_start_us": 14461860486,
+              "vsync_us": 14461858596,
+              "raster_start_us": 14461871959,
+              "raster_end_us": 14461882422,
+              "build_us": 87,
+              "raster_us": 10463,
+              "total_us": 23826
+            },
+            {
+              "build_start_us": 14462109870,
+              "vsync_us": 14462108514,
+              "raster_start_us": 14462113582,
+              "raster_end_us": 14462154925,
+              "build_us": 3690,
+              "raster_us": 41343,
+              "total_us": 46411
+            },
+            {
+              "build_start_us": 14462142752,
+              "vsync_us": 14462141836,
+              "raster_start_us": 14462154946,
+              "raster_end_us": 14462173854,
+              "build_us": 86,
+              "raster_us": 18908,
+              "total_us": 32018
+            },
+            {
+              "build_start_us": 14462393120,
+              "vsync_us": 14462391754,
+              "raster_start_us": 14462397320,
+              "raster_end_us": 14462454856,
+              "build_us": 4154,
+              "raster_us": 57536,
+              "total_us": 63102
+            },
+            {
+              "build_start_us": 14462442953,
+              "vsync_us": 14462441737,
+              "raster_start_us": 14462454880,
+              "raster_end_us": 14462467531,
+              "build_us": 87,
+              "raster_us": 12651,
+              "total_us": 25794
+            },
+            {
+              "build_start_us": 14462692330,
+              "vsync_us": 14462691655,
+              "raster_start_us": 14462696043,
+              "raster_end_us": 14462738319,
+              "build_us": 3688,
+              "raster_us": 42276,
+              "total_us": 46664
+            },
+            {
+              "build_start_us": 14462725197,
+              "vsync_us": 14462724978,
+              "raster_start_us": 14462738339,
+              "raster_end_us": 14462751343,
+              "build_us": 79,
+              "raster_us": 13004,
+              "total_us": 26365
+            },
+            {
+              "build_start_us": 14462975546,
+              "vsync_us": 14462974895,
+              "raster_start_us": 14462979161,
+              "raster_end_us": 14463021302,
+              "build_us": 3590,
+              "raster_us": 42141,
+              "total_us": 46407
+            },
+            {
+              "build_start_us": 14463009426,
+              "vsync_us": 14463008218,
+              "raster_start_us": 14463021323,
+              "raster_end_us": 14463030768,
+              "build_us": 73,
+              "raster_us": 9445,
+              "total_us": 22550
+            },
+            {
+              "build_start_us": 14463259758,
+              "vsync_us": 14463258135,
+              "raster_start_us": 14463263412,
+              "raster_end_us": 14463304804,
+              "build_us": 3631,
+              "raster_us": 41392,
+              "total_us": 46669
+            },
+            {
+              "build_start_us": 14463292675,
+              "vsync_us": 14463291458,
+              "raster_start_us": 14463304823,
+              "raster_end_us": 14463322640,
+              "build_us": 86,
+              "raster_us": 17817,
+              "total_us": 31182
+            },
+            {
+              "build_start_us": 14463543021,
+              "vsync_us": 14463541376,
+              "raster_start_us": 14463546644,
+              "raster_end_us": 14463604732,
+              "build_us": 3601,
+              "raster_us": 58088,
+              "total_us": 63356
+            },
+            {
+              "build_start_us": 14463591881,
+              "vsync_us": 14463591359,
+              "raster_start_us": 14463604753,
+              "raster_end_us": 14463616171,
+              "build_us": 80,
+              "raster_us": 11418,
+              "total_us": 24812
+            },
+            {
+              "build_start_us": 14463842244,
+              "vsync_us": 14463841277,
+              "raster_start_us": 14463846460,
+              "raster_end_us": 14463887655,
+              "build_us": 4191,
+              "raster_us": 41195,
+              "total_us": 46378
+            },
+            {
+              "build_start_us": 14463876114,
+              "vsync_us": 14463874599,
+              "raster_start_us": 14463887675,
+              "raster_end_us": 14463900989,
+              "build_us": 96,
+              "raster_us": 13314,
+              "total_us": 26390
+            }
+          ]
+        },
+        {
+          "scenario": "empty",
+          "run": "2",
+          "trace": false,
+          "elapsed_us": 9949240,
+          "cpu_us": 1203125,
+          "rss_before": 877875200,
+          "rss_after": 863461376,
+          "dpr": 1.0,
+          "steps": [
+            {
+              "step": 0,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14522761681,
+              "ui_end_us": 14522806575
+            },
+            {
+              "step": 1,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14523047522,
+              "ui_end_us": 14523105336
+            },
+            {
+              "step": 2,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14523346478,
+              "ui_end_us": 14523423381
+            },
+            {
+              "step": 3,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14523664777,
+              "ui_end_us": 14523706580
+            },
+            {
+              "step": 4,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14523948305,
+              "ui_end_us": 14524023185
+            },
+            {
+              "step": 5,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14524264459,
+              "ui_end_us": 14524306421
+            },
+            {
+              "step": 6,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14524547673,
+              "ui_end_us": 14524605642
+            },
+            {
+              "step": 7,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14524846695,
+              "ui_end_us": 14524889226
+            },
+            {
+              "step": 8,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14525130599,
+              "ui_end_us": 14525205735
+            },
+            {
+              "step": 9,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14525446305,
+              "ui_end_us": 14525505140
+            },
+            {
+              "step": 10,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14525746109,
+              "ui_end_us": 14525838026
+            },
+            {
+              "step": 11,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14526079448,
+              "ui_end_us": 14526156112
+            },
+            {
+              "step": 12,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14526397426,
+              "ui_end_us": 14526471400
+            },
+            {
+              "step": 13,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14526712680,
+              "ui_end_us": 14526788578
+            },
+            {
+              "step": 14,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14527029667,
+              "ui_end_us": 14527121559
+            },
+            {
+              "step": 15,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14527362632,
+              "ui_end_us": 14527438515
+            },
+            {
+              "step": 16,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14527679762,
+              "ui_end_us": 14527754649
+            },
+            {
+              "step": 17,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14527995965,
+              "ui_end_us": 14528088169
+            },
+            {
+              "step": 18,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14528329764,
+              "ui_end_us": 14528404364
+            },
+            {
+              "step": 19,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14528645497,
+              "ui_end_us": 14528720375
+            },
+            {
+              "step": 20,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14528961418,
+              "ui_end_us": 14529038319
+            },
+            {
+              "step": 21,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14529279626,
+              "ui_end_us": 14529337573
+            },
+            {
+              "step": 22,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14529578766,
+              "ui_end_us": 14529670601
+            },
+            {
+              "step": 23,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14529911910,
+              "ui_end_us": 14529987736
+            },
+            {
+              "step": 24,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14530229786,
+              "ui_end_us": 14530303920
+            },
+            {
+              "step": 25,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14530545180,
+              "ui_end_us": 14530604135
+            },
+            {
+              "step": 26,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14530845078,
+              "ui_end_us": 14530920101
+            },
+            {
+              "step": 27,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14531161288,
+              "ui_end_us": 14531219917
+            },
+            {
+              "step": 28,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14531461274,
+              "ui_end_us": 14531537153
+            },
+            {
+              "step": 29,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14531778428,
+              "ui_end_us": 14531854332
+            },
+            {
+              "step": 30,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14532095933,
+              "ui_end_us": 14532169845
+            },
+            {
+              "step": 31,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14532410744,
+              "ui_end_us": 14532469671
+            }
+          ],
+          "frames": [
+            {
+              "build_start_us": 14522772604,
+              "vsync_us": 14522771888,
+              "raster_start_us": 14522776238,
+              "raster_end_us": 14522818206,
+              "build_us": 3605,
+              "raster_us": 41968,
+              "total_us": 46318
+            },
+            {
+              "build_start_us": 14522806456,
+              "vsync_us": 14522805211,
+              "raster_start_us": 14522818228,
+              "raster_end_us": 14522828043,
+              "build_us": 84,
+              "raster_us": 9815,
+              "total_us": 22832
+            },
+            {
+              "build_start_us": 14523056388,
+              "vsync_us": 14523055128,
+              "raster_start_us": 14523060064,
+              "raster_end_us": 14523118371,
+              "build_us": 3653,
+              "raster_us": 58307,
+              "total_us": 63243
+            },
+            {
+              "build_start_us": 14523105218,
+              "vsync_us": 14523105112,
+              "raster_start_us": 14523118398,
+              "raster_end_us": 14523130703,
+              "build_us": 83,
+              "raster_us": 12305,
+              "total_us": 25591
+            },
+            {
+              "build_start_us": 14523356444,
+              "vsync_us": 14523355030,
+              "raster_start_us": 14523360183,
+              "raster_end_us": 14523434676,
+              "build_us": 3716,
+              "raster_us": 74493,
+              "total_us": 79646
+            },
+            {
+              "build_start_us": 14523423258,
+              "vsync_us": 14523421675,
+              "raster_start_us": 14523434697,
+              "raster_end_us": 14523446990,
+              "build_us": 90,
+              "raster_us": 12293,
+              "total_us": 25315
+            },
+            {
+              "build_start_us": 14523672707,
+              "vsync_us": 14523671592,
+              "raster_start_us": 14523676346,
+              "raster_end_us": 14523717967,
+              "build_us": 3615,
+              "raster_us": 41621,
+              "total_us": 46375
+            },
+            {
+              "build_start_us": 14523706462,
+              "vsync_us": 14523704915,
+              "raster_start_us": 14523717988,
+              "raster_end_us": 14523731926,
+              "build_us": 86,
+              "raster_us": 13938,
+              "total_us": 27011
+            },
+            {
+              "build_start_us": 14523956236,
+              "vsync_us": 14523954832,
+              "raster_start_us": 14523959977,
+              "raster_end_us": 14524017891,
+              "build_us": 3715,
+              "raster_us": 57914,
+              "total_us": 63059
+            },
+            {
+              "build_start_us": 14524023080,
+              "vsync_us": 14524021477,
+              "raster_start_us": 14524023203,
+              "raster_end_us": 14524032304,
+              "build_us": 79,
+              "raster_us": 9101,
+              "total_us": 10827
+            },
+            {
+              "build_start_us": 14524272403,
+              "vsync_us": 14524271395,
+              "raster_start_us": 14524276036,
+              "raster_end_us": 14524317740,
+              "build_us": 3609,
+              "raster_us": 41704,
+              "total_us": 46345
+            },
+            {
+              "build_start_us": 14524306311,
+              "vsync_us": 14524304717,
+              "raster_start_us": 14524317760,
+              "raster_end_us": 14524338063,
+              "build_us": 82,
+              "raster_us": 20303,
+              "total_us": 33346
+            },
+            {
+              "build_start_us": 14524555651,
+              "vsync_us": 14524554635,
+              "raster_start_us": 14524559258,
+              "raster_end_us": 14524617668,
+              "build_us": 3585,
+              "raster_us": 58410,
+              "total_us": 63033
+            },
+            {
+              "build_start_us": 14524605534,
+              "vsync_us": 14524604619,
+              "raster_start_us": 14524617692,
+              "raster_end_us": 14524629019,
+              "build_us": 78,
+              "raster_us": 11327,
+              "total_us": 24400
+            },
+            {
+              "build_start_us": 14524855349,
+              "vsync_us": 14524854536,
+              "raster_start_us": 14524860174,
+              "raster_end_us": 14524900881,
+              "build_us": 4767,
+              "raster_us": 40707,
+              "total_us": 46345
+            },
+            {
+              "build_start_us": 14524889116,
+              "vsync_us": 14524887859,
+              "raster_start_us": 14524900903,
+              "raster_end_us": 14524913710,
+              "build_us": 81,
+              "raster_us": 12807,
+              "total_us": 25851
+            },
+            {
+              "build_start_us": 14525138098,
+              "vsync_us": 14525137777,
+              "raster_start_us": 14525141873,
+              "raster_end_us": 14525201267,
+              "build_us": 3752,
+              "raster_us": 59394,
+              "total_us": 63490
+            },
+            {
+              "build_start_us": 14525205329,
+              "vsync_us": 14525204421,
+              "raster_start_us": 14525205744,
+              "raster_end_us": 14525230924,
+              "build_us": 303,
+              "raster_us": 25180,
+              "total_us": 26503
+            },
+            {
+              "build_start_us": 14525455183,
+              "vsync_us": 14525454339,
+              "raster_start_us": 14525458755,
+              "raster_end_us": 14525517880,
+              "build_us": 3549,
+              "raster_us": 59125,
+              "total_us": 63541
+            },
+            {
+              "build_start_us": 14525504828,
+              "vsync_us": 14525504323,
+              "raster_start_us": 14525517945,
+              "raster_end_us": 14525590300,
+              "build_us": 238,
+              "raster_us": 72355,
+              "total_us": 85977
+            },
+            {
+              "build_start_us": 14525755107,
+              "vsync_us": 14525754240,
+              "raster_start_us": 14525759089,
+              "raster_end_us": 14525834027,
+              "build_us": 3957,
+              "raster_us": 74938,
+              "total_us": 79787
+            },
+            {
+              "build_start_us": 14525837922,
+              "vsync_us": 14525837546,
+              "raster_start_us": 14525838048,
+              "raster_end_us": 14525854251,
+              "build_us": 77,
+              "raster_us": 16203,
+              "total_us": 16705
+            },
+            {
+              "build_start_us": 14526088296,
+              "vsync_us": 14526087464,
+              "raster_start_us": 14526096253,
+              "raster_end_us": 14526150552,
+              "build_us": 7926,
+              "raster_us": 54299,
+              "total_us": 63088
+            },
+            {
+              "build_start_us": 14526155985,
+              "vsync_us": 14526154109,
+              "raster_start_us": 14526156095,
+              "raster_end_us": 14526173716,
+              "build_us": 84,
+              "raster_us": 17621,
+              "total_us": 19607
+            },
+            {
+              "build_start_us": 14526405394,
+              "vsync_us": 14526404027,
+              "raster_start_us": 14526409102,
+              "raster_end_us": 14526467112,
+              "build_us": 3685,
+              "raster_us": 58010,
+              "total_us": 63085
+            },
+            {
+              "build_start_us": 14526471296,
+              "vsync_us": 14526470671,
+              "raster_start_us": 14526471394,
+              "raster_end_us": 14526480722,
+              "build_us": 75,
+              "raster_us": 9328,
+              "total_us": 10051
+            },
+            {
+              "build_start_us": 14526721649,
+              "vsync_us": 14526720589,
+              "raster_start_us": 14526725423,
+              "raster_end_us": 14526783846,
+              "build_us": 3747,
+              "raster_us": 58423,
+              "total_us": 63257
+            },
+            {
+              "build_start_us": 14526788460,
+              "vsync_us": 14526787234,
+              "raster_start_us": 14526788569,
+              "raster_end_us": 14526805807,
+              "build_us": 79,
+              "raster_us": 17238,
+              "total_us": 18573
+            },
+            {
+              "build_start_us": 14527038614,
+              "vsync_us": 14527037152,
+              "raster_start_us": 14527042202,
+              "raster_end_us": 14527116862,
+              "build_us": 3564,
+              "raster_us": 74660,
+              "total_us": 79710
+            },
+            {
+              "build_start_us": 14527121457,
+              "vsync_us": 14527120458,
+              "raster_start_us": 14527121549,
+              "raster_end_us": 14527132798,
+              "build_us": 76,
+              "raster_us": 11249,
+              "total_us": 12340
+            },
+            {
+              "build_start_us": 14527371612,
+              "vsync_us": 14527370375,
+              "raster_start_us": 14527375278,
+              "raster_end_us": 14527433448,
+              "build_us": 3612,
+              "raster_us": 58170,
+              "total_us": 63073
+            },
+            {
+              "build_start_us": 14527438394,
+              "vsync_us": 14527437020,
+              "raster_start_us": 14527438502,
+              "raster_end_us": 14527451194,
+              "build_us": 88,
+              "raster_us": 12692,
+              "total_us": 14174
+            },
+            {
+              "build_start_us": 14527687745,
+              "vsync_us": 14527686938,
+              "raster_start_us": 14527691357,
+              "raster_end_us": 14527750008,
+              "build_us": 3590,
+              "raster_us": 58651,
+              "total_us": 63070
+            },
+            {
+              "build_start_us": 14527754547,
+              "vsync_us": 14527753583,
+              "raster_start_us": 14527754641,
+              "raster_end_us": 14527763948,
+              "build_us": 76,
+              "raster_us": 9307,
+              "total_us": 10365
+            },
+            {
+              "build_start_us": 14528005062,
+              "vsync_us": 14528003500,
+              "raster_start_us": 14528017766,
+              "raster_end_us": 14528083484,
+              "build_us": 12596,
+              "raster_us": 65718,
+              "total_us": 79984
+            },
+            {
+              "build_start_us": 14528088055,
+              "vsync_us": 14528086806,
+              "raster_start_us": 14528088191,
+              "raster_end_us": 14528109695,
+              "build_us": 83,
+              "raster_us": 21504,
+              "total_us": 22889
+            },
+            {
+              "build_start_us": 14528337716,
+              "vsync_us": 14528336724,
+              "raster_start_us": 14528341457,
+              "raster_end_us": 14528416427,
+              "build_us": 3717,
+              "raster_us": 74970,
+              "total_us": 79703
+            },
+            {
+              "build_start_us": 14528404238,
+              "vsync_us": 14528403369,
+              "raster_start_us": 14528416446,
+              "raster_end_us": 14528427930,
+              "build_us": 94,
+              "raster_us": 11484,
+              "total_us": 24561
+            },
+            {
+              "build_start_us": 14528654439,
+              "vsync_us": 14528653287,
+              "raster_start_us": 14528658344,
+              "raster_end_us": 14528716356,
+              "build_us": 3880,
+              "raster_us": 58012,
+              "total_us": 63069
+            },
+            {
+              "build_start_us": 14528720270,
+              "vsync_us": 14528719931,
+              "raster_start_us": 14528720362,
+              "raster_end_us": 14528733160,
+              "build_us": 75,
+              "raster_us": 12798,
+              "total_us": 13229
+            },
+            {
+              "build_start_us": 14528971369,
+              "vsync_us": 14528969849,
+              "raster_start_us": 14528974982,
+              "raster_end_us": 14529032878,
+              "build_us": 3588,
+              "raster_us": 57896,
+              "total_us": 63029
+            },
+            {
+              "build_start_us": 14529038208,
+              "vsync_us": 14529036494,
+              "raster_start_us": 14529038340,
+              "raster_end_us": 14529047560,
+              "build_us": 83,
+              "raster_us": 9220,
+              "total_us": 11066
+            },
+            {
+              "build_start_us": 14529287530,
+              "vsync_us": 14529286412,
+              "raster_start_us": 14529291091,
+              "raster_end_us": 14529349434,
+              "build_us": 3538,
+              "raster_us": 58343,
+              "total_us": 63022
+            },
+            {
+              "build_start_us": 14529337433,
+              "vsync_us": 14529336395,
+              "raster_start_us": 14529349451,
+              "raster_end_us": 14529389291,
+              "build_us": 111,
+              "raster_us": 39840,
+              "total_us": 52896
+            },
+            {
+              "build_start_us": 14529587703,
+              "vsync_us": 14529586313,
+              "raster_start_us": 14529591313,
+              "raster_end_us": 14529666022,
+              "build_us": 3588,
+              "raster_us": 74709,
+              "total_us": 79709
+            },
+            {
+              "build_start_us": 14529670496,
+              "vsync_us": 14529669619,
+              "raster_start_us": 14529670589,
+              "raster_end_us": 14529682042,
+              "build_us": 73,
+              "raster_us": 11453,
+              "total_us": 12423
+            },
+            {
+              "build_start_us": 14529920839,
+              "vsync_us": 14529919537,
+              "raster_start_us": 14529924965,
+              "raster_end_us": 14529982638,
+              "build_us": 4073,
+              "raster_us": 57673,
+              "total_us": 63101
+            },
+            {
+              "build_start_us": 14529987627,
+              "vsync_us": 14529986181,
+              "raster_start_us": 14529987724,
+              "raster_end_us": 14530002132,
+              "build_us": 78,
+              "raster_us": 14408,
+              "total_us": 15951
+            },
+            {
+              "build_start_us": 14530236987,
+              "vsync_us": 14530236099,
+              "raster_start_us": 14530240644,
+              "raster_end_us": 14530299134,
+              "build_us": 3631,
+              "raster_us": 58490,
+              "total_us": 63035
+            },
+            {
+              "build_start_us": 14530303800,
+              "vsync_us": 14530302744,
+              "raster_start_us": 14530303908,
+              "raster_end_us": 14530312933,
+              "build_us": 86,
+              "raster_us": 9025,
+              "total_us": 10189
+            },
+            {
+              "build_start_us": 14530554145,
+              "vsync_us": 14530552662,
+              "raster_start_us": 14530557741,
+              "raster_end_us": 14530615710,
+              "build_us": 3571,
+              "raster_us": 57969,
+              "total_us": 63048
+            },
+            {
+              "build_start_us": 14530604023,
+              "vsync_us": 14530602645,
+              "raster_start_us": 14530615727,
+              "raster_end_us": 14530630601,
+              "build_us": 84,
+              "raster_us": 14874,
+              "total_us": 27956
+            },
+            {
+              "build_start_us": 14530854052,
+              "vsync_us": 14530852563,
+              "raster_start_us": 14530857662,
+              "raster_end_us": 14530932313,
+              "build_us": 3587,
+              "raster_us": 74651,
+              "total_us": 79750
+            },
+            {
+              "build_start_us": 14530919973,
+              "vsync_us": 14530919208,
+              "raster_start_us": 14530932337,
+              "raster_end_us": 14530943820,
+              "build_us": 95,
+              "raster_us": 11483,
+              "total_us": 24612
+            },
+            {
+              "build_start_us": 14531170265,
+              "vsync_us": 14531169126,
+              "raster_start_us": 14531174179,
+              "raster_end_us": 14531232234,
+              "build_us": 3892,
+              "raster_us": 58055,
+              "total_us": 63108
+            },
+            {
+              "build_start_us": 14531219810,
+              "vsync_us": 14531219109,
+              "raster_start_us": 14531232254,
+              "raster_end_us": 14531244948,
+              "build_us": 79,
+              "raster_us": 12694,
+              "total_us": 25839
+            },
+            {
+              "build_start_us": 14531470219,
+              "vsync_us": 14531469027,
+              "raster_start_us": 14531473829,
+              "raster_end_us": 14531532091,
+              "build_us": 3587,
+              "raster_us": 58262,
+              "total_us": 63064
+            },
+            {
+              "build_start_us": 14531537042,
+              "vsync_us": 14531535672,
+              "raster_start_us": 14531537142,
+              "raster_end_us": 14531546505,
+              "build_us": 79,
+              "raster_us": 9363,
+              "total_us": 10833
+            },
+            {
+              "build_start_us": 14531786403,
+              "vsync_us": 14531785589,
+              "raster_start_us": 14531790262,
+              "raster_end_us": 14531848606,
+              "build_us": 3807,
+              "raster_us": 58344,
+              "total_us": 63017
+            },
+            {
+              "build_start_us": 14531854205,
+              "vsync_us": 14531852234,
+              "raster_start_us": 14531854316,
+              "raster_end_us": 14531876876,
+              "build_us": 89,
+              "raster_us": 22560,
+              "total_us": 24642
+            },
+            {
+              "build_start_us": 14532102852,
+              "vsync_us": 14532102152,
+              "raster_start_us": 14532106495,
+              "raster_end_us": 14532181895,
+              "build_us": 3618,
+              "raster_us": 75400,
+              "total_us": 79743
+            },
+            {
+              "build_start_us": 14532169718,
+              "vsync_us": 14532168797,
+              "raster_start_us": 14532181917,
+              "raster_end_us": 14532193423,
+              "build_us": 94,
+              "raster_us": 11506,
+              "total_us": 24626
+            },
+            {
+              "build_start_us": 14532419692,
+              "vsync_us": 14532418714,
+              "raster_start_us": 14532423288,
+              "raster_end_us": 14532481764,
+              "build_us": 3571,
+              "raster_us": 58476,
+              "total_us": 63050
+            },
+            {
+              "build_start_us": 14532469569,
+              "vsync_us": 14532468698,
+              "raster_start_us": 14532481781,
+              "raster_end_us": 14532495213,
+              "build_us": 75,
+              "raster_us": 13432,
+              "total_us": 26515
+            }
+          ]
+        }
+      ]
+    },
+    "busy": {
+      "resize": {
+        "samples": 64,
+        "medianMs": 74.86,
+        "p95Ms": 108.1,
+        "p99Ms": 109.8
+      },
+      "raster": {
+        "samples": 128,
+        "medianMs": 39.99,
+        "p95Ms": 86.59,
+        "p99Ms": 90.34
+      },
+      "runs": [
+        {
+          "scenario": "busy",
+          "run": "1",
+          "trace": false,
+          "elapsed_us": 9481537,
+          "cpu_us": 1468750,
+          "rss_before": 906440704,
+          "rss_after": 965279744,
+          "dpr": 1.0,
+          "steps": [
+            {
+              "step": 0,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14477210560,
+              "ui_end_us": 14477271374
+            },
+            {
+              "step": 1,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14477512706,
+              "ui_end_us": 14477554629
+            },
+            {
+              "step": 2,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14477795951,
+              "ui_end_us": 14477887739
+            },
+            {
+              "step": 3,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14478129059,
+              "ui_end_us": 14478170979
+            },
+            {
+              "step": 4,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14478412272,
+              "ui_end_us": 14478471167
+            },
+            {
+              "step": 5,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14478712456,
+              "ui_end_us": 14478754421
+            },
+            {
+              "step": 6,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14478995687,
+              "ui_end_us": 14479070579
+            },
+            {
+              "step": 7,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14479311848,
+              "ui_end_us": 14479353811
+            },
+            {
+              "step": 8,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14479595091,
+              "ui_end_us": 14479654000
+            },
+            {
+              "step": 9,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14479895330,
+              "ui_end_us": 14479937263
+            },
+            {
+              "step": 10,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14480178521,
+              "ui_end_us": 14480254462
+            },
+            {
+              "step": 11,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14480495728,
+              "ui_end_us": 14480536659
+            },
+            {
+              "step": 12,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14480777915,
+              "ui_end_us": 14480836844
+            },
+            {
+              "step": 13,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14481078113,
+              "ui_end_us": 14481120082
+            },
+            {
+              "step": 14,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14481361409,
+              "ui_end_us": 14481437246
+            },
+            {
+              "step": 15,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14481678565,
+              "ui_end_us": 14481719489
+            },
+            {
+              "step": 16,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14481960816,
+              "ui_end_us": 14482019677
+            },
+            {
+              "step": 17,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14482260974,
+              "ui_end_us": 14482303921
+            },
+            {
+              "step": 18,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14482545191,
+              "ui_end_us": 14482619342
+            },
+            {
+              "step": 19,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14482860359,
+              "ui_end_us": 14482902308
+            },
+            {
+              "step": 20,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14483143594,
+              "ui_end_us": 14483202516
+            },
+            {
+              "step": 21,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14483443784,
+              "ui_end_us": 14483485749
+            },
+            {
+              "step": 22,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14483727072,
+              "ui_end_us": 14483802902
+            },
+            {
+              "step": 23,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14484044174,
+              "ui_end_us": 14484085159
+            },
+            {
+              "step": 24,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14484326476,
+              "ui_end_us": 14484386348
+            },
+            {
+              "step": 25,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14484627674,
+              "ui_end_us": 14484669590
+            },
+            {
+              "step": 26,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14484910861,
+              "ui_end_us": 14484984762
+            },
+            {
+              "step": 27,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14485226008,
+              "ui_end_us": 14485268981
+            },
+            {
+              "step": 28,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14485510285,
+              "ui_end_us": 14485569173
+            },
+            {
+              "step": 29,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14485810479,
+              "ui_end_us": 14485851429
+            },
+            {
+              "step": 30,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14486092727,
+              "ui_end_us": 14486168582
+            },
+            {
+              "step": 31,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14486409905,
+              "ui_end_us": 14486450827
+            }
+          ],
+          "frames": [
+            {
+              "build_start_us": 14477221411,
+              "vsync_us": 14477220209,
+              "raster_start_us": 14477226447,
+              "raster_end_us": 14477283488,
+              "build_us": 4984,
+              "raster_us": 57041,
+              "total_us": 63279
+            },
+            {
+              "build_start_us": 14477271272,
+              "vsync_us": 14477270192,
+              "raster_start_us": 14477283510,
+              "raster_end_us": 14477300555,
+              "build_us": 74,
+              "raster_us": 17045,
+              "total_us": 30363
+            },
+            {
+              "build_start_us": 14477521617,
+              "vsync_us": 14477520110,
+              "raster_start_us": 14477526527,
+              "raster_end_us": 14477566514,
+              "build_us": 4881,
+              "raster_us": 39987,
+              "total_us": 46404
+            },
+            {
+              "build_start_us": 14477554517,
+              "vsync_us": 14477553432,
+              "raster_start_us": 14477566540,
+              "raster_end_us": 14477585456,
+              "build_us": 82,
+              "raster_us": 18916,
+              "total_us": 32024
+            },
+            {
+              "build_start_us": 14477804876,
+              "vsync_us": 14477803350,
+              "raster_start_us": 14477810546,
+              "raster_end_us": 14477899732,
+              "build_us": 5618,
+              "raster_us": 89186,
+              "total_us": 96382
+            },
+            {
+              "build_start_us": 14477887630,
+              "vsync_us": 14477886656,
+              "raster_start_us": 14477899751,
+              "raster_end_us": 14477926993,
+              "build_us": 80,
+              "raster_us": 27242,
+              "total_us": 40337
+            },
+            {
+              "build_start_us": 14478137999,
+              "vsync_us": 14478136574,
+              "raster_start_us": 14478143257,
+              "raster_end_us": 14478183209,
+              "build_us": 5207,
+              "raster_us": 39952,
+              "total_us": 46635
+            },
+            {
+              "build_start_us": 14478170862,
+              "vsync_us": 14478169896,
+              "raster_start_us": 14478183228,
+              "raster_end_us": 14478205610,
+              "build_us": 87,
+              "raster_us": 22382,
+              "total_us": 35714
+            },
+            {
+              "build_start_us": 14478421220,
+              "vsync_us": 14478419814,
+              "raster_start_us": 14478426152,
+              "raster_end_us": 14478483125,
+              "build_us": 4881,
+              "raster_us": 56973,
+              "total_us": 63311
+            },
+            {
+              "build_start_us": 14478471052,
+              "vsync_us": 14478469797,
+              "raster_start_us": 14478483143,
+              "raster_end_us": 14478499391,
+              "build_us": 86,
+              "raster_us": 16248,
+              "total_us": 29594
+            },
+            {
+              "build_start_us": 14478720425,
+              "vsync_us": 14478719715,
+              "raster_start_us": 14478725404,
+              "raster_end_us": 14478766440,
+              "build_us": 4925,
+              "raster_us": 41036,
+              "total_us": 46725
+            },
+            {
+              "build_start_us": 14478754306,
+              "vsync_us": 14478753038,
+              "raster_start_us": 14478766466,
+              "raster_end_us": 14478796488,
+              "build_us": 87,
+              "raster_us": 30022,
+              "total_us": 43450
+            },
+            {
+              "build_start_us": 14479003671,
+              "vsync_us": 14479002955,
+              "raster_start_us": 14479008973,
+              "raster_end_us": 14479082994,
+              "build_us": 5250,
+              "raster_us": 74021,
+              "total_us": 80039
+            },
+            {
+              "build_start_us": 14479070466,
+              "vsync_us": 14479069600,
+              "raster_start_us": 14479083021,
+              "raster_end_us": 14479109941,
+              "build_us": 77,
+              "raster_us": 26920,
+              "total_us": 40341
+            },
+            {
+              "build_start_us": 14479320789,
+              "vsync_us": 14479319518,
+              "raster_start_us": 14479325886,
+              "raster_end_us": 14479366235,
+              "build_us": 5045,
+              "raster_us": 40349,
+              "total_us": 46717
+            },
+            {
+              "build_start_us": 14479353706,
+              "vsync_us": 14479352840,
+              "raster_start_us": 14479366262,
+              "raster_end_us": 14479389087,
+              "build_us": 76,
+              "raster_us": 22825,
+              "total_us": 36247
+            },
+            {
+              "build_start_us": 14479604067,
+              "vsync_us": 14479602758,
+              "raster_start_us": 14479609092,
+              "raster_end_us": 14479665818,
+              "build_us": 5004,
+              "raster_us": 56726,
+              "total_us": 63060
+            },
+            {
+              "build_start_us": 14479653894,
+              "vsync_us": 14479652742,
+              "raster_start_us": 14479665837,
+              "raster_end_us": 14479682153,
+              "build_us": 76,
+              "raster_us": 16316,
+              "total_us": 29411
+            },
+            {
+              "build_start_us": 14479904302,
+              "vsync_us": 14479902659,
+              "raster_start_us": 14479909186,
+              "raster_end_us": 14479949331,
+              "build_us": 4831,
+              "raster_us": 40145,
+              "total_us": 46672
+            },
+            {
+              "build_start_us": 14479937146,
+              "vsync_us": 14479935982,
+              "raster_start_us": 14479949350,
+              "raster_end_us": 14479979136,
+              "build_us": 89,
+              "raster_us": 29786,
+              "total_us": 43154
+            },
+            {
+              "build_start_us": 14480187481,
+              "vsync_us": 14480185899,
+              "raster_start_us": 14480192837,
+              "raster_end_us": 14480265641,
+              "build_us": 5304,
+              "raster_us": 72804,
+              "total_us": 79742
+            },
+            {
+              "build_start_us": 14480254348,
+              "vsync_us": 14480252544,
+              "raster_start_us": 14480265661,
+              "raster_end_us": 14480291913,
+              "build_us": 85,
+              "raster_us": 26252,
+              "total_us": 39369
+            },
+            {
+              "build_start_us": 14480503648,
+              "vsync_us": 14480502462,
+              "raster_start_us": 14480508783,
+              "raster_end_us": 14480549095,
+              "build_us": 5112,
+              "raster_us": 40312,
+              "total_us": 46633
+            },
+            {
+              "build_start_us": 14480536543,
+              "vsync_us": 14480535784,
+              "raster_start_us": 14480549118,
+              "raster_end_us": 14480571470,
+              "build_us": 84,
+              "raster_us": 22352,
+              "total_us": 35686
+            },
+            {
+              "build_start_us": 14480786880,
+              "vsync_us": 14480785702,
+              "raster_start_us": 14480791893,
+              "raster_end_us": 14480848992,
+              "build_us": 4960,
+              "raster_us": 57099,
+              "total_us": 63290
+            },
+            {
+              "build_start_us": 14480836728,
+              "vsync_us": 14480835686,
+              "raster_start_us": 14480849011,
+              "raster_end_us": 14480865094,
+              "build_us": 80,
+              "raster_us": 16083,
+              "total_us": 29408
+            },
+            {
+              "build_start_us": 14481087075,
+              "vsync_us": 14481085603,
+              "raster_start_us": 14481092023,
+              "raster_end_us": 14481132013,
+              "build_us": 4895,
+              "raster_us": 39990,
+              "total_us": 46410
+            },
+            {
+              "build_start_us": 14481119978,
+              "vsync_us": 14481118926,
+              "raster_start_us": 14481132032,
+              "raster_end_us": 14481161409,
+              "build_us": 76,
+              "raster_us": 29377,
+              "total_us": 42483
+            },
+            {
+              "build_start_us": 14481370351,
+              "vsync_us": 14481368844,
+              "raster_start_us": 14481375850,
+              "raster_end_us": 14481448840,
+              "build_us": 5446,
+              "raster_us": 72990,
+              "total_us": 79996
+            },
+            {
+              "build_start_us": 14481437129,
+              "vsync_us": 14481435488,
+              "raster_start_us": 14481448858,
+              "raster_end_us": 14481474781,
+              "build_us": 88,
+              "raster_us": 25923,
+              "total_us": 39293
+            },
+            {
+              "build_start_us": 14481686547,
+              "vsync_us": 14481685406,
+              "raster_start_us": 14481691614,
+              "raster_end_us": 14481731801,
+              "build_us": 5045,
+              "raster_us": 40187,
+              "total_us": 46395
+            },
+            {
+              "build_start_us": 14481719374,
+              "vsync_us": 14481718728,
+              "raster_start_us": 14481731819,
+              "raster_end_us": 14481754792,
+              "build_us": 87,
+              "raster_us": 22973,
+              "total_us": 36064
+            },
+            {
+              "build_start_us": 14481969741,
+              "vsync_us": 14481968646,
+              "raster_start_us": 14481974700,
+              "raster_end_us": 14482031711,
+              "build_us": 4908,
+              "raster_us": 57011,
+              "total_us": 63065
+            },
+            {
+              "build_start_us": 14482019569,
+              "vsync_us": 14482018630,
+              "raster_start_us": 14482031730,
+              "raster_end_us": 14482047882,
+              "build_us": 79,
+              "raster_us": 16152,
+              "total_us": 29252
+            },
+            {
+              "build_start_us": 14482269925,
+              "vsync_us": 14482268548,
+              "raster_start_us": 14482274848,
+              "raster_end_us": 14482315176,
+              "build_us": 4886,
+              "raster_us": 40328,
+              "total_us": 46628
+            },
+            {
+              "build_start_us": 14482303810,
+              "vsync_us": 14482301870,
+              "raster_start_us": 14482315194,
+              "raster_end_us": 14482363556,
+              "build_us": 81,
+              "raster_us": 48362,
+              "total_us": 61686
+            },
+            {
+              "build_start_us": 14482553142,
+              "vsync_us": 14482551788,
+              "raster_start_us": 14482558785,
+              "raster_end_us": 14482631762,
+              "build_us": 5618,
+              "raster_us": 72977,
+              "total_us": 79974
+            },
+            {
+              "build_start_us": 14482619107,
+              "vsync_us": 14482618432,
+              "raster_start_us": 14482631786,
+              "raster_end_us": 14482658718,
+              "build_us": 181,
+              "raster_us": 26932,
+              "total_us": 40286
+            },
+            {
+              "build_start_us": 14482869325,
+              "vsync_us": 14482868350,
+              "raster_start_us": 14482874463,
+              "raster_end_us": 14482915016,
+              "build_us": 5083,
+              "raster_us": 40553,
+              "total_us": 46666
+            },
+            {
+              "build_start_us": 14482902203,
+              "vsync_us": 14482901673,
+              "raster_start_us": 14482915040,
+              "raster_end_us": 14482936959,
+              "build_us": 77,
+              "raster_us": 21919,
+              "total_us": 35286
+            },
+            {
+              "build_start_us": 14483152580,
+              "vsync_us": 14483151590,
+              "raster_start_us": 14483157485,
+              "raster_end_us": 14483214961,
+              "build_us": 4853,
+              "raster_us": 57476,
+              "total_us": 63371
+            },
+            {
+              "build_start_us": 14483202404,
+              "vsync_us": 14483201574,
+              "raster_start_us": 14483214988,
+              "raster_end_us": 14483231293,
+              "build_us": 82,
+              "raster_us": 16305,
+              "total_us": 29719
+            },
+            {
+              "build_start_us": 14483452748,
+              "vsync_us": 14483451492,
+              "raster_start_us": 14483457669,
+              "raster_end_us": 14483498181,
+              "build_us": 4865,
+              "raster_us": 40512,
+              "total_us": 46689
+            },
+            {
+              "build_start_us": 14483485644,
+              "vsync_us": 14483484814,
+              "raster_start_us": 14483498208,
+              "raster_end_us": 14483525214,
+              "build_us": 75,
+              "raster_us": 27006,
+              "total_us": 40400
+            },
+            {
+              "build_start_us": 14483735998,
+              "vsync_us": 14483734732,
+              "raster_start_us": 14483741354,
+              "raster_end_us": 14483814693,
+              "build_us": 5300,
+              "raster_us": 73339,
+              "total_us": 79961
+            },
+            {
+              "build_start_us": 14483802798,
+              "vsync_us": 14483801377,
+              "raster_start_us": 14483814714,
+              "raster_end_us": 14483840700,
+              "build_us": 77,
+              "raster_us": 25986,
+              "total_us": 39323
+            },
+            {
+              "build_start_us": 14484052143,
+              "vsync_us": 14484051294,
+              "raster_start_us": 14484057221,
+              "raster_end_us": 14484097719,
+              "build_us": 5053,
+              "raster_us": 40498,
+              "total_us": 46425
+            },
+            {
+              "build_start_us": 14484085046,
+              "vsync_us": 14484084617,
+              "raster_start_us": 14484097739,
+              "raster_end_us": 14484120612,
+              "build_us": 77,
+              "raster_us": 22873,
+              "total_us": 35995
+            },
+            {
+              "build_start_us": 14484335429,
+              "vsync_us": 14484334535,
+              "raster_start_us": 14484340316,
+              "raster_end_us": 14484397608,
+              "build_us": 4863,
+              "raster_us": 57292,
+              "total_us": 63073
+            },
+            {
+              "build_start_us": 14484386237,
+              "vsync_us": 14484384518,
+              "raster_start_us": 14484397626,
+              "raster_end_us": 14484413657,
+              "build_us": 82,
+              "raster_us": 16031,
+              "total_us": 29139
+            },
+            {
+              "build_start_us": 14484635595,
+              "vsync_us": 14484634436,
+              "raster_start_us": 14484640573,
+              "raster_end_us": 14484681081,
+              "build_us": 4926,
+              "raster_us": 40508,
+              "total_us": 46645
+            },
+            {
+              "build_start_us": 14484669479,
+              "vsync_us": 14484667758,
+              "raster_start_us": 14484681100,
+              "raster_end_us": 14484707667,
+              "build_us": 78,
+              "raster_us": 26567,
+              "total_us": 39909
+            },
+            {
+              "build_start_us": 14484918805,
+              "vsync_us": 14484917676,
+              "raster_start_us": 14484924367,
+              "raster_end_us": 14484997405,
+              "build_us": 5508,
+              "raster_us": 73038,
+              "total_us": 79729
+            },
+            {
+              "build_start_us": 14484984646,
+              "vsync_us": 14484984321,
+              "raster_start_us": 14484997424,
+              "raster_end_us": 14485023728,
+              "build_us": 87,
+              "raster_us": 26304,
+              "total_us": 39407
+            },
+            {
+              "build_start_us": 14485235006,
+              "vsync_us": 14485234239,
+              "raster_start_us": 14485240394,
+              "raster_end_us": 14485280880,
+              "build_us": 5338,
+              "raster_us": 40486,
+              "total_us": 46641
+            },
+            {
+              "build_start_us": 14485268873,
+              "vsync_us": 14485267561,
+              "raster_start_us": 14485280900,
+              "raster_end_us": 14485302894,
+              "build_us": 79,
+              "raster_us": 21994,
+              "total_us": 35333
+            },
+            {
+              "build_start_us": 14485518235,
+              "vsync_us": 14485517479,
+              "raster_start_us": 14485523320,
+              "raster_end_us": 14485580768,
+              "build_us": 5062,
+              "raster_us": 57448,
+              "total_us": 63289
+            },
+            {
+              "build_start_us": 14485569069,
+              "vsync_us": 14485567462,
+              "raster_start_us": 14485580793,
+              "raster_end_us": 14485597280,
+              "build_us": 76,
+              "raster_us": 16487,
+              "total_us": 29818
+            },
+            {
+              "build_start_us": 14485818413,
+              "vsync_us": 14485817380,
+              "raster_start_us": 14485823245,
+              "raster_end_us": 14485863770,
+              "build_us": 4807,
+              "raster_us": 40525,
+              "total_us": 46390
+            },
+            {
+              "build_start_us": 14485851318,
+              "vsync_us": 14485850702,
+              "raster_start_us": 14485863789,
+              "raster_end_us": 14485894683,
+              "build_us": 82,
+              "raster_us": 30894,
+              "total_us": 43981
+            },
+            {
+              "build_start_us": 14486101674,
+              "vsync_us": 14486100620,
+              "raster_start_us": 14486107003,
+              "raster_end_us": 14486180604,
+              "build_us": 5303,
+              "raster_us": 73601,
+              "total_us": 79984
+            },
+            {
+              "build_start_us": 14486168473,
+              "vsync_us": 14486167265,
+              "raster_start_us": 14486180623,
+              "raster_end_us": 14486206889,
+              "build_us": 79,
+              "raster_us": 26266,
+              "total_us": 39624
+            },
+            {
+              "build_start_us": 14486417884,
+              "vsync_us": 14486417183,
+              "raster_start_us": 14486423030,
+              "raster_end_us": 14486463580,
+              "build_us": 5090,
+              "raster_us": 40550,
+              "total_us": 46397
+            },
+            {
+              "build_start_us": 14486450716,
+              "vsync_us": 14486450505,
+              "raster_start_us": 14486463598,
+              "raster_end_us": 14486486671,
+              "build_us": 82,
+              "raster_us": 23073,
+              "total_us": 36166
+            }
+          ]
+        },
+        {
+          "scenario": "busy",
+          "run": "2",
+          "trace": false,
+          "elapsed_us": 10437127,
+          "cpu_us": 1578125,
+          "rss_before": 906760192,
+          "rss_after": 964489216,
+          "dpr": 1.0,
+          "steps": [
+            {
+              "step": 0,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14499015625,
+              "ui_end_us": 14499097398
+            },
+            {
+              "step": 1,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14499338752,
+              "ui_end_us": 14499414521
+            },
+            {
+              "step": 2,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14499655867,
+              "ui_end_us": 14499763967
+            },
+            {
+              "step": 3,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14500004867,
+              "ui_end_us": 14500080259
+            },
+            {
+              "step": 4,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14500321496,
+              "ui_end_us": 14500397369
+            },
+            {
+              "step": 5,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14500639286,
+              "ui_end_us": 14500713128
+            },
+            {
+              "step": 6,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14500954402,
+              "ui_end_us": 14501047258
+            },
+            {
+              "step": 7,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14501289087,
+              "ui_end_us": 14501362949
+            },
+            {
+              "step": 8,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14501604219,
+              "ui_end_us": 14501697060
+            },
+            {
+              "step": 9,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14501938351,
+              "ui_end_us": 14502012421
+            },
+            {
+              "step": 10,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14502254227,
+              "ui_end_us": 14502346098
+            },
+            {
+              "step": 11,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14502587372,
+              "ui_end_us": 14502663235
+            },
+            {
+              "step": 12,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14502904535,
+              "ui_end_us": 14502996365
+            },
+            {
+              "step": 13,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14503238202,
+              "ui_end_us": 14503313115
+            },
+            {
+              "step": 14,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14503554354,
+              "ui_end_us": 14503646278
+            },
+            {
+              "step": 15,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14503887856,
+              "ui_end_us": 14503962706
+            },
+            {
+              "step": 16,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14504203965,
+              "ui_end_us": 14504295821
+            },
+            {
+              "step": 17,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14504537075,
+              "ui_end_us": 14504611986
+            },
+            {
+              "step": 18,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14504852243,
+              "ui_end_us": 14504962048
+            },
+            {
+              "step": 19,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14505203310,
+              "ui_end_us": 14505279198
+            },
+            {
+              "step": 20,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14505520560,
+              "ui_end_us": 14505611876
+            },
+            {
+              "step": 21,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14505853472,
+              "ui_end_us": 14505928329
+            },
+            {
+              "step": 22,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14506169733,
+              "ui_end_us": 14506278410
+            },
+            {
+              "step": 23,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14506519226,
+              "ui_end_us": 14506595002
+            },
+            {
+              "step": 24,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14506836054,
+              "ui_end_us": 14506910915
+            },
+            {
+              "step": 25,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14507151346,
+              "ui_end_us": 14507227980
+            },
+            {
+              "step": 26,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14507468633,
+              "ui_end_us": 14507578400
+            },
+            {
+              "step": 27,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14507820148,
+              "ui_end_us": 14507895076
+            },
+            {
+              "step": 28,
+              "w": 1024,
+              "h": 768,
+              "from_us": 14508136358,
+              "ui_end_us": 14508227078
+            },
+            {
+              "step": 29,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14508468437,
+              "ui_end_us": 14508544183
+            },
+            {
+              "step": 30,
+              "w": 1920,
+              "h": 1080,
+              "from_us": 14508785560,
+              "ui_end_us": 14508893654
+            },
+            {
+              "step": 31,
+              "w": 1366,
+              "h": 768,
+              "from_us": 14509134929,
+              "ui_end_us": 14509211384
+            }
+          ],
+          "frames": [
+            {
+              "build_start_us": 14499030488,
+              "vsync_us": 14499029700,
+              "raster_start_us": 14499035539,
+              "raster_end_us": 14499092721,
+              "build_us": 5026,
+              "raster_us": 57182,
+              "total_us": 63021
+            },
+            {
+              "build_start_us": 14499097295,
+              "vsync_us": 14499096344,
+              "raster_start_us": 14499097388,
+              "raster_end_us": 14499114243,
+              "build_us": 72,
+              "raster_us": 16855,
+              "total_us": 17899
+            },
+            {
+              "build_start_us": 14499347689,
+              "vsync_us": 14499346262,
+              "raster_start_us": 14499352728,
+              "raster_end_us": 14499409313,
+              "build_us": 4987,
+              "raster_us": 56585,
+              "total_us": 63051
+            },
+            {
+              "build_start_us": 14499414422,
+              "vsync_us": 14499412907,
+              "raster_start_us": 14499414507,
+              "raster_end_us": 14499433173,
+              "build_us": 71,
+              "raster_us": 18666,
+              "total_us": 20266
+            },
+            {
+              "build_start_us": 14499663354,
+              "vsync_us": 14499662825,
+              "raster_start_us": 14499672667,
+              "raster_end_us": 14499776629,
+              "build_us": 9259,
+              "raster_us": 103962,
+              "total_us": 113804
+            },
+            {
+              "build_start_us": 14499763786,
+              "vsync_us": 14499762792,
+              "raster_start_us": 14499776696,
+              "raster_end_us": 14499806863,
+              "build_us": 131,
+              "raster_us": 30167,
+              "total_us": 44071
+            },
+            {
+              "build_start_us": 14500012924,
+              "vsync_us": 14500012710,
+              "raster_start_us": 14500017985,
+              "raster_end_us": 14500075904,
+              "build_us": 5037,
+              "raster_us": 57919,
+              "total_us": 63194
+            },
+            {
+              "build_start_us": 14500080155,
+              "vsync_us": 14500079354,
+              "raster_start_us": 14500080279,
+              "raster_end_us": 14500103287,
+              "build_us": 79,
+              "raster_us": 23008,
+              "total_us": 23933
+            },
+            {
+              "build_start_us": 14500330441,
+              "vsync_us": 14500329272,
+              "raster_start_us": 14500335327,
+              "raster_end_us": 14500408993,
+              "build_us": 4860,
+              "raster_us": 73666,
+              "total_us": 79721
+            },
+            {
+              "build_start_us": 14500397259,
+              "vsync_us": 14500395917,
+              "raster_start_us": 14500409011,
+              "raster_end_us": 14500425462,
+              "build_us": 74,
+              "raster_us": 16451,
+              "total_us": 29545
+            },
+            {
+              "build_start_us": 14500647233,
+              "vsync_us": 14500645835,
+              "raster_start_us": 14500652252,
+              "raster_end_us": 14500708911,
+              "build_us": 4966,
+              "raster_us": 56659,
+              "total_us": 63076
+            },
+            {
+              "build_start_us": 14500713025,
+              "vsync_us": 14500712479,
+              "raster_start_us": 14500713115,
+              "raster_end_us": 14500742599,
+              "build_us": 73,
+              "raster_us": 29484,
+              "total_us": 30120
+            },
+            {
+              "build_start_us": 14500963384,
+              "vsync_us": 14500962397,
+              "raster_start_us": 14500968787,
+              "raster_end_us": 14501058767,
+              "build_us": 5347,
+              "raster_us": 89980,
+              "total_us": 96370
+            },
+            {
+              "build_start_us": 14501047143,
+              "vsync_us": 14501045703,
+              "raster_start_us": 14501058784,
+              "raster_end_us": 14501084878,
+              "build_us": 78,
+              "raster_us": 26094,
+              "total_us": 39175
+            },
+            {
+              "build_start_us": 14501297037,
+              "vsync_us": 14501295621,
+              "raster_start_us": 14501302236,
+              "raster_end_us": 14501358726,
+              "build_us": 5175,
+              "raster_us": 56490,
+              "total_us": 63105
+            },
+            {
+              "build_start_us": 14501362844,
+              "vsync_us": 14501362266,
+              "raster_start_us": 14501362938,
+              "raster_end_us": 14501385657,
+              "build_us": 74,
+              "raster_us": 22719,
+              "total_us": 23391
+            },
+            {
+              "build_start_us": 14501613196,
+              "vsync_us": 14501612183,
+              "raster_start_us": 14501618065,
+              "raster_end_us": 14501691918,
+              "build_us": 4815,
+              "raster_us": 73853,
+              "total_us": 79735
+            },
+            {
+              "build_start_us": 14501696942,
+              "vsync_us": 14501695489,
+              "raster_start_us": 14501697047,
+              "raster_end_us": 14501713404,
+              "build_us": 85,
+              "raster_us": 16357,
+              "total_us": 17915
+            },
+            {
+              "build_start_us": 14501946294,
+              "vsync_us": 14501945407,
+              "raster_start_us": 14501951240,
+              "raster_end_us": 14502008537,
+              "build_us": 4890,
+              "raster_us": 57297,
+              "total_us": 63130
+            },
+            {
+              "build_start_us": 14502012321,
+              "vsync_us": 14502012052,
+              "raster_start_us": 14502012406,
+              "raster_end_us": 14502041658,
+              "build_us": 71,
+              "raster_us": 29252,
+              "total_us": 29606
+            },
+            {
+              "build_start_us": 14502263278,
+              "vsync_us": 14502261970,
+              "raster_start_us": 14502268826,
+              "raster_end_us": 14502341914,
+              "build_us": 5490,
+              "raster_us": 73088,
+              "total_us": 79944
+            },
+            {
+              "build_start_us": 14502345991,
+              "vsync_us": 14502345275,
+              "raster_start_us": 14502346088,
+              "raster_end_us": 14502372853,
+              "build_us": 75,
+              "raster_us": 26765,
+              "total_us": 27578
+            },
+            {
+              "build_start_us": 14502596318,
+              "vsync_us": 14502595193,
+              "raster_start_us": 14502601436,
+              "raster_end_us": 14502658307,
+              "build_us": 5095,
+              "raster_us": 56871,
+              "total_us": 63114
+            },
+            {
+              "build_start_us": 14502663120,
+              "vsync_us": 14502661838,
+              "raster_start_us": 14502663216,
+              "raster_end_us": 14502686380,
+              "build_us": 74,
+              "raster_us": 23164,
+              "total_us": 24542
+            },
+            {
+              "build_start_us": 14502912487,
+              "vsync_us": 14502911756,
+              "raster_start_us": 14502917470,
+              "raster_end_us": 14502991409,
+              "build_us": 4929,
+              "raster_us": 73939,
+              "total_us": 79653
+            },
+            {
+              "build_start_us": 14502996260,
+              "vsync_us": 14502995062,
+              "raster_start_us": 14502996387,
+              "raster_end_us": 14503013394,
+              "build_us": 79,
+              "raster_us": 17007,
+              "total_us": 18332
+            },
+            {
+              "build_start_us": 14503246159,
+              "vsync_us": 14503244979,
+              "raster_start_us": 14503251087,
+              "raster_end_us": 14503308037,
+              "build_us": 4903,
+              "raster_us": 56950,
+              "total_us": 63058
+            },
+            {
+              "build_start_us": 14503312995,
+              "vsync_us": 14503311624,
+              "raster_start_us": 14503313104,
+              "raster_end_us": 14503341797,
+              "build_us": 90,
+              "raster_us": 28693,
+              "total_us": 30173
+            },
+            {
+              "build_start_us": 14503562326,
+              "vsync_us": 14503561542,
+              "raster_start_us": 14503567647,
+              "raster_end_us": 14503657915,
+              "build_us": 5296,
+              "raster_us": 90268,
+              "total_us": 96373
+            },
+            {
+              "build_start_us": 14503646149,
+              "vsync_us": 14503644848,
+              "raster_start_us": 14503657939,
+              "raster_end_us": 14503684200,
+              "build_us": 93,
+              "raster_us": 26261,
+              "total_us": 39352
+            },
+            {
+              "build_start_us": 14503895786,
+              "vsync_us": 14503894766,
+              "raster_start_us": 14503900973,
+              "raster_end_us": 14503957855,
+              "build_us": 5162,
+              "raster_us": 56882,
+              "total_us": 63089
+            },
+            {
+              "build_start_us": 14503962601,
+              "vsync_us": 14503961410,
+              "raster_start_us": 14503962693,
+              "raster_end_us": 14503985492,
+              "build_us": 74,
+              "raster_us": 22799,
+              "total_us": 24082
+            },
+            {
+              "build_start_us": 14504212949,
+              "vsync_us": 14504211328,
+              "raster_start_us": 14504218170,
+              "raster_end_us": 14504291094,
+              "build_us": 5196,
+              "raster_us": 72924,
+              "total_us": 79766
+            },
+            {
+              "build_start_us": 14504295713,
+              "vsync_us": 14504294634,
+              "raster_start_us": 14504295810,
+              "raster_end_us": 14504313918,
+              "build_us": 74,
+              "raster_us": 18108,
+              "total_us": 19284
+            },
+            {
+              "build_start_us": 14504546078,
+              "vsync_us": 14504544552,
+              "raster_start_us": 14504551619,
+              "raster_end_us": 14504607663,
+              "build_us": 5510,
+              "raster_us": 56044,
+              "total_us": 63111
+            },
+            {
+              "build_start_us": 14504611878,
+              "vsync_us": 14504611197,
+              "raster_start_us": 14504611974,
+              "raster_end_us": 14504642098,
+              "build_us": 76,
+              "raster_us": 30124,
+              "total_us": 30901
+            },
+            {
+              "build_start_us": 14504862234,
+              "vsync_us": 14504861114,
+              "raster_start_us": 14504867967,
+              "raster_end_us": 14504957541,
+              "build_us": 5707,
+              "raster_us": 89574,
+              "total_us": 96427
+            },
+            {
+              "build_start_us": 14504961939,
+              "vsync_us": 14504961082,
+              "raster_start_us": 14504962040,
+              "raster_end_us": 14504989530,
+              "build_us": 76,
+              "raster_us": 27490,
+              "total_us": 28448
+            },
+            {
+              "build_start_us": 14505212278,
+              "vsync_us": 14505210999,
+              "raster_start_us": 14505217677,
+              "raster_end_us": 14505274094,
+              "build_us": 5372,
+              "raster_us": 56417,
+              "total_us": 63095
+            },
+            {
+              "build_start_us": 14505279083,
+              "vsync_us": 14505277644,
+              "raster_start_us": 14505279182,
+              "raster_end_us": 14505303964,
+              "build_us": 78,
+              "raster_us": 24782,
+              "total_us": 26320
+            },
+            {
+              "build_start_us": 14505528541,
+              "vsync_us": 14505527562,
+              "raster_start_us": 14505533869,
+              "raster_end_us": 14505607391,
+              "build_us": 5281,
+              "raster_us": 73522,
+              "total_us": 79829
+            },
+            {
+              "build_start_us": 14505611767,
+              "vsync_us": 14505610868,
+              "raster_start_us": 14505611902,
+              "raster_end_us": 14505628938,
+              "build_us": 81,
+              "raster_us": 17036,
+              "total_us": 18070
+            },
+            {
+              "build_start_us": 14505861891,
+              "vsync_us": 14505860786,
+              "raster_start_us": 14505867144,
+              "raster_end_us": 14505923936,
+              "build_us": 5228,
+              "raster_us": 56792,
+              "total_us": 63150
+            },
+            {
+              "build_start_us": 14505928233,
+              "vsync_us": 14505927430,
+              "raster_start_us": 14505928352,
+              "raster_end_us": 14505957082,
+              "build_us": 71,
+              "raster_us": 28730,
+              "total_us": 29652
+            },
+            {
+              "build_start_us": 14506178647,
+              "vsync_us": 14506177348,
+              "raster_start_us": 14506188387,
+              "raster_end_us": 14506273868,
+              "build_us": 9667,
+              "raster_us": 85481,
+              "total_us": 96520
+            },
+            {
+              "build_start_us": 14506278151,
+              "vsync_us": 14506277315,
+              "raster_start_us": 14506278444,
+              "raster_end_us": 14506315487,
+              "build_us": 179,
+              "raster_us": 37043,
+              "total_us": 38172
+            },
+            {
+              "build_start_us": 14506527924,
+              "vsync_us": 14506527233,
+              "raster_start_us": 14506535391,
+              "raster_end_us": 14506590358,
+              "build_us": 7412,
+              "raster_us": 54967,
+              "total_us": 63125
+            },
+            {
+              "build_start_us": 14506594896,
+              "vsync_us": 14506593878,
+              "raster_start_us": 14506595026,
+              "raster_end_us": 14506620738,
+              "build_us": 77,
+              "raster_us": 25712,
+              "total_us": 26860
+            },
+            {
+              "build_start_us": 14506844093,
+              "vsync_us": 14506843795,
+              "raster_start_us": 14506849062,
+              "raster_end_us": 14506923788,
+              "build_us": 4912,
+              "raster_us": 74726,
+              "total_us": 79993
+            },
+            {
+              "build_start_us": 14506910631,
+              "vsync_us": 14506910440,
+              "raster_start_us": 14506923814,
+              "raster_end_us": 14506940877,
+              "build_us": 189,
+              "raster_us": 17063,
+              "total_us": 30437
+            },
+            {
+              "build_start_us": 14507161387,
+              "vsync_us": 14507160358,
+              "raster_start_us": 14507168128,
+              "raster_end_us": 14507223464,
+              "build_us": 6712,
+              "raster_us": 55336,
+              "total_us": 63106
+            },
+            {
+              "build_start_us": 14507227875,
+              "vsync_us": 14507227003,
+              "raster_start_us": 14507227975,
+              "raster_end_us": 14507282631,
+              "build_us": 72,
+              "raster_us": 54656,
+              "total_us": 55628
+            },
+            {
+              "build_start_us": 14507477593,
+              "vsync_us": 14507476920,
+              "raster_start_us": 14507482987,
+              "raster_end_us": 14507573329,
+              "build_us": 5343,
+              "raster_us": 90342,
+              "total_us": 96409
+            },
+            {
+              "build_start_us": 14507578294,
+              "vsync_us": 14507576888,
+              "raster_start_us": 14507578394,
+              "raster_end_us": 14507605695,
+              "build_us": 75,
+              "raster_us": 27301,
+              "total_us": 28807
+            },
+            {
+              "build_start_us": 14507828161,
+              "vsync_us": 14507826805,
+              "raster_start_us": 14507833668,
+              "raster_end_us": 14507889880,
+              "build_us": 5483,
+              "raster_us": 56212,
+              "total_us": 63075
+            },
+            {
+              "build_start_us": 14507894944,
+              "vsync_us": 14507893450,
+              "raster_start_us": 14507895042,
+              "raster_end_us": 14507917899,
+              "build_us": 77,
+              "raster_us": 22857,
+              "total_us": 24449
+            },
+            {
+              "build_start_us": 14508143697,
+              "vsync_us": 14508143368,
+              "raster_start_us": 14508152476,
+              "raster_end_us": 14508223255,
+              "build_us": 8725,
+              "raster_us": 70779,
+              "total_us": 79887
+            },
+            {
+              "build_start_us": 14508226977,
+              "vsync_us": 14508226674,
+              "raster_start_us": 14508227103,
+              "raster_end_us": 14508244174,
+              "build_us": 73,
+              "raster_us": 17071,
+              "total_us": 17500
+            },
+            {
+              "build_start_us": 14508477692,
+              "vsync_us": 14508476592,
+              "raster_start_us": 14508485401,
+              "raster_end_us": 14508540195,
+              "build_us": 7656,
+              "raster_us": 54794,
+              "total_us": 63603
+            },
+            {
+              "build_start_us": 14508544082,
+              "vsync_us": 14508543236,
+              "raster_start_us": 14508544203,
+              "raster_end_us": 14508574259,
+              "build_us": 77,
+              "raster_us": 30056,
+              "total_us": 31023
+            },
+            {
+              "build_start_us": 14508793855,
+              "vsync_us": 14508793154,
+              "raster_start_us": 14508803054,
+              "raster_end_us": 14508889644,
+              "build_us": 9147,
+              "raster_us": 86590,
+              "total_us": 96490
+            },
+            {
+              "build_start_us": 14508893549,
+              "vsync_us": 14508893121,
+              "raster_start_us": 14508893677,
+              "raster_end_us": 14508920039,
+              "build_us": 80,
+              "raster_us": 26362,
+              "total_us": 26918
+            },
+            {
+              "build_start_us": 14509143414,
+              "vsync_us": 14509143039,
+              "raster_start_us": 14509148605,
+              "raster_end_us": 14509206216,
+              "build_us": 5138,
+              "raster_us": 57611,
+              "total_us": 63177
+            },
+            {
+              "build_start_us": 14509211272,
+              "vsync_us": 14509209684,
+              "raster_start_us": 14509211411,
+              "raster_end_us": 14509236060,
+              "build_us": 83,
+              "raster_us": 24649,
+              "total_us": 26376
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
