@@ -16,6 +16,7 @@ void main() {
     store = LocalDatabase(
       path: '${directory.path}/test.sqlite',
       factory: databaseFactoryFfi,
+      syntheticTraining: true,
     );
     repository = SqlitePatientRepository(store);
   });
@@ -23,6 +24,38 @@ void main() {
     await store.close();
     await directory.delete(recursive: true);
   });
+  test(
+    'fresh non-training database stays empty and ineligible on reopen',
+    () async {
+      final clean = LocalDatabase(
+        path: '${directory.path}/clean.sqlite',
+        factory: databaseFactoryFfi,
+      );
+      addTearDown(clean.close);
+      for (var opening = 0; opening < 2; opening++) {
+        final db = await clean.database;
+        for (final table in [
+          'patients',
+          'visits',
+          'appointments',
+          'organizations',
+          'branches',
+          'synthetic_patients',
+          'training_doctors',
+          'training_bookings',
+          'local_branch_context',
+        ]) {
+          expect(await db.query(table), isEmpty, reason: table);
+        }
+        expect(
+          (await db.query('training_runtime')).single['synthetic_eligible'],
+          0,
+        );
+        expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+        await clean.close();
+      }
+    },
+  );
   test('create update retrieve and reopen without reseeding', () async {
     expect((await repository.getPatients()).length, 4);
     final patient = await repository.create(

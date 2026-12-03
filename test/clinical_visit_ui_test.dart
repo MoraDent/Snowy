@@ -95,6 +95,23 @@ void main() {
       });
       await tester.pumpAndSettle();
       expect(find.text('Draft saved'), findsOneWidget);
+      const other = AgendaItem(
+        id: 'second-booking',
+        reference: 'SN-1006',
+        branchId: TrainingSession.primaryBranch,
+        startLocal: '2026-12-03T11:00',
+        minutes: 30,
+        status: 'arrived',
+        revision: 1,
+        doctorId: 'doctor-b',
+      );
+      await tester.pumpWidget(
+        MaterialApp(home: TrainingVisitScreen(store, use, other, true)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Draft saved'), findsNothing);
+      expect(find.text('Synthetic molar check'), findsNothing);
+      expect(find.textContaining('SN-1006'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       use.dispose();
     },

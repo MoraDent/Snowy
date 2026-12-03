@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:snowy_clinic/features/patients/domain/patient_input.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -221,6 +222,34 @@ void main() {
     await patients.close();
     await dir.delete(recursive: true);
   });
+  test(
+    'partial draft update retains acknowledged fields and explicit clearing survives reopen',
+    () async {
+      await clinical.openVisit(grant(VisitAction.open));
+      await clinical.writeVisit(grant(VisitAction.save), 0, {
+        NoteField.exam: 'Synthetic exam',
+        NoteField.notes: 'Temporary note',
+      }, complete: false);
+      await clinical.writeVisit(grant(VisitAction.save), 1, {
+        NoteField.notes: '',
+      }, complete: false);
+      await clinical.close();
+      final reopened = ClinicalTrainingStore(patients);
+      addTearDown(reopened.close);
+      final scoped = reopened.grant(
+        doctor,
+        branch,
+        ref,
+        'book',
+        VisitAction.open,
+      );
+      final row = await reopened.openVisit(scoped);
+      final content = jsonDecode(row['content'] as String) as Map;
+      expect(content['exam'], 'Synthetic exam');
+      expect(content['notes'], '');
+      expect(row['revision'], 2);
+    },
+  );
   test('Omar starts and resumes only his assigned arrived encounter', () async {
     final desk = session('reception');
     final omar = session(TrainingSession.omarActor);

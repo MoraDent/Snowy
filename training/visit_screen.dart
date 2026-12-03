@@ -120,6 +120,7 @@ class TrainingVisitScreen extends StatelessWidget {
   final bool english;
   @override
   Widget build(BuildContext context) => BlocProvider(
+    key: ValueKey((store, session, item.branchId, item.reference, item.id)),
     create: (_) =>
         TrainingVisitCubit(store, session, item)..act(VisitAction.open),
     child: BlocBuilder<TrainingVisitCubit, VisitState>(

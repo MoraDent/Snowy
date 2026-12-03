@@ -286,7 +286,8 @@ class ClinicalTrainingStore {
       'encounters',
       {
         'content': jsonEncode({
-          for (final field in NoteField.values) field.name: notes[field] ?? '',
+          for (final field in NoteField.values)
+            field.name: notes[field] ?? prior[field.name] as String? ?? '',
           if (chart.isNotEmpty) 'chart': chart,
         }),
         'revision': revision + 1,

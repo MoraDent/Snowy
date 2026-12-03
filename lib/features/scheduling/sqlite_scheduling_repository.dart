@@ -200,16 +200,71 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
   Future<List<Map<String, Object?>>> _rows(
     DatabaseExecutor db, {
     String? branch,
-  }) => db.rawQuery(
-    """SELECT b.*, COALESCE(c.doctor_id,a.doctor_id) AS effective_doctor,
+    int? begin,
+    int? end,
+    String? reference,
+    String? patientId,
+    String? booking,
+    String? doctor,
+  }) {
+    final predicates = <String>[];
+    final args = <Object?>[];
+    if (branch != null) {
+      predicates.add('b.branch_id = ?');
+      args.add(branch);
+    }
+    if (booking != null) {
+      predicates.add('b.operation_id = ?');
+      args.add(booking);
+    }
+    if (patientId != null) {
+      predicates.add('b.patient_id = ?');
+      args.add(patientId);
+    }
+    if (reference != null) {
+      predicates.add('b.patient_reference = ?');
+      args.add(reference);
+    }
+    if (begin != null && end != null) {
+      // Both duration columns are constrained to 1..480 minutes. Candidate
+      // IDs include moves into the window; the final predicate checks the
+      // latest revision so a later move out cannot reintroduce an old slot.
+      final scope = branch == null ? 'IN (SELECT id FROM branches)' : '= ?';
+      predicates.add(
+        '''b.operation_id IN (
+        SELECT operation_id FROM training_bookings
+        WHERE branch_id $scope AND start_tick > ? AND start_tick < ?
+        UNION SELECT booking_id FROM booking_changes
+        WHERE start_tick > ? AND start_tick < ?
+      ) AND COALESCE(c.start_tick,b.start_tick) < ?
+        AND COALESCE(c.start_tick,b.start_tick) + COALESCE(c.duration_minutes,b.duration_minutes) > ?''',
+      );
+      args.addAll([
+        if (branch != null) branch,
+        begin - 480,
+        end,
+        begin - 480,
+        end,
+        end,
+        begin,
+      ]);
+    }
+    if (doctor != null) {
+      predicates.add('COALESCE(c.doctor_id,a.doctor_id) = ?');
+      args.add(doctor);
+    }
+    return db.rawQuery(
+      """SELECT b.*, COALESCE(c.doctor_id,a.doctor_id) AS effective_doctor,
     COALESCE(c.start_local,b.start_local) AS effective_start,COALESCE(c.start_tick,b.start_tick) AS effective_tick,
     COALESCE(c.duration_minutes,b.duration_minutes) AS effective_minutes,COALESCE(c.status,'booked') AS status,COALESCE(c.revision,0) AS revision,d.name AS doctor_name
     FROM training_bookings b LEFT JOIN booking_doctors a ON a.booking_id=b.operation_id
     LEFT JOIN booking_changes c ON c.booking_id=b.operation_id AND c.revision=(SELECT MAX(revision) FROM booking_changes WHERE booking_id=b.operation_id)
     LEFT JOIN training_doctors d ON d.id=COALESCE(c.doctor_id,a.doctor_id)
-    ${branch == null ? '' : 'WHERE b.branch_id = ?'} ORDER BY effective_tick,b.operation_id""",
-    branch == null ? [] : [branch],
-  );
+    WHERE ${predicates.join(' AND ')} ORDER BY effective_tick,b.operation_id""",
+      args,
+    );
+  }
+
   AgendaItem _item(Map<String, Object?> r, {bool conflict = false}) =>
       AgendaItem(
         id: r['operation_id'] as String,
@@ -231,6 +286,10 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     int minutes,
   ) async {
     final ranges = (await _schedule(db, branch, doctor)).availability(start);
+    return _within(ranges, start, minutes);
+  }
+
+  bool _within(List<WorkInterval> ranges, DateTime start, int minutes) {
     final minute = start.hour * 60 + start.minute;
     return ranges.any((r) => r.start <= minute && r.end >= minute + minutes);
   }
@@ -248,7 +307,7 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     if (!await _fits(db, branch, doctor, input.start, input.minutes))
       throw const BookingFailure('outside_schedule');
     final conflict = _conflict(
-      await _rows(db),
+      await _rows(db, begin: input.tick, end: input.tick + input.minutes),
       branch,
       doctor,
       input.tick,
@@ -298,11 +357,7 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
         final windows = (await _schedule(db, branch, doctor)).availability(day);
         if (windows.isEmpty) return const <int>[];
         final midnight = day.millisecondsSinceEpoch ~/ 60000;
-        final rows = (await _rows(db)).where((row) {
-          final tick = row['effective_tick'] as int;
-          return tick < midnight + 1440 &&
-              tick + (row['effective_minutes'] as int) > midnight;
-        }).toList();
+        final rows = await _rows(db, begin: midnight, end: midnight + 1440);
         return List<int>.unmodifiable([
           for (final window in windows)
             for (
@@ -341,23 +396,25 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
             60000,
         end = begin + days * 1440;
     final result = <AgendaItem>[];
-    for (final row in await _rows(db, branch: branch)) {
-      final tick = row['effective_tick'] as int;
-      if (tick >= end ||
-          tick + (row['effective_minutes'] as int) <= begin ||
-          doctor != null && row['effective_doctor'] != doctor)
-        continue;
+    final schedules = <String, DoctorSchedule>{};
+    for (final row in await _rows(
+      db,
+      branch: branch,
+      begin: begin,
+      end: end,
+      doctor: doctor,
+    )) {
       final doc = row['effective_doctor'] as String?;
-      final conflict =
-          row['status'] != 'cancelled' &&
-          doc != null &&
-          !await _fits(
-            db,
-            branch,
-            doc,
-            DateTime.parse(row['effective_start'] as String),
-            row['effective_minutes'] as int,
-          );
+      var conflict = false;
+      if (row['status'] != 'cancelled' && doc != null) {
+        final schedule = schedules[doc] ??= await _schedule(db, branch, doc);
+        final start = DateTime.parse(row['effective_start'] as String);
+        conflict = !_within(
+          schedule.availability(start),
+          start,
+          row['effective_minutes'] as int,
+        );
+      }
       result.add(_item(row, conflict: conflict));
     }
     return List.unmodifiable(result);
@@ -365,12 +422,14 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
   @override
   Future<List<AgendaItem>> patientBookings(String branch, String reference) =>
       _read(branch, 'book', (db) async {
-        await _patient(db, reference);
+        final patient = await _patient(db, reference);
         return List<AgendaItem>.unmodifiable(
           (await _rows(
             db,
             branch: branch,
-          )).where((r) => r['patient_reference'] == reference).map(_item),
+            reference: reference,
+            patientId: patient,
+          )).map(_item),
         );
       });
   Future<Map<String, Object?>> _booking(
@@ -378,10 +437,7 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     String branch,
     String id,
   ) async {
-    final found = (await _rows(
-      db,
-      branch: branch,
-    )).where((r) => r['operation_id'] == id);
+    final found = (await _rows(db, branch: branch, booking: id));
     if (found.length != 1)
       throw const BookingFailure('appointment_unavailable');
     return found.single;

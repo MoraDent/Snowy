@@ -16,6 +16,7 @@ void main() {
     store = LocalDatabase(
       path: '${directory.path}/fixture.sqlite',
       factory: databaseFactoryFfi,
+      syntheticTraining: true,
     );
   });
   tearDown(() async {
@@ -33,7 +34,7 @@ void main() {
       expect(await db.query('appointments'), hasLength(3));
       expect(await db.query('local_branch_context'), isEmpty);
       expect(await db.query('organizations'), hasLength(1));
-      expect(await db.query('branches'), hasLength(1));
+      expect(await db.query('branches'), hasLength(2));
       expect(
         (await db.query('patient_context')).every(
           (r) =>
@@ -45,7 +46,11 @@ void main() {
       );
       final training = SqliteTrainingRepository(store);
       await expectLater(training.searchLocal(''), throwsStateError);
-      await training.selectBranch((await training.branches()).single);
+      await training.selectBranch(
+        (await training.branches()).singleWhere(
+          (b) => b.id == 'training-branch',
+        ),
+      );
       expect(
         (await db.query(
           'patient_context',

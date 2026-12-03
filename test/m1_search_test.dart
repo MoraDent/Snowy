@@ -113,6 +113,7 @@ void main() {
       final store = LocalDatabase(
         path: '${directory.path}/test.sqlite',
         factory: databaseFactoryFfi,
+        syntheticTraining: true,
       );
       addTearDown(() async {
         await store.close();
@@ -120,7 +121,11 @@ void main() {
       });
       final patients = SqlitePatientRepository(store);
       final training = SqliteTrainingRepository(store);
-      await training.selectBranch((await training.branches()).single);
+      await training.selectBranch(
+        (await training.branches()).singleWhere(
+          (b) => b.id == 'training-branch',
+        ),
+      );
       final patient = await patients.create(
         PatientInput(
           fullName: 'مريم ٢',

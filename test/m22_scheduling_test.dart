@@ -251,6 +251,7 @@ void main() {
     String doctor = 'doctor-a',
     int revision = 0,
     int hour = 10,
+    int day = 2,
     int minute = 0,
     String reason = 'سبب إداري صناعي',
   }) => SchedulingCommand(
@@ -259,7 +260,9 @@ void main() {
     branchId: branch,
     bookingId: booking,
     doctorId: action == 'reschedule' ? doctor : null,
-    start: action == 'reschedule' ? when(hour: hour, minute: minute) : null,
+    start: action == 'reschedule'
+        ? when(day: day, hour: hour, minute: minute)
+        : null,
     minutes: action == 'reschedule' ? 30 : null,
     expectedRevision: revision,
     reason: reason,
@@ -530,6 +533,30 @@ void main() {
         )).single['start_local'],
         '2040-01-02T09:00',
       );
+    },
+  );
+  test(
+    'agenda follows the latest effective window and doctor after two moves',
+    () async {
+      const branch = 'training-branch';
+      await repo.execute(book('booking'));
+      await repo.execute(
+        change('later', 'reschedule', day: 9, doctor: 'doctor-b'),
+      );
+      expect(await repo.agenda(branch, when(), 7), isEmpty);
+      expect(
+        (await repo.agenda(
+          branch,
+          when(day: 9),
+          1,
+          doctor: 'doctor-b',
+        )).single.id,
+        'booking',
+      );
+      await repo.execute(change('return', 'reschedule', day: 2, revision: 1));
+      expect(await repo.agenda(branch, when(day: 9), 1), isEmpty);
+      expect(await repo.agenda(branch, when(), 1, doctor: 'doctor-b'), isEmpty);
+      expect((await repo.agenda(branch, when(), 1)).single.revision, 2);
     },
   );
   for (final actor in ['reception', 'training-clinician', 'training-manager']) {

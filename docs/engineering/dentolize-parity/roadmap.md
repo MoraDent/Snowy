@@ -4,7 +4,7 @@
 
 ## Recommended next milestone · P0 foundation and reception acceptance
 
-Approve **G1–G4 as a synthetic-only foundation milestone**, with a decision review after evidence collection. This is a proposal. No implementation is authorized. Engineering owns data mapping and measurements, QA owns repeatable negative cases, the clinic owner accepts reception behavior, and the security reviewer owns isolation and authorization evidence.
+The owner approved **G1–G4 as a synthetic-only foundation milestone**. The implementation evidence, canonical ownership map, migration constraints and owner UAT are in the [foundation checkpoint](foundation.md). Engineering owns data mapping and measurements, QA owns repeatable negative cases, the clinic owner accepts reception behavior, and the security reviewer owns isolation and authorization evidence. Phase 1 reception expansion awaits the foundation acceptance gates.
 
 | Order / gate | Work and reason | Exit evidence |
 | --- | --- | --- |
@@ -40,4 +40,4 @@ Approve **G1–G4 as a synthetic-only foundation milestone**, with a decision re
 4. For money and stock, reconcile independent expected totals at each transition. For clinical procedures check assigned doctor, visit/tooth scope and immutable history. For external connectors test expiry, revocation, timeout, duplicate callback, offline retry/reconciliation and sanitized diagnostics in partner test environments.
 5. Run focused tests and analysis; use the full suite for storage, state, migration or major UI changes. Measure device costs against the existing budgets. Record exceptions only through the debt process. Owner signs the demonstrated scope before promoting the matrix status. Keep production, synthetic, historical and untested scopes identifiable. [Verification workflow](../../../.agents/skills/snowy-dev/references/verification.md)
 
-**Decision requested now:** approve the bounded P0 foundation milestone, assign an owner for reception UAT and identify access to the reference devices. External integrations, jurisdictional conformance and production data use each retain a later approval gate.
+**Pending foundation decisions:** record the owner's reception UAT outcome, confirm reference-device access and review the proposed ownership map before any cutover. External integrations, jurisdictional conformance and production data use each retain a later approval gate.

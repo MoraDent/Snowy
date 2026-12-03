@@ -59,9 +59,9 @@ class LocalDatabase {
           await db.execute(
             'CREATE TABLE counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL)',
           );
-          await db.execute(
-            "INSERT INTO counters VALUES ('patient_file', 1004)",
-          );
+          await db.execute("INSERT INTO counters VALUES ('patient_file', ?)", [
+            syntheticTraining ? 1004 : 1000,
+          ]);
           await db.execute(
             '''CREATE TABLE visits (
           id TEXT PRIMARY KEY, patient_id TEXT NOT NULL REFERENCES patients(id),
@@ -78,48 +78,55 @@ class LocalDatabase {
           await db.execute(
             'CREATE INDEX appointments_date ON appointments(date)',
           );
-          final names = ['مريم أحمد', 'عمر محمود', 'ليلى حسن', 'يوسف علي'];
-          final dates = [
-            '2026-11-08',
-            '2026-11-05',
-            '2026-11-03',
-            '2026-11-01',
-          ];
-          const stamp = '2026-11-12T00:00:00.000Z';
-          for (var i = 0; i < names.length; i++) {
-            final id = 'seed-patient-${i + 1}';
-            await db.insert('patients', {
-              'id': id,
-              'file_number': 'SN-${1001 + i}',
-              'full_name': names[i],
-              'phone': '0100000000${i + 1}',
-              'created_at': stamp,
-              'updated_at': stamp,
-            });
-            await db.insert('visits', {
-              'id': 'seed-visit-${i + 1}',
-              'patient_id': id,
-              'date': dates[i],
-              'title': 'زيارة تدريبية سابقة',
-              'created_at': stamp,
-              'updated_at': stamp,
-            });
-            if (i < 3) {
-              await db.insert('appointments', {
-                'id': 'seed-appointment-${i + 1}',
-                'patient_id': id,
-                'date': [
-                  '2026-11-12T10:00:00',
-                  '2026-11-12T11:30:00',
-                  '2026-11-12T13:00:00',
-                ][i],
-                'service': ['متابعة تنظيف', 'كشف ومراجعة', 'جلسة علاج'][i],
+          if (syntheticTraining) {
+            final names = ['مريم أحمد', 'عمر محمود', 'ليلى حسن', 'يوسف علي'];
+            final dates = [
+              '2026-11-08',
+              '2026-11-05',
+              '2026-11-03',
+              '2026-11-01',
+            ];
+            const stamp = '2026-11-12T00:00:00.000Z';
+            for (var i = 0; i < names.length; i++) {
+              final id = 'seed-patient-${i + 1}';
+              await db.insert('patients', {
+                'id': id,
+                'file_number': 'SN-${1001 + i}',
+                'full_name': names[i],
+                'phone': '0100000000${i + 1}',
                 'created_at': stamp,
                 'updated_at': stamp,
               });
+              await db.insert('visits', {
+                'id': 'seed-visit-${i + 1}',
+                'patient_id': id,
+                'date': dates[i],
+                'title': 'زيارة تدريبية سابقة',
+                'created_at': stamp,
+                'updated_at': stamp,
+              });
+              if (i < 3) {
+                await db.insert('appointments', {
+                  'id': 'seed-appointment-${i + 1}',
+                  'patient_id': id,
+                  'date': [
+                    '2026-11-12T10:00:00',
+                    '2026-11-12T11:30:00',
+                    '2026-11-12T13:00:00',
+                  ][i],
+                  'service': ['متابعة تنظيف', 'كشف ومراجعة', 'جلسة علاج'][i],
+                  'created_at': stamp,
+                  'updated_at': stamp,
+                });
+              }
             }
           }
-          await _upgrade(db, 1, version);
+          await _upgrade(
+            db,
+            1,
+            version,
+            includeTrainingBranches: syntheticTraining,
+          );
           // Only a fresh known synthetic seed enables training; upgrades never
           // certify existing data based on a label or filename.
           if (syntheticTraining) {
@@ -142,8 +149,9 @@ class LocalDatabase {
   static Future<void> _upgrade(
     Database db,
     int oldVersion,
-    int newVersion,
-  ) async {
+    int newVersion, {
+    bool includeTrainingBranches = true,
+  }) async {
     for (var target = oldVersion + 1; target <= newVersion; target++) {
       switch (target) {
         case 2:
@@ -180,16 +188,18 @@ class LocalDatabase {
             SELECT id, 'UNKNOWN', ? FROM patients''',
             [DateTime.now().toUtc().toIso8601String()],
           );
-          await db.insert('organizations', {
-            'id': 'training-org',
-            'display_name': 'مؤسسة تدريب محلية',
-            'is_training': 1,
-          });
-          await db.insert('branches', {
-            'id': 'training-branch',
-            'organization_id': 'training-org',
-            'display_name': 'فرع التدريب المحلي',
-          });
+          if (includeTrainingBranches) {
+            await db.insert('organizations', {
+              'id': 'training-org',
+              'display_name': 'مؤسسة تدريب محلية',
+              'is_training': 1,
+            });
+            await db.insert('branches', {
+              'id': 'training-branch',
+              'organization_id': 'training-org',
+              'display_name': 'فرع التدريب المحلي',
+            });
+          }
         case 4:
           await db.execute(
             '''CREATE TABLE training_runtime (
