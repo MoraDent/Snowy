@@ -154,7 +154,9 @@ class _VisitForm extends StatefulWidget {
 
 class _VisitFormState extends State<_VisitForm> {
   late final Map<NoteField, TextEditingController> inputs;
-  bool dirty = false;
+  bool notesDirty = false;
+  bool savedNow = false;
+  bool get dirty => notesDirty || finding != null;
   bool discard = false;
   String t(String ar, String en) => widget.english ? en : ar;
   @override
@@ -180,14 +182,20 @@ class _VisitFormState extends State<_VisitForm> {
   ToothEntry? finding;
   Future<void> submit(VisitAction action) async {
     final cubit = context.read<TrainingVisitCubit>();
+    final revision = cubit.state.row?['revision'];
     await cubit.act(action, {
       for (final e in inputs.entries) e.key: e.value.text,
     }, finding);
-    if (mounted && !cubit.state.denied && cubit.state.error == null)
+    if (mounted &&
+        !cubit.state.denied &&
+        cubit.state.error == null &&
+        cubit.state.row?['revision'] != revision) {
       setState(() {
-        dirty = false;
+        notesDirty = false;
         finding = null;
+        savedNow = action == VisitAction.save;
       });
+    }
   }
 
   @override
@@ -228,126 +236,177 @@ class _VisitFormState extends State<_VisitForm> {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 800),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
+          child: Column(
             children: [
-              Text(
-                '${widget.reference} · ${closed ? t("زيارة مكتملة", "Completed encounter") : t("زيارة مفتوحة", "Open encounter")}',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              for (final f in NoteField.values)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: TextField(
-                    key: ValueKey(f.name),
-                    controller: inputs[f],
-                    readOnly: closed || busy,
-                    maxLines: null,
-                    maxLength: 8000,
-                    decoration: InputDecoration(
-                      counterText: '',
-                      labelText: widget.english ? f.english : f.arabic,
-                    ),
-                    onChanged: (_) {
-                      if (!dirty) setState(() => dirty = true);
-                    },
-                  ),
-                ),
-              ToothChart(
-                key: ValueKey(row['revision']),
-                english: widget.english,
-                readOnly: closed || busy,
-                entries: recordedTeeth(row['content'] as String),
-                onChanged: (value) {
-                  setState(() {
-                    finding = value;
-                    dirty = true;
-                  });
-                },
-              ),
-              TreatmentPanel(
-                rows: row['plans'] as List<VisitRow>,
-                english: widget.english,
-                enabled: !dirty && !closed && !busy,
-                send: (command) => context.read<TrainingVisitCubit>().act(
-                  command.action,
-                  {},
-                  null,
-                  command,
-                ),
-              ),
-              if (widget.state.error != null)
-                Text(
-                  t(
-                    'أدخل الشكوى والفحص والتشخيص قبل الإنهاء.',
-                    'Enter the complaint, examination and diagnosis before completion.',
-                  ),
-                ),
-              if (!closed && !dirty && (row['revision'] as int) > 0)
-                Text(t('تم حفظ المسودة', 'Draft saved')),
-              Wrap(
-                spacing: 8,
-                children: [
-                  if (!closed)
-                    FilledButton(
-                      key: const Key('visit-save'),
-                      onPressed: busy ? null : () => submit(VisitAction.save),
-                      child: Text(t('حفظ المسودة', 'Save draft')),
-                    ),
-                  if (!closed)
-                    OutlinedButton(
-                      key: const Key('visit-complete'),
-                      onPressed: busy
-                          ? null
-                          : () => submit(VisitAction.complete),
-                      child: Text(
-                        t(
-                          'إنهاء الزيارة التدريبية',
-                          'Complete training encounter',
-                        ),
-                      ),
-                    ),
-                  TextButton(
-                    key: const Key('visit-history'),
-                    onPressed: busy
-                        ? null
-                        : () => context.read<TrainingVisitCubit>().act(
-                            VisitAction.history,
-                          ),
-                    child: Text(
-                      t('سجل الزيارات المكتملة', 'Completed visit history'),
-                    ),
-                  ),
-                ],
-              ),
-              for (final encounter in widget.state.history)
-                ExpansionTile(
-                  title: Text(
-                    (encounter['completed'] as String).substring(0, 10),
-                  ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
                   children: [
-                    for (final finding in recordedTeeth(
-                      encounter['content'] as String,
-                    ))
-                      ListTile(
-                        title: Text(
-                          'FDI ${finding.tooth} · ${finding.surface} · ${widget.english ? finding.kind.english : finding.kind.arabic}',
+                    Text(
+                      '${widget.reference} · ${closed ? t("زيارة مكتملة", "Completed encounter") : t("زيارة مفتوحة", "Open encounter")}',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    for (final f in NoteField.values)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: TextField(
+                          key: ValueKey(f.name),
+                          controller: inputs[f],
+                          readOnly: closed || busy,
+                          maxLines: null,
+                          maxLength: 8000,
+                          decoration: InputDecoration(
+                            counterText: '',
+                            labelText: widget.english ? f.english : f.arabic,
+                          ),
+                          onChanged: (_) {
+                            if (!notesDirty) setState(() => notesDirty = true);
+                          },
                         ),
-                        subtitle: Text(finding.description),
                       ),
-                    for (final field in NoteField.values)
-                      ListTile(
+                    ToothChart(
+                      revision: row['revision'] as int,
+                      english: widget.english,
+                      readOnly: closed || busy,
+                      entries: recordedTeeth(row['content'] as String),
+                      onChanged: (value) {
+                        setState(() {
+                          finding = value;
+                        });
+                      },
+                    ),
+                    TreatmentPanel(
+                      rows: row['plans'] as List<VisitRow>,
+                      english: widget.english,
+                      enabled: !dirty && !closed && !busy,
+                      send: (command) => context.read<TrainingVisitCubit>().act(
+                        command.action,
+                        {},
+                        null,
+                        command,
+                      ),
+                    ),
+                    if (widget.state.error != null)
+                      Text(
+                        t(
+                          'أدخل الشكوى والفحص والتشخيص قبل الإنهاء.',
+                          'Enter the complaint, examination and diagnosis before completion.',
+                        ),
+                      ),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        if (!closed)
+                          OutlinedButton(
+                            key: const Key('visit-complete'),
+                            onPressed: busy
+                                ? null
+                                : () => submit(VisitAction.complete),
+                            child: Text(
+                              t(
+                                'إنهاء الزيارة التدريبية',
+                                'Complete training encounter',
+                              ),
+                            ),
+                          ),
+                        TextButton(
+                          key: const Key('visit-history'),
+                          onPressed: busy
+                              ? null
+                              : () => context.read<TrainingVisitCubit>().act(
+                                  VisitAction.history,
+                                ),
+                          child: Text(
+                            t(
+                              'سجل الزيارات المكتملة',
+                              'Completed visit history',
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    for (final encounter in widget.state.history)
+                      ExpansionTile(
                         title: Text(
-                          widget.english ? field.english : field.arabic,
+                          (encounter['completed'] as String).substring(0, 10),
                         ),
-                        subtitle: Text(
-                          (jsonDecode(encounter['content'] as String)
-                                      as Map)[field.name]
-                                  as String? ??
-                              '',
-                        ),
+                        children: [
+                          for (final finding in recordedTeeth(
+                            encounter['content'] as String,
+                          ))
+                            ListTile(
+                              title: Text(
+                                'FDI ${finding.tooth} · ${finding.surface} · ${widget.english ? finding.kind.english : finding.kind.arabic}',
+                              ),
+                              subtitle: Text(finding.description),
+                            ),
+                          for (final field in NoteField.values)
+                            ListTile(
+                              title: Text(
+                                widget.english ? field.english : field.arabic,
+                              ),
+                              subtitle: Text(
+                                (jsonDecode(encounter['content'] as String)
+                                            as Map)[field.name]
+                                        as String? ??
+                                    '',
+                              ),
+                            ),
+                        ],
                       ),
                   ],
+                ),
+              ),
+              if (!closed)
+                SafeArea(
+                  top: false,
+                  child: Material(
+                    color: Theme.of(context).colorScheme.surfaceContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          FilledButton.icon(
+                            key: const Key('visit-save'),
+                            onPressed: busy
+                                ? null
+                                : () => submit(VisitAction.save),
+                            icon: const Icon(Icons.save_outlined),
+                            label: Text(t('حفظ المسودة', 'Save draft')),
+                          ),
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              busy
+                                  ? t(
+                                      'جارٍ تحديث الزيارة…',
+                                      'Updating encounter…',
+                                    )
+                                  : widget.state.error != null
+                                  ? t(
+                                      'تعذّر الحفظ. راجع المدخلات وحاول تاني.',
+                                      'Save failed. Review the inputs and retry.',
+                                    )
+                                  : dirty
+                                  ? t('تغييرات غير محفوظة', 'Unsaved changes')
+                                  : savedNow
+                                  ? t('تم حفظ المسودة', 'Draft saved')
+                                  : (row['revision'] as int) > 0
+                                  ? t('آخر نسخة محفوظة', 'Saved version')
+                                  : t('مسودة جديدة', 'New draft'),
+                              key: const Key('visit-save-status'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
             ],
           ),
