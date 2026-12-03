@@ -285,7 +285,7 @@ class _RegistrationContentState extends State<_RegistrationContent> {
     super.didChangeDependencies();
     if (!widget.inWorkspace) return;
     _workspaceGuard = WorkspaceExitScope.maybeOf(context);
-    _workspaceGuard?.isClear = () => !_hasDraft && !_leavingBlocked;
+    _workspaceGuard?.isClear = () => mounted && !_hasDraft && !_leavingBlocked;
     _workspaceGuard?.confirm = _confirmLeave;
   }
 
@@ -303,7 +303,7 @@ class _RegistrationContentState extends State<_RegistrationContent> {
   }
 
   Future<bool> _confirmLeave() async {
-    if (_leavingBlocked) return false;
+    if (!mounted || _leavingBlocked) return false;
     if (!_hasDraft) return true;
     _asking = true;
     final discard =

@@ -431,9 +431,11 @@ class _SchedulingContentState extends State<_SchedulingContent> {
     super.didChangeDependencies();
     if (!widget.inWorkspace) return;
     final guard = WorkspaceExitScope.maybeOf(context);
-    guard?.isClear = () => !_editorDirty && !_asking && !_operationBlocksExit;
+    guard?.isClear = () =>
+        mounted && !_editorDirty && !_asking && !_operationBlocksExit;
     guard?.confirm = () async {
-      if (_operationBlocksExit || !await _discard() || !mounted) return false;
+      if (!mounted || _operationBlocksExit || !await _discard() || !mounted)
+        return false;
       return !_operationBlocksExit;
     };
   }
