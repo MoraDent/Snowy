@@ -1,4 +1,5 @@
 import '../../core/number_normalization.dart';
+import '../../core/workspace_exit_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../training/training_session_controls.dart';
@@ -43,36 +44,69 @@ class _BookingFormState extends State<_BookingForm> {
   int get _duration => int.tryParse(normalizeDigits(_minutes.text.trim())) ?? 0;
   final _minutes = TextEditingController(text: '30');
   bool _branch = false, _dirty = false, _allowPop = false, _asking = false;
-  Future<void> _exit() async {
-    if (_asking) return;
-    final phase = context.read<AppointmentCubit>().state.phase;
+  WorkspaceExitGuard? _workspace;
+  ModalRoute<dynamic>? _route;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _workspace?.windowExitChecks.remove(_route);
+    _workspace = WorkspaceExitScope.maybeOf(context);
+    _route = ModalRoute.of(context);
+    if (_route case final route?) {
+      _workspace?.windowExitChecks[route] = WorkspaceExitGuard()
+        ..isClear = (() => mounted && !_blocksExit && !_hasDraft)
+        ..confirm = _confirmLeave;
+    }
+  }
+
+  BookingState get _booking => context.read<AppointmentCubit>().state;
+  bool get _blocksExit =>
+      _asking ||
+      _booking.needsReconcile ||
+      const {
+        BookingPhase.saving,
+        BookingPhase.unknown,
+        BookingPhase.loading,
+      }.contains(_booking.phase);
+  bool get _hasDraft =>
+      _dirty &&
+      (_booking.phase == BookingPhase.ready ||
+          _booking.phase == BookingPhase.error ||
+          _booking.phase == BookingPhase.denied);
+
+  Future<bool> _confirmLeave() async {
+    if (!mounted || _blocksExit) return false;
+    if (!_hasDraft) return true;
     _asking = true;
     final leave =
-        !_dirty ||
-        (phase != BookingPhase.ready && phase != BookingPhase.error) ||
         await showDialog<bool>(
-              useRootNavigator: false,
-              context: context,
-              builder: (context) => AlertDialog(
-                title: const Text('مدخلات موعد غير محفوظة'),
-                content: const Text(
-                  'تجاهل المدخلات غير المرسلة؟ الحجوزات المحفوظة لن تتغير.',
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: const Text('كمّل التعديل'),
-                  ),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: const Text('تجاهل المدخلات'),
-                  ),
-                ],
+          useRootNavigator: false,
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('مدخلات موعد غير محفوظة'),
+            content: const Text(
+              'تجاهل المدخلات غير المرسلة؟ الحجوزات المحفوظة لن تتغير.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('كمّل التعديل'),
               ),
-            ) ==
-            true;
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('تجاهل المدخلات'),
+              ),
+            ],
+          ),
+        ) ==
+        true;
     _asking = false;
-    if (!mounted || !leave) return;
+    return mounted && leave && !_blocksExit;
+  }
+
+  Future<void> _exit() async {
+    if (!await _confirmLeave() || !mounted) return;
     setState(() => _allowPop = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) Navigator.of(context).maybePop();
@@ -103,6 +137,7 @@ class _BookingFormState extends State<_BookingForm> {
   );
   @override
   void dispose() {
+    _workspace?.windowExitChecks.remove(_route);
     _minutes.dispose();
     super.dispose();
   }

@@ -5,6 +5,7 @@ class WorkspaceExitGuard {
   bool Function()? isClear;
   Future<bool> Function()? confirm;
   VoidCallback? requestBack;
+  final windowExitChecks = <ModalRoute<dynamic>, WorkspaceExitGuard>{};
 }
 
 class WorkspaceExitScope extends InheritedWidget {

@@ -59,6 +59,7 @@ class _StartupViewState extends State<_StartupView>
   bool _english = false;
   Brightness? _brightness;
   bool _resumePending = false;
+  bool _exitPending = false;
   bool _resumeFailed = false;
   TrainingBranch? _candidate;
   late final TrainingStartupCubit _startup;
@@ -95,14 +96,20 @@ class _StartupViewState extends State<_StartupView>
 
   @override
   Future<AppExitResponse> didRequestAppExit() async {
-    final use = _startup.state.use;
-    if (use != null &&
-        await _navigatorKey(use).currentState?.confirmExit() != true) {
-      return AppExitResponse.cancel;
+    if (_exitPending) return AppExitResponse.cancel;
+    _exitPending = true;
+    try {
+      final use = _startup.state.use;
+      if (use != null &&
+          await _navigatorKey(use).currentState?.confirmWindowExit() != true) {
+        return AppExitResponse.cancel;
+      }
+      return await _startup.finishForExit()
+          ? AppExitResponse.exit
+          : AppExitResponse.cancel;
+    } finally {
+      _exitPending = false;
     }
-    return await _startup.finishForExit()
-        ? AppExitResponse.exit
-        : AppExitResponse.cancel;
   }
 
   String _t(String ar, String en) => _english ? en : ar;

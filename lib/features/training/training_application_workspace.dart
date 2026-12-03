@@ -190,6 +190,29 @@ class TrainingApplicationWorkspaceState
     }
   }
 
+  Future<bool> confirmWindowExit() async {
+    if (_navigator.currentState?.canPop() != true) return confirmExit();
+    if (_checking) return false;
+    final active = _guard.windowExitChecks.entries
+        .where((entry) => entry.key.isCurrent)
+        .firstOrNull;
+    if (active == null) return confirmExit();
+    if (widget.suspended) return active.value.isClear?.call() == true;
+    final revision = widget.use.scope.revision;
+    _checking = true;
+    try {
+      final allowed = await active.value.confirm?.call() == true;
+      return mounted &&
+          allowed &&
+          active.key.isCurrent &&
+          !widget.suspended &&
+          widget.use.scope.valid &&
+          revision == widget.use.scope.revision;
+    } finally {
+      _checking = false;
+    }
+  }
+
   void _showBlocked(String message) {
     ScaffoldMessenger.of(
       context,

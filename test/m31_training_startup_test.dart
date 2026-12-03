@@ -1,5 +1,10 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' show AppExitResponse;
+
+import 'package:snowy_clinic/features/appointments/appointment_screen.dart';
+import 'package:snowy_clinic/features/scheduling/doctor_appointment_adapter.dart';
+import 'm22_ui_test.dart' show ScheduleUiFake;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -91,6 +96,72 @@ EmployeeUse? _currentUse(WidgetTester tester) =>
 
 void main() {
   sqfliteFfiInit();
+
+  for (final draft in [false, true]) {
+    testWidgets('Windows exit from nested booking, draft=$draft', (
+      tester,
+    ) async {
+      final repository = DoctorAppointmentAdapter(
+        ScheduleUiFake(),
+        'training-branch',
+      );
+      await tester.pumpWidget(
+        _app(
+          feature: (_) => Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => AppointmentScreen(
+                      repository: repository,
+                      reference: 'SN-1005',
+                    ),
+                  ),
+                ),
+                child: const Text('Open booking'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _confirm(tester);
+      await _tap(tester, 'startup-profile-reception');
+      final use = _currentUse(tester);
+      await tester.tap(find.text('Open booking'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppointmentScreen), findsOneWidget);
+      if (draft) {
+        final duration = _key('booking-duration');
+        await tester.scrollUntilVisible(
+          duration,
+          100,
+          scrollable: find
+              .descendant(
+                of: find.byType(AppointmentScreen),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.enterText(duration, '45');
+        final cancel = tester.binding.handleRequestAppExit();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('كمّل التعديل'));
+        await tester.pumpAndSettle();
+        expect(await cancel, AppExitResponse.cancel);
+        expect(_currentUse(tester), same(use));
+        expect(find.text('45'), findsOneWidget);
+      }
+      final exit = tester.binding.handleRequestAppExit();
+      await tester.pumpAndSettle();
+      if (draft) {
+        await tester.tap(find.text('تجاهل المدخلات'));
+        await tester.pumpAndSettle();
+      }
+      expect(await exit, AppExitResponse.exit);
+      expect(_currentUse(tester), isNull);
+    });
+  }
 
   testWidgets(
     'startup waits for a verified branch and offers safe retry on failure',
