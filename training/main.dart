@@ -4,6 +4,7 @@ import 'package:path/path.dart' as p;
 import 'package:snowy_clinic/app.dart';
 import 'package:snowy_clinic/data/local_database.dart';
 import 'package:snowy_clinic/features/scheduling/appointment_actions.dart';
+import 'package:snowy_clinic/features/training/domain/training_session.dart';
 import 'clinical_store.dart';
 import 'closure_control.dart';
 import 'finance_screen.dart';
@@ -55,6 +56,7 @@ Widget clinicalTrainingApp(LocalDatabase installation) {
         ),
         Expanded(
           child: AppointmentActions(
+            omarProfileEnabled: true,
             dashboardBuilder: (session, english) =>
                 TrainingDashboard(store, session, english),
             managerBuilder: (session, english) =>
@@ -62,10 +64,17 @@ Widget clinicalTrainingApp(LocalDatabase installation) {
             buildAction: (session, item, english) {
               if (session.actorId == 'reception' && item.status == 'arrived')
                 return ClosureControl(store, session, item, english);
-              if (session.actorId != ClinicalTrainingStore.employee ||
-                  item.doctorId != ClinicalTrainingStore.doctor ||
-                  item.status != 'arrived')
+              final doctor = TrainingSession.assignedDoctorFor(session.actorId);
+              if (doctor == null || item.status != 'arrived') {
                 return const SizedBox.shrink();
+              }
+              if (item.doctorId != doctor) {
+                return Text(
+                  english
+                      ? 'Open this visit from the assigned doctor’s profile.'
+                      : 'افتح الزيارة من ملف الطبيب المعيّن للموعد.',
+                );
+              }
               return Builder(
                 builder: (context) => FilledButton(
                   key: const Key('training-visit'),

@@ -51,6 +51,7 @@ class TrainingVisitGrant {
   final ClinicalTrainingStore authority;
   final TrainingSession session;
   final int epoch;
+  String get doctorId => TrainingSession.assignedDoctorFor(session.actorId)!;
   final String branch, patient, booking;
   final VisitAction action;
   final Duration deadline;
@@ -70,7 +71,7 @@ class ClinicalTrainingStore {
   final Duration Function() elapsed;
   Future<Database>? _opening;
   static const doctor = 'doctor-a';
-  static const employee = 'training-clinician';
+  static const employee = TrainingSession.salmaActor;
   static const lifetime = Duration(minutes: 5);
 
   TrainingVisitGrant grant(
@@ -103,7 +104,7 @@ class ClinicalTrainingStore {
         !s.valid ||
         !s.contextValid ||
         s.revision != grant.epoch ||
-        s.actorId != employee ||
+        TrainingSession.assignedDoctorFor(s.actorId) == null ||
         s.organizationId != TrainingSession.trainingOrganization ||
         s.branchId != grant.branch ||
         !identical(s.dailyScope?.installation, installation) ||
@@ -161,7 +162,7 @@ class ClinicalTrainingStore {
       AND c.revision=(SELECT MAX(revision) FROM booking_changes WHERE booking_id=b.operation_id)
       AND c.status='arrived' AND c.doctor_id=?
       AND EXISTS(SELECT 1 FROM training_runtime WHERE singleton=1 AND synthetic_eligible=1)''',
-      [g.session.organizationId, g.branch, g.booking, g.patient, doctor],
+      [g.session.organizationId, g.branch, g.booking, g.patient, g.doctorId],
     );
     if (rows.length != 1)
       throw StateError('Assigned arrived training patient required');
@@ -194,7 +195,7 @@ class ClinicalTrainingStore {
         g.booking,
         patient,
         g.branch,
-        doctor,
+        g.doctorId,
         g.session.organizationId,
       ],
     )).single;
@@ -203,7 +204,7 @@ class ClinicalTrainingStore {
       i.estimate,i.currency,i.status FROM plans p JOIN encounters e ON e.booking=p.origin
       LEFT JOIN plan_items i ON i.plan_id=p.id WHERE e.patient=? AND e.branch=? AND e.doctor=? AND e.organization=?
       ORDER BY p.rowid,i.rowid''',
-      [patient, g.branch, doctor, g.session.organizationId],
+      [patient, g.branch, g.doctorId, g.session.organizationId],
     );
     return {...encounter, 'plans': items};
   }
@@ -237,7 +238,7 @@ class ClinicalTrainingStore {
             'booking': g.booking,
             'patient': patient,
             'branch': g.branch,
-            'doctor': doctor,
+            'doctor': g.doctorId,
             'organization': g.session.organizationId,
             'started': at,
             'revision': 0,
@@ -309,7 +310,7 @@ class ClinicalTrainingStore {
       'encounters',
       where:
           'patient=? AND organization=? AND branch=? AND doctor=? AND completed IS NOT NULL',
-      whereArgs: [patient, g.session.organizationId, g.branch, doctor],
+      whereArgs: [patient, g.session.organizationId, g.branch, g.doctorId],
       orderBy: 'started DESC',
     );
   });

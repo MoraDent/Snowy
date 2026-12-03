@@ -23,6 +23,14 @@ class TrainingSession extends ChangeNotifier {
 
   static const trainingOrganization = 'training-org';
   static const primaryBranch = 'training-branch';
+  static const salmaActor = 'training-clinician';
+  static const omarActor = 'training-clinician-omar';
+
+  static String? assignedDoctorFor(String actorId) => switch (actorId) {
+    salmaActor => 'doctor-a',
+    omarActor => 'doctor-b',
+    _ => null,
+  };
 
   final String actorId;
   final ({String organizationId, String branchId, Object installation})?

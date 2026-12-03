@@ -168,7 +168,7 @@ abstract final class TrainingAuthorization {
     TrainingOperation operation,
   ) {
     final reception = actorId == 'reception';
-    final clinician = actorId == 'training-clinician';
+    final clinician = TrainingSession.assignedDoctorFor(actorId) != null;
     final primary = branchId == TrainingSession.primaryBranch;
     return switch (operation) {
       TrainingOperation.agenda ||

@@ -6,7 +6,9 @@ extension TrainingDashboardQueries on ClinicalTrainingStore {
     DateTime? day,
   }) async {
     final rev = s.revision;
-    final clinician = s.actorId == ClinicalTrainingStore.employee;
+    final assignedDoctor = TrainingSession.assignedDoctorFor(s.actorId);
+    final clinician = assignedDoctor != null;
+    final doctor = assignedDoctor ?? '';
     void check() {
       if (s.revision != rev ||
           !s.valid ||
@@ -38,7 +40,7 @@ extension TrainingDashboardQueries on ClinicalTrainingStore {
         LEFT JOIN booking_changes c ON c.booking_id=b.operation_id AND c.revision=(SELECT MAX(revision) FROM booking_changes WHERE booking_id=b.operation_id)
         WHERE b.organization_id=? AND b.branch_id=? AND COALESCE(c.status,'booked')!='cancelled'
         AND (?=0 OR COALESCE(c.doctor_id,a.doctor_id)=?)""",
-        [...scope, clinician ? 1 : 0, ClinicalTrainingStore.doctor],
+        [...scope, clinician ? 1 : 0, doctor],
       );
       final result = <String, int>{};
       bool today(Object? value) {
@@ -53,7 +55,7 @@ extension TrainingDashboardQueries on ClinicalTrainingStore {
         'encounters',
         columns: ['booking', 'completed'],
         where: 'organization=? AND branch=? AND (?=0 OR doctor=?)',
-        whereArgs: [...scope, clinician ? 1 : 0, ClinicalTrainingStore.doctor],
+        whereArgs: [...scope, clinician ? 1 : 0, doctor],
       );
       final started = cases.map((r) => r['booking']).toSet();
       result['waiting'] = booked
@@ -72,7 +74,7 @@ extension TrainingDashboardQueries on ClinicalTrainingStore {
             (await clinical.rawQuery(
                   """SELECT COUNT(*) AS n FROM plan_items i JOIN encounters e ON e.booking=i.origin
           WHERE e.organization=? AND e.branch=? AND e.doctor=? AND i.status IN ('planned','ongoing')""",
-                  [...scope, ClinicalTrainingStore.doctor],
+                  [...scope, doctor],
                 )).single['n']
                 as int;
       } else {

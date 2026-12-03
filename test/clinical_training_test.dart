@@ -221,6 +221,75 @@ void main() {
     await patients.close();
     await dir.delete(recursive: true);
   });
+  test('Omar starts and resumes only his assigned arrived encounter', () async {
+    final desk = session('reception');
+    final omar = session(TrainingSession.omarActor);
+    final repo = SqliteSchedulingRepository(
+      patients,
+      desk,
+      grants: SchedulingGrants(
+        actorId: 'reception',
+        branches: {branch},
+        book: true,
+        arrive: true,
+      ),
+    );
+    await repo.execute(
+      SchedulingCommand(
+        id: 'omar-book',
+        action: 'book',
+        branchId: branch,
+        doctorId: 'doctor-b',
+        reference: ref,
+        start: DateTime(2040, 1, 2, 10),
+        minutes: 45,
+      ),
+    );
+    TrainingVisitGrant omarGrant(VisitAction action) =>
+        clinical.grant(omar, branch, ref, 'omar-book', action);
+    await expectLater(
+      clinical.openVisit(omarGrant(VisitAction.open)),
+      throwsStateError,
+    );
+    await repo.execute(
+      SchedulingCommand(
+        id: 'omar-arrival',
+        action: 'arrive',
+        branchId: branch,
+        bookingId: 'omar-book',
+      ),
+    );
+    await expectLater(
+      clinical.openVisit(
+        clinical.grant(doctor, branch, ref, 'omar-book', VisitAction.open),
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      clinical.openVisit(
+        clinical.grant(omar, branch, ref, 'book', VisitAction.open),
+      ),
+      throwsStateError,
+    );
+    expect(
+      () => clinical.grant(desk, branch, ref, 'omar-book', VisitAction.open),
+      throwsStateError,
+    );
+    expect(
+      (await clinical.openVisit(omarGrant(VisitAction.open)))['doctor'],
+      'doctor-b',
+    );
+    await clinical.writeVisit(omarGrant(VisitAction.save), 0, {
+      NoteField.exam: 'Synthetic molar exam',
+    }, complete: false);
+    expect(
+      (await clinical.openVisit(omarGrant(VisitAction.open)))['content'],
+      contains('Synthetic molar exam'),
+    );
+    expect((await clinical.activitySummary(omar))['active'], 1);
+    expect((await clinical.activitySummary(doctor))['active'], 0);
+  });
+
   test(
     'branch dashboard uses actual arrivals and encounters with role-specific counts',
     () async {

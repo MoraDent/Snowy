@@ -191,6 +191,7 @@ void main() {
       await tester.pumpAndSettle();
       await _confirm(tester);
       expect(_key('startup-profile-reception'), findsOneWidget);
+      expect(_key('startup-profile-doctorOmar'), findsNothing);
       expect(attempts, 2);
     },
   );

@@ -41,6 +41,7 @@ class TrainingStartup extends StatelessWidget {
       confirmBranch: confirmBranch,
       usageStore: usageStore,
       financeEnabled: AppointmentActions.of(context)?.managerBuilder != null,
+      omarEnabled: AppointmentActions.of(context)?.omarProfileEnabled == true,
     )..initialize(),
     child: _StartupView(buildDailyRoute),
   );
@@ -120,14 +121,19 @@ class _StartupViewState extends State<_StartupView>
       'Training finance manager',
     ),
     DailyTrainingProfile.reception => _t('موظف تسجيل', 'Reception'),
-    DailyTrainingProfile.doctor => _t('طبيب تدريب', 'Training clinician'),
+    DailyTrainingProfile.doctor ||
+    DailyTrainingProfile.doctorOmar => _t('طبيب تدريب', 'Training clinician'),
     DailyTrainingProfile.search => _t('بحث فقط', 'Search only'),
   };
 
   String _name(DailyTrainingProfile profile) => switch (profile) {
     DailyTrainingProfile.financeManager => _t('سلمى عادل', 'Salma Adel'),
     DailyTrainingProfile.reception => _t('مريم سالم', 'Mariam Salem'),
-    DailyTrainingProfile.doctor => _t('آدم فؤاد', 'Adam Fouad'),
+    DailyTrainingProfile.doctor =>
+      _startup.omarEnabled
+          ? _t('د. سلمى', 'Dr. Salma')
+          : _t('آدم فؤاد', 'Adam Fouad'),
+    DailyTrainingProfile.doctorOmar => _t('د. عمر', 'Dr. Omar'),
     DailyTrainingProfile.search => _t('نور عادل', 'Nour Adel'),
   };
 
@@ -135,7 +141,8 @@ class _StartupViewState extends State<_StartupView>
     DailyTrainingProfile.financeManager =>
       Icons.account_balance_wallet_outlined,
     DailyTrainingProfile.reception => Icons.support_agent_outlined,
-    DailyTrainingProfile.doctor => Icons.medical_services_outlined,
+    DailyTrainingProfile.doctor ||
+    DailyTrainingProfile.doctorOmar => Icons.medical_services_outlined,
     DailyTrainingProfile.search => Icons.manage_search_outlined,
   };
 
@@ -423,11 +430,13 @@ class _StartupViewState extends State<_StartupView>
         ),
         _cards(context, [
           for (final profile in DailyTrainingProfile.values)
-            if (profile != DailyTrainingProfile.financeManager ||
-                _startup.financeEnabled)
-              if (profile != DailyTrainingProfile.search ||
-                  branch.id == 'training-branch')
-                _employee(profile, onTap: () => _startup.start(profile)),
+            if (profile != DailyTrainingProfile.doctorOmar ||
+                _startup.omarEnabled && branch.id == 'training-branch')
+              if (profile != DailyTrainingProfile.financeManager ||
+                  _startup.financeEnabled)
+                if (profile != DailyTrainingProfile.search ||
+                    branch.id == 'training-branch')
+                  _employee(profile, onTap: () => _startup.start(profile)),
         ]),
         TextButton(
           onPressed: () {

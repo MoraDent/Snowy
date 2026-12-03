@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import '../domain/employee_usage_store.dart';
 import '../domain/employee_usage_timeline.dart';
 import '../domain/training_repository.dart';
+import '../domain/training_session.dart';
 
 /// This repository is local to the training startup composition. Reads are
 /// internal to transition validation and recovery. There is no read capability
@@ -32,7 +33,8 @@ class SqliteEmployeeUsageStore implements EmployeeUsageStore {
   );
   static const _profiles = {
     'reception',
-    'training-clinician',
+    TrainingSession.salmaActor,
+    TrainingSession.omarActor,
     'observer',
     'training-finance-manager',
   };
