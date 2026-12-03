@@ -8,15 +8,19 @@ import 'package:snowy_clinic/features/registration/registration_screen.dart';
 import 'registration_support.dart';
 import 'm1_search_test.dart' show SearchOnlyPatients;
 
-Widget host(RegistrationFake repo) => MaterialApp(
-  theme: buildSnowyTheme(),
-  locale: const Locale('ar'),
-  supportedLocales: const [Locale('ar')],
-  localizationsDelegates: GlobalMaterialLocalizations.delegates,
-  builder: (context, child) =>
-      Directionality(textDirection: TextDirection.rtl, child: child!),
-  home: RegistrationScreen(repository: repo),
-);
+Widget host(RegistrationFake repo, {bool manualSynthetic = false}) =>
+    MaterialApp(
+      theme: buildSnowyTheme(),
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) =>
+          Directionality(textDirection: TextDirection.rtl, child: child!),
+      home: RegistrationScreen(
+        repository: repo,
+        manualSynthetic: manualSynthetic,
+      ),
+    );
 Future<void> tapText(WidgetTester tester, String text) async {
   final finder = find.text(text);
   tester
@@ -44,6 +48,35 @@ void viewport(WidgetTester tester, double width, double scale) {
 }
 
 void main() {
+  testWidgets('a historical evidence hold does not take over manual intake', (
+    tester,
+  ) async {
+    viewport(tester, 1100, 1);
+    final repo = RegistrationFake();
+    final historical = repo.value(
+      id: 'legacy-hold',
+      reason: 'evidence_unavailable',
+    );
+    repo.saved.add(historical);
+    await tester.pumpWidget(host(repo, manualSynthetic: true));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PatientForm), findsOneWidget);
+    expect(find.textContaining('legacy-hold'), findsOneWidget);
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'New Training Sample',
+    );
+    await tapText(tester, 'حفظ');
+    expect(repo.prepares, 0);
+    await tapText(tester, 'أؤكد أن بيانات المريض صناعية ومخصصة للتدريب');
+    await tapText(tester, 'حفظ');
+    expect(repo.saved.first, same(historical));
+    expect(repo.saved.last.resultReference, 'SN-1005');
+    expect(repo.prepares, 1);
+    expect(repo.completions, 1);
+  });
+
   testWidgets('a recovered held request permits a separate new registration', (
     tester,
   ) async {

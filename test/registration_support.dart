@@ -20,6 +20,7 @@ class RegistrationFake extends TrainingFake implements RegistrationRepository {
     String status = 'held',
     String? reviewState = 'pending',
     int revision = 0,
+    String? reason,
   }) => RegistrationView(
     id: id,
     status: status,
@@ -43,6 +44,7 @@ class RegistrationFake extends TrainingFake implements RegistrationRepository {
     reviewId: status == 'held' ? 'memory-review' : null,
     reviewState: reviewState,
     revision: revision,
+    reason: reason,
     resultReference: status == 'committed' ? 'SN-1005' : null,
     evidenceSources: const ['SYN-SOURCE-A', 'SYN-SOURCE-B'],
   );
@@ -57,7 +59,10 @@ class RegistrationFake extends TrainingFake implements RegistrationRepository {
     if (pending != null) await pending!.future;
     final result = value(
       id: id,
-      status: evidenceCase == 'independent-new' ? 'ready' : 'held',
+      status:
+          const {'independent-new', manualSyntheticCase}.contains(evidenceCase)
+          ? 'ready'
+          : 'held',
     );
     saved.add(result);
     return result;

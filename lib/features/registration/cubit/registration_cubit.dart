@@ -31,7 +31,8 @@ class RegistrationState {
 }
 
 class RegistrationCubit extends Cubit<RegistrationState> {
-  RegistrationCubit(this.repository) : super(const RegistrationState()) {
+  RegistrationCubit(this.repository, {this.manualSynthetic = false})
+    : super(const RegistrationState()) {
     final source = repository;
     if (source is TrainingSessionSource) {
       _session = (source as TrainingSessionSource).trainingSession;
@@ -39,6 +40,7 @@ class RegistrationCubit extends Cubit<RegistrationState> {
     }
   }
   final RegistrationRepository repository;
+  final bool manualSynthetic;
   TrainingSession? _session;
   int _generation = 0;
   bool _busy = false;
@@ -136,7 +138,15 @@ class RegistrationCubit extends Cubit<RegistrationState> {
               'لم يتم العثور على عملية محفوظة مطابقة. المدخلات لم تُرسل مرة أخرى؛ أي محاولة صريحة تستخدم نفس المعرّف.';
       }
       if (id == null && !repository.canReview) {
-        found = operations.where((o) => o.status != 'committed').firstOrNull;
+        found = operations
+            .where(
+              (operation) =>
+                  operation.status != 'committed' &&
+                  !(manualSynthetic &&
+                      operation.status == 'held' &&
+                      operation.reason == 'evidence_unavailable'),
+            )
+            .firstOrNull;
         if (found != null)
           message =
               'تمت استعادة عملية غير مكتملة من التخزين. الاستئناف صريح بنفس المعرّف؛ لم يُنشأ مريض تلقائيًا.';

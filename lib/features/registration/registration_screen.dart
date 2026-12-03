@@ -198,7 +198,8 @@ class RegistrationScreen extends StatelessWidget {
   final bool inWorkspace;
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => RegistrationCubit(repository)..load(),
+    create: (_) =>
+        RegistrationCubit(repository, manualSynthetic: manualSynthetic)..load(),
     child: _RegistrationContent(
       repository,
       manualSynthetic: manualSynthetic,
@@ -645,7 +646,16 @@ class _RegistrationContentState extends State<_RegistrationContent> {
                                 ),
                               for (final candidate in operation.candidates)
                                 _candidate(candidate),
-                              if (widget.repository.canRegister &&
+                              if (widget.manualSynthetic &&
+                                  operation.status == 'held' &&
+                                  operation.reason == 'evidence_unavailable')
+                                Text(
+                                  _t(
+                                    'طلب محفوظ من غير رقم ملف. استخدم النموذج لتسجيل مريض تدريبي جديد.',
+                                    'Saved request without a patient file. Use the form to register a new training patient.',
+                                  ),
+                                )
+                              else if (widget.repository.canRegister &&
                                   operation.status != 'committed')
                                 OutlinedButton(
                                   onPressed: busy || uncertain
