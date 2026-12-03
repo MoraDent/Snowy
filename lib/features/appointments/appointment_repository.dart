@@ -73,6 +73,10 @@ class BookingDoctor {
   final String id, name;
 }
 
+abstract class BookingAvailabilitySource {
+  Future<List<int>> availableStarts(BookingInput selection);
+}
+
 abstract class DoctorSelectionSource {
   Future<List<BookingDoctor>> doctorsForBooking();
 }

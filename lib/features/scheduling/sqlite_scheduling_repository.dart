@@ -247,20 +247,81 @@ class SqliteSchedulingRepository implements DoctorSchedulingRepository {
     input.validate();
     if (!await _fits(db, branch, doctor, input.start, input.minutes))
       throw const BookingFailure('outside_schedule');
-    for (final r in await _rows(db)) {
+    final conflict = _conflict(
+      await _rows(db),
+      branch,
+      doctor,
+      input.tick,
+      input.minutes,
+      patient,
+      exclude: exclude,
+    );
+    if (conflict != null) throw BookingFailure(conflict);
+  }
+
+  String? _conflict(
+    Iterable<Map<String, Object?>> rows,
+    String branch,
+    String doctor,
+    int start,
+    int duration,
+    String patient, {
+    String? exclude,
+  }) {
+    for (final r in rows) {
       if (r['operation_id'] == exclude || r['status'] == 'cancelled') continue;
       final tick = r['effective_tick'] as int,
           minutes = r['effective_minutes'] as int;
-      if (tick < input.tick + input.minutes && tick + minutes > input.tick) {
-        if (r['effective_doctor'] == doctor)
-          throw const BookingFailure('doctor_conflict');
+      if (tick < start + duration && tick + minutes > start) {
+        if (r['effective_doctor'] == doctor) return 'doctor_conflict';
         if (r['effective_doctor'] == null && r['branch_id'] == branch)
-          throw const BookingFailure('unassigned_legacy_conflict');
-        if (r['patient_id'] == patient)
-          throw const BookingFailure('patient_conflict');
+          return 'unassigned_legacy_conflict';
+        if (r['patient_id'] == patient) return 'patient_conflict';
       }
     }
+    return null;
   }
+
+  @override
+  Future<List<int>> availableStarts(BookingInput selection) =>
+      _read(selection.branchId, 'book', (db) async {
+        selection.validate();
+        final branch = selection.branchId;
+        final doctor = selection.doctorId;
+        if (doctor == null) throw const BookingFailure('doctor_unavailable');
+        final patient = await _patient(db, selection.reference);
+        final day = DateTime.utc(
+          selection.start.year,
+          selection.start.month,
+          selection.start.day,
+        );
+        final windows = (await _schedule(db, branch, doctor)).availability(day);
+        if (windows.isEmpty) return const <int>[];
+        final midnight = day.millisecondsSinceEpoch ~/ 60000;
+        final rows = (await _rows(db)).where((row) {
+          final tick = row['effective_tick'] as int;
+          return tick < midnight + 1440 &&
+              tick + (row['effective_minutes'] as int) > midnight;
+        }).toList();
+        return List<int>.unmodifiable([
+          for (final window in windows)
+            for (
+              var minute = window.start;
+              minute + selection.minutes <= window.end;
+              minute += 15
+            )
+              if (_conflict(
+                    rows,
+                    branch,
+                    doctor,
+                    midnight + minute,
+                    selection.minutes,
+                    patient,
+                  ) ==
+                  null)
+                minute,
+        ]);
+      });
 
   @override
   Future<List<AgendaItem>> agenda(

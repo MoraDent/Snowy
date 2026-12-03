@@ -192,6 +192,7 @@ abstract class DoctorSchedulingRepository implements TrainingSessionSource {
   Future<List<SchedulingBranch>> branches();
   Future<List<TrainingDoctor>> doctors(String branch);
   Future<DoctorSchedule> schedule(String branch, String doctor);
+  Future<List<int>> availableStarts(BookingInput selection);
   Future<void> checkPatient(String branch, String reference);
   Future<List<AgendaItem>> agenda(
     String branch,

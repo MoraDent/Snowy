@@ -39,6 +39,8 @@ class _BookingFormState extends State<_BookingForm> {
   String? _doctor;
   DateTime? _day;
   TimeOfDay? _time;
+  Future<List<int>>? _availableStarts;
+  int get _duration => int.tryParse(normalizeDigits(_minutes.text.trim())) ?? 0;
   final _minutes = TextEditingController(text: '30');
   bool _branch = false, _dirty = false, _allowPop = false, _asking = false;
   Future<void> _exit() async {
@@ -177,6 +179,7 @@ class _BookingFormState extends State<_BookingForm> {
                               .toList(),
                           onChanged: (v) => setState(() {
                             _doctor = v;
+                            _availableStarts = null;
                             _dirty = true;
                           }),
                         ),
@@ -203,6 +206,7 @@ class _BookingFormState extends State<_BookingForm> {
                           if (mounted && d != null)
                             setState(() {
                               _day = d;
+                              _availableStarts = null;
                               _dirty = true;
                             });
                         },
@@ -224,6 +228,7 @@ class _BookingFormState extends State<_BookingForm> {
                           if (mounted && t != null)
                             setState(() {
                               _time = t;
+                              _availableStarts = null;
                               _dirty = true;
                             });
                         },
@@ -236,12 +241,94 @@ class _BookingFormState extends State<_BookingForm> {
                       TextField(
                         key: const Key('booking-duration'),
                         controller: _minutes,
-                        onChanged: (_) => setState(() => _dirty = true),
+                        onChanged: (_) => setState(() {
+                          _availableStarts = null;
+                          _dirty = true;
+                        }),
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                           labelText: 'المدة بالدقائق — ١ إلى ٤٨٠ للتدريب',
                         ),
                       ),
+                      if (widget.repository is BookingAvailabilitySource) ...[
+                        OutlinedButton(
+                          key: const Key('booking-availability'),
+                          onPressed:
+                              _doctor == null ||
+                                  _day == null ||
+                                  _duration < BookingInput.minMinutes ||
+                                  _duration > BookingInput.maxMinutes
+                              ? null
+                              : () {
+                                  final lookup = context
+                                      .read<AppointmentCubit>()
+                                      .availableStarts(
+                                        BookingInput(
+                                          reference: widget.reference,
+                                          branchId: 'training-branch',
+                                          doctorId: _doctor,
+                                          start: _day!,
+                                          minutes: _duration,
+                                        ),
+                                      );
+                                  setState(() {
+                                    _availableStarts = lookup;
+                                  });
+                                },
+                          child: const Text('عرض الأوقات المتاحة'),
+                        ),
+                        if (_availableStarts case final lookup?)
+                          FutureBuilder<List<int>>(
+                            key: ObjectKey(lookup),
+                            future: lookup,
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState !=
+                                  ConnectionState.done) {
+                                return const LinearProgressIndicator();
+                              }
+                              if (snapshot.hasError) {
+                                return const Text(
+                                  'تعذّر عرض الأوقات. راجع الفرع والجلسة وحاول مرة تانية.',
+                                );
+                              }
+                              final starts = snapshot.data ?? const <int>[];
+                              if (starts.isEmpty) {
+                                return const Text(
+                                  'مفيش وقت متاح للطبيب في اليوم ده بالمدة المطلوبة. اختار يوم أو مدة تانية.',
+                                );
+                              }
+                              return DropdownButtonFormField<int>(
+                                key: const Key('booking-available-start'),
+                                isExpanded: true,
+                                decoration: const InputDecoration(
+                                  labelText: 'اختار من الأوقات المتاحة',
+                                ),
+                                items: [
+                                  for (final start in starts)
+                                    DropdownMenuItem(
+                                      value: start,
+                                      child: Text(
+                                        TimeOfDay(
+                                          hour: start ~/ 60,
+                                          minute: start % 60,
+                                        ).format(context),
+                                      ),
+                                    ),
+                                ],
+                                onChanged: (start) {
+                                  if (start == null) return;
+                                  setState(() {
+                                    _time = TimeOfDay(
+                                      hour: start ~/ 60,
+                                      minute: start % 60,
+                                    );
+                                    _dirty = true;
+                                  });
+                                },
+                              );
+                            },
+                          ),
+                      ],
                       FilledButton(
                         key: const Key('booking-save'),
                         onPressed: () {
@@ -273,6 +360,7 @@ class _BookingFormState extends State<_BookingForm> {
                             ).showSnackBar(SnackBar(content: Text(message)));
                             return;
                           }
+                          setState(() => _availableStarts = null);
                           context.read<AppointmentCubit>().submit(
                             BookingInput(
                               reference: widget.reference,
@@ -285,11 +373,7 @@ class _BookingFormState extends State<_BookingForm> {
                                 _time!.hour,
                                 _time!.minute,
                               ),
-                              minutes:
-                                  int.tryParse(
-                                    normalizeDigits(_minutes.text),
-                                  ) ??
-                                  0,
+                              minutes: _duration,
                             ),
                           );
                         },

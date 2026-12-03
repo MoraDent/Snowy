@@ -171,6 +171,17 @@ class AppointmentCubit extends Cubit<BookingState> {
     }
   }
 
+  Future<List<int>> availableStarts(BookingInput selection) async {
+    final source = repository;
+    if (source is! BookingAvailabilitySource ||
+        selection.reference != reference ||
+        (state.phase != BookingPhase.ready &&
+            state.phase != BookingPhase.error)) {
+      throw const BookingFailure('scheduling_denied');
+    }
+    return (source as BookingAvailabilitySource).availableStarts(selection);
+  }
+
   Future<void> newBooking() async {
     if (_busy || state.phase != BookingPhase.saved) return;
     _id = null;

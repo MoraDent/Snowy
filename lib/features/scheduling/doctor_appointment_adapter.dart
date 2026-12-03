@@ -11,7 +11,10 @@ class DoctorBookingResultUnknown implements Exception {
 }
 
 class DoctorAppointmentAdapter
-    implements AppointmentRepository, DoctorSelectionSource {
+    implements
+        AppointmentRepository,
+        DoctorSelectionSource,
+        BookingAvailabilitySource {
   DoctorAppointmentAdapter(this.scheduling, this.branch);
   final DoctorSchedulingRepository scheduling;
   final String branch;
@@ -45,6 +48,14 @@ class DoctorAppointmentAdapter
   Future<List<BookingDoctor>> doctorsForBooking() async => List.unmodifiable(
     (await scheduling.doctors(branch)).map((d) => BookingDoctor(d.id, d.name)),
   );
+  @override
+  Future<List<int>> availableStarts(BookingInput selection) async {
+    if (selection.branchId != branch) {
+      throw const BookingFailure('branch_unavailable');
+    }
+    return scheduling.availableStarts(selection);
+  }
+
   TrainingBooking _booking(AgendaItem a) => TrainingBooking(
     operationId: a.id,
     reference: a.reference,

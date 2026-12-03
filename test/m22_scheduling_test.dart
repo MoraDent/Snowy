@@ -106,6 +106,57 @@ void main() {
   });
   DateTime when({int day = 2, int hour = 9, int minute = 0}) =>
       DateTime(2040, 1, day, hour, minute);
+  test(
+    '45-minute starts use ISO weekdays, breaks, close and conflicts',
+    () async {
+      final adapter = DoctorAppointmentAdapter(repo, 'training-branch');
+      Future<List<int>> slots(int day) => adapter.availableStarts(
+        BookingInput(
+          reference: reference,
+          branchId: 'training-branch',
+          doctorId: 'doctor-b',
+          start: DateTime(2026, 12, day),
+          minutes: 45,
+        ),
+      );
+      expect(await slots(4), isEmpty);
+      expect(await slots(5), isEmpty);
+      expect(await slots(6), containsAll([540, 675, 780, 975]));
+      expect(await slots(6), isNot(contains(anyOf(690, 720, 990))));
+      await repo.execute(
+        SchedulingCommand(
+          id: 'sunday-existing',
+          action: 'book',
+          branchId: 'training-branch',
+          doctorId: 'doctor-a',
+          reference: reference,
+          start: DateTime(2026, 12, 6, 9),
+          minutes: 45,
+        ),
+      );
+      expect(await slots(6), isNot(contains(anyOf(540, 555, 570))));
+      expect(await slots(6), contains(585));
+      await expectLater(
+        adapter.availableStarts(
+          BookingInput(
+            reference: reference,
+            branchId: 'training-branch-b',
+            doctorId: 'doctor-b',
+            start: DateTime(2026, 12, 6),
+            minutes: 45,
+          ),
+        ),
+        throwsA(
+          isA<BookingFailure>().having(
+            (e) => e.code,
+            'code',
+            'branch_unavailable',
+          ),
+        ),
+      );
+    },
+  );
+
   test('daily reception records same-branch arrival exactly once', () async {
     const branch = TrainingSession.primaryBranch;
     SqliteSchedulingRepository desk(String actor, String selectedBranch) =>

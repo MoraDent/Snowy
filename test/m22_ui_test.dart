@@ -1,3 +1,5 @@
+import 'package:snowy_clinic/features/appointments/appointment_repository.dart'
+    show BookingInput;
 import 'package:snowy_clinic/features/appointments/appointment_screen.dart';
 import 'package:snowy_clinic/features/scheduling/doctor_appointment_adapter.dart';
 import 'package:flutter/material.dart';
@@ -49,6 +51,9 @@ class ScheduleUiFake implements DoctorSchedulingRepository {
         !grants.agenda)
       throw const BookingFailure('scheduling_denied');
   }
+
+  @override
+  Future<List<int>> availableStarts(BookingInput selection) async => [540, 555];
 
   @override
   Future<List<SchedulingBranch>> branches() async {
@@ -616,6 +621,51 @@ void main() {
       expect(repo.writes, 0);
     },
   );
+  testWidgets('booking offers valid start choices after the date and doctor', (
+    tester,
+  ) async {
+    final repo = ScheduleUiFake();
+    await tester.pumpWidget(
+      schedulingTestHost(
+        repo,
+        home: AppointmentScreen(
+          repository: DoctorAppointmentAdapter(repo, 'training-branch'),
+          reference: 'SN-1005',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await choose(tester, 'booking-doctor', 'طبيب ب — تدريب');
+    final date = find.byKey(const Key('booking-date'));
+    await visible(tester, date);
+    await tester.tap(date);
+    await tester.pumpAndSettle();
+    final picker = tester.widget<DatePickerDialog>(
+      find.byType(DatePickerDialog),
+    );
+    final ok = MaterialLocalizations.of(
+      tester.element(find.byType(DatePickerDialog)),
+    ).okButtonLabel;
+    expect(picker.initialDate, isNotNull);
+    await tester.tap(find.text(ok));
+    await tester.pumpAndSettle();
+    final action = find.byKey(const Key('booking-availability'));
+    await visible(tester, action);
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    final context = tester.element(action);
+    final label = const TimeOfDay(hour: 9, minute: 15).format(context);
+    await choose(tester, 'booking-available-start', label);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('booking-time')),
+        matching: find.text(label),
+      ),
+      findsOneWidget,
+    );
+    expect(repo.writes, 0);
+  });
+
   testWidgets(
     'denied direct doctor-booking route never displays selected patient reference',
     (tester) async {
