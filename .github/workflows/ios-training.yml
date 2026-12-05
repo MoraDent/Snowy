@@ -1,0 +1,68 @@
+name: Snowy iOS Training IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-training:
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    env:
+      FLUTTER_REVISION: c197ca5199e9ee5661e865596c9c07294dfab51c
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter
+        run: |
+          git init "$RUNNER_TEMP/flutter"
+          git -C "$RUNNER_TEMP/flutter" remote add origin https://github.com/flutter/flutter.git
+          git -C "$RUNNER_TEMP/flutter" fetch --depth=1 origin "$FLUTTER_REVISION"
+          git -C "$RUNNER_TEMP/flutter" checkout --detach FETCH_HEAD
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare iOS
+        run: |
+          flutter --version
+          xcodebuild -version
+          if [ ! -d ios ]; then
+            flutter create --no-pub --platforms=ios --org com.moradent --project-name snowy_clinic "$RUNNER_TEMP/snowy_ios"
+            cp -R "$RUNNER_TEMP/snowy_ios/ios" ios
+          fi
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Snowy Training" ios/Runner/Info.plist
+          flutter pub get --enforce-lockfile
+
+      - name: Analyze
+        run: flutter analyze --no-pub
+
+      - name: Test
+        run: flutter test --no-pub
+
+      - name: Build iOS
+        run: flutter build ios --release --no-codesign --no-pub
+
+      - name: Create IPA
+        run: |
+          test -f build/ios/iphoneos/Runner.app/Info.plist
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          mkdir -p "$RUNNER_TEMP/output"
+          ditto build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/Runner.app"
+          cd "$RUNNER_TEMP/ipa"
+          ditto -c -k --keepParent Payload "$RUNNER_TEMP/output/Snowy-Training-unsigned.ipa"
+          cd "$RUNNER_TEMP/output"
+          unzip -t Snowy-Training-unsigned.ipa
+          shasum -a 256 Snowy-Training-unsigned.ipa > SHA256SUMS.txt
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Snowy-iOS-Training
+          path: ${{ runner.temp }}/output/
+          retention-days: 7
+          if-no-files-found: error
