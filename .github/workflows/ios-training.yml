@@ -12,31 +12,38 @@ jobs:
     timeout-minutes: 45
 
     env:
-      FLUTTER_REVISION: c197ca5199e9ee5661e865596c9c07294dfab51c
+      FLUTTER_VERSION: "3.47.9"
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Snowy
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - name: Setup Flutter
         run: |
-          git init "$RUNNER_TEMP/flutter"
-          git -C "$RUNNER_TEMP/flutter" remote add origin https://github.com/flutter/flutter.git
-          git -C "$RUNNER_TEMP/flutter" fetch --depth=1 origin "$FLUTTER_REVISION"
-          git -C "$RUNNER_TEMP/flutter" checkout --detach FETCH_HEAD
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Flutter and Xcode
+        run: |
+          flutter --version
+          dart --version
+          xcodebuild -version
 
       - name: Prepare iOS
         run: |
-          flutter --version
-          xcodebuild -version
+          flutter precache --ios
+
           if [ ! -d ios ]; then
             flutter create --no-pub --platforms=ios --org com.moradent --project-name snowy_clinic "$RUNNER_TEMP/snowy_ios"
             cp -R "$RUNNER_TEMP/snowy_ios/ios" ios
           fi
+
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Snowy Training" ios/Runner/Info.plist
-          flutter pub get --enforce-lockfile
+
+      - name: Install Dependencies
+        run: flutter pub get --enforce-lockfile
 
       - name: Analyze
         run: flutter analyze --no-pub
@@ -44,20 +51,29 @@ jobs:
       - name: Test
         run: flutter test --no-pub
 
-      - name: Build iOS
+      - name: Build iOS Release
         run: flutter build ios --release --no-codesign --no-pub
 
       - name: Create IPA
         run: |
           test -f build/ios/iphoneos/Runner.app/Info.plist
+
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           mkdir -p "$RUNNER_TEMP/output"
+
           ditto build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/Runner.app"
+
           cd "$RUNNER_TEMP/ipa"
+
           ditto -c -k --keepParent Payload "$RUNNER_TEMP/output/Snowy-Training-unsigned.ipa"
+
           cd "$RUNNER_TEMP/output"
+
           unzip -t Snowy-Training-unsigned.ipa
+
           shasum -a 256 Snowy-Training-unsigned.ipa > SHA256SUMS.txt
+
+          printf 'Commit: %s\nFlutter: %s\nTraining only\nUnsigned IPA\n' "$GITHUB_SHA" "$FLUTTER_VERSION" > BUILD-INFO.txt
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
